@@ -66,7 +66,8 @@ export default async function LearnPage() {
             <section key={stage.id} aria-labelledby={`learn-${stage.id}`} className="mt-12">
               {/* The stages follow each other: a line down from the one before. */}
               {index > 0 && <span aria-hidden="true" className="mx-auto -mt-4 mb-8 block h-12 w-px bg-line-strong" />}
-              <h2 id={`learn-${stage.id}`} className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+              {/* Centred, as on the owner's map: each stage heads the columns under it. */}
+              <h2 id={`learn-${stage.id}`} className="text-center font-display text-2xl font-semibold text-ink sm:text-3xl">
                 {stage.title[locale]}
               </h2>
               <div className={cn("mt-8 grid items-start gap-6", stage.columns.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
