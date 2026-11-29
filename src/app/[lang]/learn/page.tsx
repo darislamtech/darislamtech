@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Code, Construction, Cpu, GraduationCap, Megaphone, ScrollText, ShieldCheck } from "lucide-react";
+import { Code, Construction, Cpu, GraduationCap, Megaphone, ScrollText, ShieldCheck, Target } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
@@ -25,9 +25,9 @@ const columnStyle: Record<string, { icon: React.ComponentType<{ className?: stri
 const fallbackStyle = { icon: GraduationCap, tone: "mint" as Tone };
 
 /**
- * «تعلّم»: the curriculum map, stage by stage (foundation, then specialization), each stage's columns side by side on
- * wide screens and stacked on phones, each column's steps in order. Every path is made by our channel; its series and
- * books are added to the steps as they are published.
+ * «تعلّم»: our goal, then the curriculum map, stage by stage (foundation, then specialization), each stage's columns
+ * side by side on wide screens and stacked on phones, each column's steps in order, without numbers (owner's choice).
+ * Every path is made by our channel; its series and books are added to the steps as they are published.
  */
 export default async function LearnPage() {
   const locale = await getLocale();
@@ -55,18 +55,18 @@ export default async function LearnPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
-          <p className="max-w-3xl leading-relaxed text-ink-2">{t.note}</p>
+          <div className="flex max-w-3xl gap-4 rounded-3xl border border-line bg-tone-gold-soft p-5 sm:p-6">
+            <Target aria-hidden="true" className="mt-1 size-6 shrink-0 text-tone-gold" />
+            <div>
+              <p className="font-display text-lg font-semibold text-ink">{t.goalTitle}</p>
+              <p className="mt-1 leading-relaxed text-ink-2">{t.goal}</p>
+            </div>
+          </div>
           {curriculum.map((stage, index) => (
             <section key={stage.id} aria-labelledby={`learn-${stage.id}`} className="mt-12">
               {/* The stages follow each other: a line down from the one before. */}
               {index > 0 && <span aria-hidden="true" className="mx-auto -mt-4 mb-8 block h-12 w-px bg-line-strong" />}
-              <h2 id={`learn-${stage.id}`} className="flex items-center gap-3 font-display text-2xl font-semibold text-ink sm:text-3xl">
-                <span
-                  aria-hidden="true"
-                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft font-mono text-sm text-primary-ink"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <h2 id={`learn-${stage.id}`} className="font-display text-2xl font-semibold text-ink sm:text-3xl">
                 {stage.title[locale]}
               </h2>
               <div className={cn("mt-8 grid items-start gap-6", stage.columns.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
@@ -121,15 +121,11 @@ function Column({
             {branch.title && <h4 className="mb-3 text-sm font-semibold text-ink-2">{branch.title[locale]}</h4>}
             {/* The steps of a branch are followed in order, joined by a line. */}
             <ol className="relative space-y-3 before:absolute before:start-4 before:top-4 before:bottom-4 before:w-px before:bg-line-strong">
-              {branch.steps.map((step, index) => (
+              {branch.steps.map((step) => (
                 <li key={step.id} className="relative flex gap-3">
-                  <span
-                    className={cn(
-                      "relative z-10 grid size-8 shrink-0 place-items-center rounded-full font-mono text-xs font-semibold text-surface ring-4 ring-surface",
-                      toneDot[tone],
-                    )}
-                  >
-                    {index + 1}
+                  {/* A dot on the line, level with the step's title; the steps carry no numbers. */}
+                  <span aria-hidden="true" className="relative z-10 flex w-8 shrink-0 justify-center pt-[1.125rem]">
+                    <span className={cn("size-3 rounded-full ring-4 ring-surface", toneDot[tone])} />
                   </span>
                   <div className="min-w-0 flex-1 rounded-2xl border border-line bg-surface-2 px-4 py-3">
                     <p className="font-semibold text-ink">{step.title[locale]}</p>
