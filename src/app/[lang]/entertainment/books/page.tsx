@@ -4,6 +4,7 @@ import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { entertainmentGroups } from "@/content/entertainment";
+import { zadBooks } from "@/content/zad-books";
 import type { Localized } from "@/content/types";
 import { BookCard } from "@/components/entertainment/book-card";
 import { EntertainmentShell } from "@/components/entertainment/entertainment-shell";
@@ -18,10 +19,16 @@ const inLocale = (value: string | Localized, locale: Locale) => (typeof value ==
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const t = dict.entertainment;
-  // Search results show the titles of the first books, since people search for them by name.
-  const titles = allBooks.slice(0, 6).map((book) => inLocale(book.title, locale));
+  // Search results show the titles of the first books, since people search for them by name; Zad's series by its own
+  // name, once, not its 28 subject-and-level titles.
+  const featured = entertainmentGroups.flatMap((group) =>
+    group.books.flatMap((category) =>
+      category === zadBooks ? [category.title[locale]] : category.items.map((book) => inLocale(book.title, locale)),
+    ),
+  );
+  const titles = featured.slice(0, 6);
   const separator = locale === "ar" ? "، " : ", ";
-  const more = allBooks.length > titles.length ? "…" : ".";
+  const more = featured.length > titles.length ? "…" : ".";
   return pageMetadata({
     locale,
     dict,

@@ -448,7 +448,7 @@ export const entertainmentGroups: EntertainmentGroup[] = [
             url: "https://www.youtube.com/watch?v=WpLXtAmIpo4&list=PLU5S-DONgsA4",
             about: {
               ar: "دورة كاملة في الدعوة إلى الإسلام على تيك توك، من قناة دعوة تك.",
-              en: "A full course on calling people to Islam on TikTok, from the Dawah Tech channel.",
+              en: "A full course on calling people to Islam on TikTok, from the Da'wah Tech channel.",
             },
           },
           {

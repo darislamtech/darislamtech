@@ -61,7 +61,10 @@ export default async function LearnPage() {
               {/* The stages follow each other: a line down from the one before. */}
               {index > 0 && <span aria-hidden="true" className="mx-auto -mt-4 mb-8 block h-12 w-px bg-line-strong" />}
               <h2 id={`learn-${stage.id}`} className="flex items-center gap-3 font-display text-2xl font-semibold text-ink sm:text-3xl">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft font-mono text-sm text-primary-ink">
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft font-mono text-sm text-primary-ink"
+                >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {stage.title[locale]}
@@ -116,9 +119,8 @@ function Column({
         {column.branches.map((branch) => (
           <div key={branch.id}>
             {branch.title && <h4 className="mb-3 text-sm font-semibold text-ink-2">{branch.title[locale]}</h4>}
-            <ol className="relative space-y-3">
-              {/* The steps of a branch are followed in order, joined by a line. */}
-              <span aria-hidden="true" className="absolute start-4 top-4 bottom-4 w-px bg-line-strong" />
+            {/* The steps of a branch are followed in order, joined by a line. */}
+            <ol className="relative space-y-3 before:absolute before:start-4 before:top-4 before:bottom-4 before:w-px before:bg-line-strong">
               {branch.steps.map((step, index) => (
                 <li key={step.id} className="relative flex gap-3">
                   <span

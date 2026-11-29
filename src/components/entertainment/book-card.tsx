@@ -50,9 +50,9 @@ export function BookCard({ title, author, cover, file }: BookCardProps) {
             {author}
           </p>
         )}
-        {/* Icon buttons, so both fit side by side in the narrow phone column. */}
+        {/* Icon buttons, side by side; on the narrowest phones they wrap onto two rows rather than spill. */}
         {file && (
-          <div className="mt-2 flex gap-2">
+          <div className="mt-2 flex flex-wrap gap-2">
             <a
               href={file.read}
               target="_blank"
