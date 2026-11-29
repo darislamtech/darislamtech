@@ -3,7 +3,7 @@ import type { EntertainmentCategory, Localized, RecommendedBook } from "./types"
 // Zad Academy's book series («سلسلة زاد العلمية»): four levels, each with one book in each of seven subjects. Shown on
 // the books page (owner, 2026-11-28). Contents from Zad's curriculum page and the
 // books' tables of contents. The books are «جميع الحقوق محفوظة»; Zad Academy allowed us in writing (2026-11-12) to offer
-// them free for learning, credited, never sold, translated or printed. The files, on the darislamtech Google Drive:
+// them free for learning, credited, with a link to enroll at Zad, never sold, translated or printed. The files, on the darislamtech Google Drive:
 // Arabic, the published first edition; English, Zad Group's English edition (both from archive.org).
 
 const text = (ar: string, en: string): Localized => ({ ar, en });
@@ -291,9 +291,13 @@ export const zadBooks: EntertainmentCategory<RecommendedBook> = {
   id: "zad",
   title: text("سلسلة زاد العلمية", "Zad Academy's book series"),
   note: text(
-    "الكتب متاحة هنا بإذن من أكاديمية زاد، مجانًا وللاستفادة العلمية فقط: لا تُباع ولا تُترجم ولا تُطبع.",
-    "The books are offered here with Zad Academy's permission, free and for learning only: they may not be sold, translated or printed.",
+    "الكتب متاحة هنا بإذن من أكاديمية زاد، مجانًا وللاستفادة العلمية فقط: لا تُباع ولا تُترجم ولا تُطبع. ولدراستها مع زاد نفسها سنتين، بمحاضرات وشهادة:",
+    "The books are offered here with Zad Academy's permission, free and for learning only: they may not be sold, translated or printed. To study them with Zad over two years, with lectures and a certificate:",
   ),
+  noteLink: {
+    label: text("سجّل في أكاديمية زاد", "Enroll at Zad Academy"),
+    url: text("https://zad-academy.com/ar", "https://zad-academy.com/en"),
+  },
   // Level by level, each level's books in our order of the subjects; the title names the subject and the level.
   items: zadLevels.flatMap((books, index) =>
     books

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Clapperboard, ListVideo, Tv } from "lucide-react";
+import { BookOpen, Clapperboard, ExternalLink, ListVideo, Tv } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { PageHero } from "../page-blocks";
@@ -17,8 +17,9 @@ export type EntertainmentGroupView = {
   categories: {
     id: string;
     title: string;
-    /** A line under the heading, e.g. a publisher's permission and its terms. */
+    /** A line under the heading, e.g. a publisher's permission and its terms, optionally ending in a link. */
     note?: string;
+    noteLink?: { label: string; href: string };
     items: { key: string; node: React.ReactNode }[];
     /** Shown instead of the grid of items (the videos page uses a sortable row). */
     content?: React.ReactNode;
@@ -161,7 +162,22 @@ function GroupTabs({
                     />
                     {category.title}
                   </h2>
-                  {category.note && <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted">{category.note}</p>}
+                  {category.note && (
+                    <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted">
+                      {category.note}{" "}
+                      {category.noteLink && (
+                        <a
+                          href={category.noteLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-1 align-middle font-semibold text-primary hover:underline"
+                        >
+                          {category.noteLink.label}
+                          <ExternalLink aria-hidden="true" className="size-3.5" />
+                        </a>
+                      )}
+                    </p>
+                  )}
                   {category.items.length > 0 ? (
                     (category.content ?? (
                       <div className={cn("grid gap-x-5 gap-y-8", gridClassName)}>

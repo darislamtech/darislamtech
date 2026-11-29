@@ -91,8 +91,9 @@ export type RecommendedPlaylist = {
 export type EntertainmentCategory<Item> = {
   id: string;
   title: Localized;
-  /** A line under the category's heading, e.g. a publisher's permission and its terms. */
+  /** A line under the category's heading, e.g. a publisher's permission and its terms, optionally ending in a link. */
   note?: Localized;
+  noteLink?: { label: Localized; url: Localized };
   items: Item[];
 };
 

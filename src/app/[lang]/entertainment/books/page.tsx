@@ -43,6 +43,7 @@ export default async function EntertainmentBooksPage() {
       id: category.id,
       title: category.title[locale],
       note: category.note?.[locale],
+      noteLink: category.noteLink && { label: category.noteLink.label[locale], href: category.noteLink.url[locale] },
       items: category.items.map((book) => {
         const title = inLocale(book.title, locale);
         return {
