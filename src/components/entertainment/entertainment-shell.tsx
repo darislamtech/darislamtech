@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Clapperboard, Tv } from "lucide-react";
+import { BookOpen, Clapperboard, ListVideo, Tv } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { PageHero } from "../page-blocks";
@@ -7,7 +7,7 @@ import { Tabs } from "../tabs";
 import { Container, toneDot, type Tone } from "../ui";
 import { cn } from "@/lib/cn";
 
-export type EntertainmentSection = "videos" | "channels" | "books";
+export type EntertainmentSection = "videos" | "channels" | "books" | "playlists";
 
 export type EntertainmentGroupView = {
   id: string;
@@ -17,6 +17,8 @@ export type EntertainmentGroupView = {
   categories: {
     id: string;
     title: string;
+    /** A line under the heading, e.g. a publisher's permission and its terms. */
+    note?: string;
     items: { key: string; node: React.ReactNode }[];
     /** Shown instead of the grid of items (the videos page uses a sortable row). */
     content?: React.ReactNode;
@@ -27,6 +29,7 @@ const sections: { id: EntertainmentSection; path: string; Icon: typeof Tv }[] = 
   { id: "videos", path: "/entertainment", Icon: Clapperboard },
   { id: "channels", path: "/entertainment/channels", Icon: Tv },
   { id: "books", path: "/entertainment/books", Icon: BookOpen },
+  { id: "playlists", path: "/entertainment/playlists", Icon: ListVideo },
 ];
 
 // Each category heading takes the next of the four tones.
@@ -50,7 +53,7 @@ type EntertainmentShellProps = {
 };
 
 /**
- * Shared layout of the Entertainment pages (videos, channels, books): hero, links between the pages, then one tab per
+ * Shared layout of the Entertainment pages (videos, channels, books, playlists): hero, links between the pages, then one tab per
  * group with its categories. Each page resolves its own cards and passes them in.
  */
 export function EntertainmentShell(props: EntertainmentShellProps) {
@@ -75,8 +78,8 @@ export function EntertainmentShell(props: EntertainmentShellProps) {
 
       <Container className="py-16 sm:py-20">
         <nav aria-label={t.sectionsLabel}>
-          {/* Phones: no icons and tighter padding, so the three links fit in one row at 320px in both languages. */}
-          <ul className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1.5 sm:inline-flex">
+          {/* Phones: two rows of two, without icons, so «قوائم التشغيل» fits at 320px in both languages. */}
+          <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1.5 sm:inline-flex">
             {sections.map(({ id, path, Icon }) => (
               <li key={id} className="min-w-0">
                 <Link
@@ -150,7 +153,7 @@ function GroupTabs({
                 <section key={category.id} aria-labelledby={`${section}-category-${category.id}`}>
                   <h2
                     id={`${section}-category-${category.id}`}
-                    className="mb-6 flex items-center gap-3 font-display text-2xl font-semibold text-ink"
+                    className={cn("flex items-center gap-3 font-display text-2xl font-semibold text-ink", category.note ? "mb-2" : "mb-6")}
                   >
                     <span
                       aria-hidden="true"
@@ -158,6 +161,7 @@ function GroupTabs({
                     />
                     {category.title}
                   </h2>
+                  {category.note && <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted">{category.note}</p>}
                   {category.items.length > 0 ? (
                     (category.content ?? (
                       <div className={cn("grid gap-x-5 gap-y-8", gridClassName)}>

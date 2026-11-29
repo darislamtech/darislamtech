@@ -13,6 +13,7 @@ const paths = [
   "/entertainment",
   "/entertainment/channels",
   "/entertainment/books",
+  "/entertainment/playlists",
   "/products",
   "/learn",
   "/contribute",

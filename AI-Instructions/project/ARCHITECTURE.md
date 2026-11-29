@@ -21,7 +21,7 @@ src/
       page.tsx              # Home
       content/ entertainment/ products/ learn/ contribute/ support/ about/ contact/ privacy/
       content/[slug]/ products/[slug]/   # detail pages; generateStaticParams from src/content
-      entertainment/channels/ entertainment/books/   # Entertainment: channel and book recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
+      entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
   components/               # root: only shared building blocks used across pages — ui.tsx (primitives), page-blocks.tsx, icons.tsx, pattern.tsx, brand.tsx (logo), tabs.tsx, copy-button.tsx. Everything else lives in a feature folder:
     layout/                 # the site shell: site-header (+ header-shell, mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card)
@@ -31,8 +31,8 @@ src/
     products/               # product-status.ts (status order and colors)
     home/                   # the home page sections, one file each (home-hero, offer-section + bento-card, latest-posts, mission-section, channel-section) + hero-visual; app/[lang]/page.tsx assembles them and adds the site JSON-LD
     about/                  # roadmap-section.tsx: «أين نحن الآن», the project phases with the current one (CURRENT_PHASE)
-    entertainment/          # shared layout of the three Entertainment pages (hero, links between them, then group tabs; a tab may have its own content, like the videos page's «الكل») + channel and book cards; video-rows.tsx: the videos sort buttons and one-row-per-category carousel; random-pick.tsx: the «اختر لي...» random pick button; shuffled-grid.tsx: the «الكل» tab's grid, shuffled in the browser
-  content/                  # site content as typed data (posts, videos, entertainment, products, learning program) + types.ts
+    entertainment/          # shared layout of the four Entertainment pages (hero, links between them, then group tabs; a tab may have its own content, like the videos page's «الكل») + channel, book (with read/download for a permitted book) and playlist cards; video-rows.tsx: the videos sort buttons and one-row-per-category carousel; random-pick.tsx: the «اختر لي...» random pick button; shuffled-grid.tsx: the «الكل» tab's grid, shuffled in the browser
+  content/                  # site content as typed data (posts, videos, entertainment + zad-books.ts, products, the Learn curriculum in learn.ts) + types.ts
   i18n/
     config.ts               # locales, direction, localePath()
     dictionaries.ts         # getLocale() / getDictionary() via next/root-params

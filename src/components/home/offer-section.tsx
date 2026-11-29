@@ -1,7 +1,7 @@
 import { Boxes, Clapperboard, Construction, GitPullRequest, GraduationCap, Newspaper } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { externalDomains } from "@/content/learn";
+import { curriculum } from "@/content/learn";
 import { cn } from "@/lib/cn";
 import { productStatusOrder, productStatusStyles } from "../products/product-status";
 import { Container, SectionHeading } from "../ui";
@@ -56,15 +56,16 @@ export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionar
             body={home.cards.learn.body}
             className="lg:col-span-2"
           >
+            {/* The curriculum's stages, all still being produced. */}
             <ul className="mt-8 space-y-2">
-              {externalDomains.map((domain) => (
+              {curriculum.map((stage) => (
                 <li
-                  key={domain.id}
+                  key={stage.id}
                   className="flex items-center justify-between gap-3 rounded-xl bg-surface-2 px-3 py-2.5 text-sm"
                 >
                   <span className="flex items-center gap-2 text-ink-2">
                     <Construction aria-hidden="true" className="size-3.5 shrink-0 text-muted" />
-                    {domain.title[locale]}
+                    {stage.title[locale]}
                   </span>
                   <span className="shrink-0 text-xs text-muted">{dict.learn.underConstruction}</span>
                 </li>

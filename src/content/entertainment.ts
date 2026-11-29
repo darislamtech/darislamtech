@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import type { EntertainmentGroup, RecommendedChannel } from "./types";
+import { zadBooks } from "./zad-books";
 
 // Our own channel, listed in both groups (Islamic and tech): one entry used in both places.
 const ourChannel: RecommendedChannel = {
@@ -205,6 +206,7 @@ export const entertainmentGroups: EntertainmentGroup[] = [
           { url: "https://www.youtube.com/watch?v=0mzJptzg4Tw", added: "2026-11-27T12:24" },
           { url: "https://www.youtube.com/watch?v=mJicnGqY7e0", added: "2026-11-27T12:25" },
           { url: "https://www.youtube.com/watch?v=9kLXOdAn3lQ", added: "2026-11-27T12:54" },
+          { url: "https://www.youtube.com/watch?v=QIPzwDxDdJg", added: "2026-11-28T12:00" },
         ],
       },
       {
@@ -227,6 +229,7 @@ export const entertainmentGroups: EntertainmentGroup[] = [
           { url: "https://www.youtube.com/watch?v=uKPcU75PIow", added: "2026-11-27T13:14" },
           { url: "https://www.youtube.com/watch?v=P6iFPz-JhRs", added: "2026-11-27T13:21" },
           { url: "https://www.youtube.com/watch?v=hNVx7kWkmaM", added: "2026-11-27T13:24" },
+          { url: "https://www.youtube.com/watch?v=GKXWjpVAcnY", added: "2026-11-28T12:00" },
         ],
       },
       {
@@ -405,6 +408,7 @@ export const entertainmentGroups: EntertainmentGroup[] = [
       },
     ],
     books: [
+      zadBooks,
       {
         id: "tafsir",
         title: { ar: "تفسير القرآن الكريم", en: "Quran exegesis (tafsir)" },
@@ -431,6 +435,100 @@ export const entertainmentGroups: EntertainmentGroup[] = [
         id: "doubts",
         title: { ar: "الإلحاد والرد على الشبهات", en: "Atheism and answering doubts" },
         items: [{ title: "بصائر", author: "د. هيثم طلعت" }],
+      },
+    ],
+    // Outside series we recommend (owner, 2026-11-28), each with a line on what it covers.
+    playlists: [
+      {
+        id: "dawah",
+        title: { ar: "دعوة غير المسلمين", en: "Inviting non-Muslims to Islam" },
+        items: [
+          {
+            // دعوة تك: the whole series «دورة الدعوة علي تيك توك».
+            url: "https://www.youtube.com/watch?v=WpLXtAmIpo4&list=PLU5S-DONgsA4",
+            about: {
+              ar: "دورة كاملة في الدعوة إلى الإسلام على تيك توك، من قناة دعوة تك.",
+              en: "A full course on calling people to Islam on TikTok, from the Dawah Tech channel.",
+            },
+          },
+          {
+            // هشام صدقي الإبراشي (بودكاست ربوة), the series «مدخل الى دعوة الوثنيين بغرب إفريقيا».
+            url: "https://www.youtube.com/playlist?list=PL_Og7SMq1nHA5z-z3NiSwBPzO1GOi0lge",
+            about: {
+              ar: "مدخل إلى دعوة الوثنيين والتعريف بغرب إفريقيا وأهلها وأديانها، مع د. هشام صدقي الإبراشي في بودكاست ربوة.",
+              en: "An introduction to calling pagans to Islam, and to West Africa, its peoples and religions, with Dr. Hisham Sedki El-Ebrashy on the Rabwa podcast.",
+            },
+          },
+          {
+            // دعوة تك: the series that are not already inside «دورة الدعوة علي تيك توك».
+            url: "https://www.youtube.com/playlist?list=PLcB1MiLrdnA8",
+            about: {
+              ar: "تحفيز لكل من يدعو إلى الإسلام، ومنها «القواعد العشر في دعوة غير المسلمين» للشيخ وليد السحيباني، والدعوة من الهاتف بدون لغة.",
+              en: "Motivation for anyone calling people to Islam, including Shaykh Waleed Al-Suhaibani's «ten rules for calling non-Muslims», and calling from your phone without a foreign language.",
+            },
+          },
+          {
+            url: "https://www.youtube.com/playlist?list=PLIA-l_D5M6HM",
+            about: {
+              ar: "مقاطع قصيرة لمن أسلموا عن طريق الدعوة على تيك توك: ثمار حقيقية تشجّعك على البدء.",
+              en: "Short clips of people who embraced Islam through da'wah on TikTok: real results to encourage you to start.",
+            },
+          },
+          {
+            url: "https://www.youtube.com/playlist?list=PLVkFnp3FuWak",
+            about: {
+              ar: "شرح تطبيق «خزينة الداعية» للدعاة المحاورين والمعلمين.",
+              en: "A walkthrough of the «Khazinat Al-Da'iyah» app for those who call to Islam, debate and teach.",
+            },
+          },
+        ],
+      },
+      {
+        id: "doubts",
+        title: { ar: "الإلحاد والرد على الشبهات", en: "Atheism and answering doubts" },
+        items: [
+          {
+            url: "https://www.youtube.com/playlist?list=PL56IcDjrf3YJr__TEOJ2UOv3jCzht1_yc",
+            about: {
+              ar: "سلسلة د. إياد قنيبي لترسيخ اليقين بالله وبالإسلام والرد على الشبهات: الفطرة، وأدلة وجود الله من العقل والعلم، وأخلاق الإلحاد، ونقد نظرية التطور، والتفكير الناقد.",
+              en: "Dr. Eyad Qunaibi's series to build certainty in Allah and Islam and answer doubts: the innate nature (fitrah), the rational and scientific proofs of Allah's existence, atheism's morals, a critique of evolution, and critical thinking.",
+            },
+          },
+          {
+            url: "https://www.youtube.com/playlist?list=PLNZ5dcsJaeJ3uqnYiF0hnp7Q3a31j3pim",
+            about: {
+              ar: "برنامج د. هيثم طلعت على قناة البينة: نشأة الإلحاد وعقيدة الملحد، ومشكلة الشر، والوعي، والمعايرة الدقيقة للكون، وخرافة الأكوان المتعددة، ولماذا الإسلام، والرد على أشهر شبهات الملحدين.",
+              en: "Dr. Haitham Talaat's program on Al-Bayyinah: the origins of atheism and the atheist's creed, the problem of evil, consciousness, the fine-tuning of the universe, the multiverse myth, why Islam, and answers to atheists' best-known claims.",
+            },
+          },
+        ],
+      },
+      {
+        id: "religions",
+        title: { ar: "مقارنة الأديان", en: "Comparative religion" },
+        items: [
+          {
+            url: "https://www.youtube.com/playlist?list=PLNZ5dcsJaeJ0hknrf6xWDtd4mCC8doOPs",
+            about: {
+              ar: "دروس منهجية مبسّطة عن النصرانية والكتاب المقدس مع أ. أحمد سبيع: مصطلحات أساسية، وأسفار التوراة والأنبياء، والأناجيل، والنص الماسوري والترجمة السبعينية.",
+              en: "Simple, methodical lessons on Christianity and the Bible with Ahmad Sobaie: key terms, the books of the Torah and the Prophets, the Gospels, the Masoretic Text and the Septuagint.",
+            },
+          },
+          {
+            url: "https://www.youtube.com/playlist?list=PLaeiqSJqUjhxbTxNIfF0gvsndy2Jlvz1L",
+            about: {
+              ar: "محاضرات منهجية لطلاب معهد آفاق للبناء العقدي عن الأديان الوضعية: الهندوسية، والبوذية، والجاينية والسيخية، والكونفوشية والطاوية، والشنتوية، والزرادشتية.",
+              en: "Methodical lectures for the students of the Afaq Institute on the man-made religions: Hinduism, Buddhism, Jainism and Sikhism, Confucianism and Taoism, Shinto and Zoroastrianism.",
+            },
+          },
+          {
+            url: "https://www.youtube.com/playlist?list=PLZmIJBHGeCLw",
+            about: {
+              ar: "نقد أصول الفلسفة البوذية من خلال أصول دين الأنبياء، مع هشام صدقي الإبراشي: إثبات الصانع، والعدل الإلهي في مقابل الكرما، والبعث في مقابل التناسخ، وضرورة النبوة، وحقيقة الروح، وفقه دعوة البوذيين.",
+              en: "A critique of the foundations of Buddhist philosophy through the prophets' faith, with Hisham Sedki El-Ebrashy: the Creator, divine justice versus karma, resurrection versus reincarnation, the need for prophethood, the reality of the soul, and calling Buddhists to Islam.",
+            },
+          },
+        ],
       },
     ],
   },
@@ -784,5 +882,6 @@ export const entertainmentGroups: EntertainmentGroup[] = [
         items: [{ title: "Introduction to Algorithms", cover: "/entertainment/books/introduction-to-algorithms.jpg" }],
       },
     ],
+    playlists: [],
   },
 ];
