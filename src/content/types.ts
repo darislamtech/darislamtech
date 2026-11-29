@@ -36,61 +36,23 @@ export type Product = {
   installSteps?: Localized<string[]>;
 };
 
-/** A topic of a roadmap level, optionally with what it covers. */
-export type RoadmapTopic = { id: string; title: Localized; points?: Localized<string[]> };
+/** A step of the Learn curriculum, optionally with the topics it covers. */
+export type CurriculumStep = { id: string; title: Localized; topics?: Localized<string[]> };
 
-/**
- * One step of a path, shown as a toggle: its topics, the YouTube videos to start with (links or bare IDs; title and
- * thumbnail are fetched from YouTube; a link with `list=` is a whole series, shown as a link to it) and the project
- * that proves it was learned.
- */
-export type RoadmapLevel = {
+/** A column of a curriculum stage (e.g. Islamic knowledge, technology): its steps in order, in one or more branches. */
+export type CurriculumColumn = {
   id: string;
   title: Localized;
-  topics: RoadmapTopic[];
-  videos?: LevelVideo[];
-  project?: Localized;
-  /** Built without sources of its own (e.g. it builds on an earlier path), so it never shows as under construction. */
-  ready?: boolean;
+  subtitle?: Localized;
+  /** Studied side by side, each in its own order; a branch without a title shows its steps only. */
+  branches: { id: string; title?: Localized; steps: CurriculumStep[] }[];
 };
 
-/** A YouTube link a level starts with, optionally with what it covers (shown under it, e.g. for a series). */
-export type LevelVideo = string | { url: string; about: Localized };
-
-/** A path studied in order within its domain, at the learner's own pace (no timing). */
-export type RoadmapPath = {
-  id: string;
-  title: Localized;
-  description: Localized;
-  levels: RoadmapLevel[];
-  graduation?: Localized;
-  /** A book series the path is studied from, level by level, each level with its books in order. */
-  series?: BookSeries;
-};
+/** A stage of the Learn curriculum (foundation, then specialization), with its columns. */
+export type CurriculumStage = { id: string; title: Localized; columns: CurriculumColumn[] };
 
 /** Where a book is read in the browser and where it is downloaded from. */
 export type BookFile = { read: string; download: string };
-
-/** A book of a series: what it covers, and (with its publisher's permission) its file in each language's edition. */
-export type SeriesBook = { id: string; title: Localized; contents: Localized; file?: Localized<BookFile> };
-
-/**
- * A recommended book series, e.g. Zad Academy's: its levels in order, each with its books in the order they are
- * studied and what each covers. A book gets read and download links only with its publisher's permission, whose
- * terms are shown with the books.
- */
-export type BookSeries = {
-  /** How long reading the series takes, shown at the top of the path. */
-  reading: Localized;
-  levels: { id: string; title: Localized; books: SeriesBook[] }[];
-  /** The publisher's permission and its terms, shown above the levels once books can be read or downloaded. */
-  permission?: Localized;
-  /** Studying the series with its publisher, shown after the levels. */
-  study: { body: Localized; label: Localized; url: Localized };
-};
-
-/** A domain of the Learn program (Islamic, technology), with its paths in order. */
-export type RoadmapDomain = { id: "sharia" | "tech"; title: Localized; description: Localized; paths: RoadmapPath[] };
 
 export type RecommendedVideo = {
   /** YouTube link (or bare video ID). The title and thumbnail are fetched from YouTube. */
@@ -107,24 +69,40 @@ export type RecommendedChannel = {
 };
 
 export type RecommendedBook = {
-  title: string;
+  /** A plain string keeps the same title on both language pages. */
+  title: string | Localized;
   /** Shown under the title; given for Islamic books only (owner's choice). */
-  author?: string;
+  author?: string | Localized;
+  /** What the book covers: for search engines (the page's structured data), not shown on the card. */
+  about?: Localized;
+  /** Read and download links, only for books whose publisher allowed it (Zad Academy). */
+  file?: Localized<BookFile>;
   /** Cover image in public/, e.g. "/entertainment/books/<name>.jpg". Without it a plain cover with the title is drawn. */
   cover?: string;
+};
+
+export type RecommendedPlaylist = {
+  /** YouTube playlist link (with `list=`). Title, channel and number of videos are fetched from YouTube. */
+  url: string;
+  /** What the series covers, shown under it and given to search engines. */
+  about: Localized;
 };
 
 export type EntertainmentCategory<Item> = {
   id: string;
   title: Localized;
+  /** A line under the category's heading, e.g. a publisher's permission and its terms, optionally ending in a link. */
+  note?: Localized;
+  noteLink?: { label: Localized; url: Localized };
   items: Item[];
 };
 
-/** One tab of the Entertainment pages. Videos, channels and books each have their own categories under it. */
+/** One tab of the Entertainment pages. Videos, channels, books and playlists each have their own categories under it. */
 export type EntertainmentGroup = {
   id: string;
   title: Localized;
   videos: EntertainmentCategory<RecommendedVideo>[];
   channels: EntertainmentCategory<RecommendedChannel>[];
   books: EntertainmentCategory<RecommendedBook>[];
+  playlists: EntertainmentCategory<RecommendedPlaylist>[];
 };

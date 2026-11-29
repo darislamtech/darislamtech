@@ -27,9 +27,9 @@ src/
   app/[lang]/          # every page lives under /ar or /en
     page.tsx           # Home
     content/           # Articles, news, featured videos (+ [slug] detail)
-    entertainment/     # Recommendations: videos, channels/, books/ (groups → categories → items); the videos page opens on «الكل» (all videos, shuffled)
+    entertainment/     # Recommendations: videos, channels/, books/, playlists/ (groups → categories → items); the videos page opens on «الكل» (all videos, shuffled)
     products/          # Product cards (+ [slug] detail)
-    learn/             # Learning plan (external and platform tracks), under construction
+    learn/             # The curriculum map (foundation stage, then specialization paths), under construction
     contribute/ support/ about/ contact/
   app/globals.css      # design tokens: colors of both themes, fonts, shadows
   content/             # site content as typed data — edit these to publish

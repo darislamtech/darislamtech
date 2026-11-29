@@ -3,12 +3,12 @@
 import { useRef } from "react";
 import { Shuffle } from "lucide-react";
 
-// How long a picked channel or book stays outlined. The outline itself is the cards' `data-picked:` classes.
+// How long a picked channel, book or playlist stays outlined. The outline itself is the cards' `data-picked:` classes.
 const HIGHLIGHT_MS = 2500;
 
 /**
  * "Pick one for me": a random item shown on the page (visible tab only), marked with `data-random-pick`. A video
- * ("play") is scrolled to and started; a channel or book ("highlight") is scrolled to, outlined for a moment (via a
+ * ("play") is scrolled to and started; a channel, book or playlist ("highlight") is scrolled to, outlined for a moment (via a
  * `data-picked` attribute) and focused. Never the same item twice in a row.
  */
 export function RandomPick({ label }: { label: string }) {

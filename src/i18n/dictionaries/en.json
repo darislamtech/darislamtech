@@ -106,7 +106,7 @@
       },
       "learn": {
         "title": "Learn",
-        "body": "An Islamic knowledge and da'wah track and a technology track, each in two stages, at your own pace."
+        "body": "A curriculum in two stages: a foundation stage, then specialization paths in da'wah, critiquing atheism and technology."
       },
       "contribute": {
         "title": "Contribute",
@@ -209,33 +209,14 @@
   },
   "learn": {
     "eyebrow": "Learn",
-    "title": "A learning program that joins Islamic and tech knowledge",
-    "description": "An Islamic knowledge and da'wah track and a technology track, studied at your own pace, in two plans: one you study on your own from outside sources we recommend, and one from the platform with lessons made by Dar.",
+    "title": "The Dar Islam & Technology curriculum",
+    "description": "A foundation stage in Islamic knowledge and technology, then specialization paths in da'wah, critiquing atheism and technology, at your own pace.",
     "underConstruction": "Under construction",
     "sectionStatus": "Under construction and development",
-    "buildingBody": "We are preparing this part's sources; they will appear here soon.",
     "goalTitle": "Our goal",
     "goal": "That every learner takes on a da'wah project, starts calling people to Allah, and produces work that benefits the Muslim ummah.",
-    "sectionsLabel": "Learn sections",
-    "external": {
-      "tab": "Study plan with outside sources",
-      "intro": "A roadmap to study on your own: what to learn and in what order, with trusted outside sources we recommend for each subject."
-    },
-    "platform": {
-      "tab": "Study plan from the platform",
-      "intro": "Lessons and series made by Dar Islam & Technology. No lessons are available yet.",
-      "planningTitle": "Being planned and produced",
-      "planningBody": "We are working on lessons and series made by Dar. Until they are ready, study with the plan that uses outside sources."
-    },
-    "project": "Project",
-    "startHere": "Start here",
-    "fullSeries": "Series",
-    "videos": "videos",
-    "read": "Read",
-    "download": "Download",
-    "graduation": "Graduation project",
-    "suggestTitle": "Have a suggestion for the program?",
-    "suggestBody": "Your opinion helps us build the program.",
+    "suggestTitle": "Have a suggestion for the curriculum?",
+    "suggestBody": "Your opinion helps us build the curriculum.",
     "suggestCta": "Share your opinion"
   },
   "contribute": {
@@ -257,7 +238,7 @@
       },
       {
         "title": "Da'wah projects",
-        "body": "For students of Islamic knowledge: help with the da'wah projects and with answering atheism and doubts, by preparing material or recommending trusted sources for the Learn paths.",
+        "body": "For students of Islamic knowledge: help with the da'wah projects and with answering atheism and doubts, by preparing material for the Learn paths.",
         "subject": "Helping with the da'wah projects"
       },
       {
@@ -401,12 +382,12 @@
     "untitled": "YouTube video",
     "sortLabel": "Sort:",
     "sort": { "newest": "Newest", "oldest": "Oldest", "mostViewed": "Most viewed" },
-    "random": { "videos": "Pick a random video", "channels": "Pick a random channel", "books": "Pick a random book" },
+    "random": { "videos": "Pick a random video", "channels": "Pick a random channel", "books": "Pick a random book", "playlists": "Pick a random playlist" },
     "previous": "Previous",
     "next": "Next",
     "topics": "Topics:",
     "sectionsLabel": "Entertainment types",
-    "sections": { "videos": "Videos", "channels": "Channels", "books": "Books" },
+    "sections": { "videos": "Videos", "channels": "Channels", "books": "Books", "playlists": "Playlists" },
     "channels": {
       "description": "YouTube channels we recommend, grouped by topic.",
       "featured": "Including:",
@@ -415,7 +396,16 @@
     "books": {
       "description": "Books we recommend, grouped by topic.",
       "featured": "Including:",
-      "empty": "No books yet."
+      "empty": "No books yet.",
+      "read": "Read",
+      "download": "Download"
+    },
+    "playlists": {
+      "description": "YouTube playlists and series we recommend, grouped by topic, each with what it covers.",
+      "featured": "Topics:",
+      "empty": "No playlists yet.",
+      "series": "Playlist",
+      "videos": "videos"
     }
   },
   "support": {
@@ -511,7 +501,7 @@
     "eyebrow": "Privacy",
     "title": "Privacy policy",
     "description": "In short: we don't track you, show ads, sell any data, or ask you for an account.",
-    "updated": "Last updated: 13 November 2026",
+    "updated": "Last updated: 29 November 2026",
     "sections": [
       {
         "title": "What we keep on your device",
@@ -539,8 +529,8 @@
       {
         "title": "Outside services",
         "points": [
-          "YouTube videos: the player runs in privacy-enhanced mode (youtube-nocookie), and on the Entertainment and Learn pages it loads only when you press play. Video and channel images pass through our server.",
-          "Learn books: reading or downloading takes you to Google Drive, where Google's privacy policy applies.",
+          "YouTube videos: the player runs in privacy-enhanced mode (youtube-nocookie), and on the Entertainment pages it loads only when you press play. Video and channel images pass through our server.",
+          "Zad Academy's books on the books page: reading or downloading takes you to Google Drive, where Google's privacy policy applies.",
           "Links to our social accounts and to \"Support us\" take you to those sites, each with its own policy."
         ]
       },

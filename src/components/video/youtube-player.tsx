@@ -23,7 +23,6 @@ const permissions = (autoplay: boolean) =>
  *   one task: in development React runs every effect's cleanup and setup once more on mount (Strict Mode), and a
  *   setup that follows at once cancels it;
  * - without it (an embed on a content page), the player stays where it paused.
- * Closing a `<details>` around the player (a level in «تعلّم») hides it too, and does the same at once.
  * The player reports its time through YouTube's iframe API (`enablejsapi`). `rel=0` keeps the videos it suggests
  * to the same channel.
  */
@@ -90,29 +89,13 @@ export function YouTubePlayer({
     const onPlay = () => {
       if (!stop.current) pause();
     };
-    const sections: HTMLDetailsElement[] = [];
-    for (let element = player.parentElement; element; element = element.parentElement) {
-      if (element instanceof HTMLDetailsElement) sections.push(element);
-    }
-    // Set once a closing level has closed the card's player, so the unmount that follows doesn't close it again.
-    let closed = false;
-    const onToggle = (event: Event) => {
-      if ((event.currentTarget as HTMLDetailsElement).open) return;
-      pause();
-      if (stop.current && !closed) {
-        closed = true;
-        close();
-      }
-    };
     window.addEventListener("message", onMessage);
     window.addEventListener(PLAY_EVENT, onPlay);
-    for (const section of sections) section.addEventListener("toggle", onToggle);
     return () => {
       window.removeEventListener("message", onMessage);
       window.removeEventListener(PLAY_EVENT, onPlay);
-      for (const section of sections) section.removeEventListener("toggle", onToggle);
       pause();
-      if (!stop.current || closed) return;
+      if (!stop.current) return;
       closing.current = window.setTimeout(() => {
         closing.current = undefined;
         close();

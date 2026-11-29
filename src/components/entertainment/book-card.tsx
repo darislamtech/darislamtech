@@ -1,10 +1,21 @@
 import Image from "next/image";
+import { Download, Eye } from "lucide-react";
+import type { BookFile } from "@/content/types";
 import { GeometricPattern } from "../pattern";
 
-type BookCardProps = { title: string; author?: string; cover?: string };
+type BookCardProps = {
+  title: string;
+  author?: string;
+  cover?: string;
+  /** Read and download links, for a book whose publisher allowed it; with their labels. */
+  file?: BookFile & { readLabel: string; downloadLabel: string };
+};
 
-/** A recommended book: its cover (or a plain one drawn with the title), the title and, if given, the author. No link. */
-export function BookCard({ title, author, cover }: BookCardProps) {
+/**
+ * A recommended book: its cover (or a plain one drawn with the title), the title and, if given, the author. No link,
+ * except read and download for a book whose publisher allowed it.
+ */
+export function BookCard({ title, author, cover, file }: BookCardProps) {
   return (
     <article
       data-random-pick="highlight"
@@ -38,6 +49,30 @@ export function BookCard({ title, author, cover }: BookCardProps) {
           <p dir="auto" className="mt-1 text-xs text-muted sm:text-sm">
             {author}
           </p>
+        )}
+        {/* Icon buttons, side by side; on the narrowest phones they wrap onto two rows rather than spill. */}
+        {file && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            <a
+              href={file.read}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${file.readLabel}: ${title}`}
+              title={file.readLabel}
+              className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-primary transition-colors hover:border-line-strong"
+            >
+              <Eye aria-hidden="true" className="size-4" />
+            </a>
+            <a
+              href={file.download}
+              download
+              aria-label={`${file.downloadLabel}: ${title}`}
+              title={file.downloadLabel}
+              className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-primary transition-colors hover:border-line-strong"
+            >
+              <Download aria-hidden="true" className="size-4" />
+            </a>
+          </div>
         )}
       </div>
     </article>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { localePath } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { entertainmentGroups } from "@/content/entertainment";
+import { zadBooks } from "@/content/zad-books";
+import type { Localized } from "@/content/types";
 import { BookCard } from "@/components/entertainment/book-card";
 import { EntertainmentShell } from "@/components/entertainment/entertainment-shell";
 import { RandomPick } from "@/components/entertainment/random-pick";
@@ -11,13 +13,22 @@ import { RandomPick } from "@/components/entertainment/random-pick";
 const PATH = "/entertainment/books";
 const allBooks = entertainmentGroups.flatMap((group) => group.books.flatMap((category) => category.items));
 
+// A plain string is the same on both language pages; a localized one (Zad's books) follows the page.
+const inLocale = (value: string | Localized, locale: Locale) => (typeof value === "string" ? value : value[locale]);
+
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const t = dict.entertainment;
-  // Search results show the titles of the first books, since people search for them by name.
-  const titles = allBooks.slice(0, 6).map((book) => book.title);
+  // Search results show the titles of the first books, since people search for them by name; Zad's series by its own
+  // name, once, not its 28 subject-and-level titles.
+  const featured = entertainmentGroups.flatMap((group) =>
+    group.books.flatMap((category) =>
+      category === zadBooks ? [category.title[locale]] : category.items.map((book) => inLocale(book.title, locale)),
+    ),
+  );
+  const titles = featured.slice(0, 6);
   const separator = locale === "ar" ? "، " : ", ";
-  const more = allBooks.length > titles.length ? "…" : ".";
+  const more = featured.length > titles.length ? "…" : ".";
   return pageMetadata({
     locale,
     dict,
@@ -38,14 +49,27 @@ export default async function EntertainmentBooksPage() {
     categories: group.books.map((category) => ({
       id: category.id,
       title: category.title[locale],
-      items: category.items.map((book) => ({
-        key: book.title,
-        node: <BookCard title={book.title} author={book.author} cover={book.cover} />,
-      })),
+      note: category.note?.[locale],
+      noteLink: category.noteLink && { label: category.noteLink.label[locale], href: category.noteLink.url[locale] },
+      items: category.items.map((book) => {
+        const title = inLocale(book.title, locale);
+        return {
+          key: title,
+          node: (
+            <BookCard
+              title={title}
+              author={book.author && inLocale(book.author, locale)}
+              cover={book.cover}
+              file={book.file && { ...book.file[locale], readLabel: t.books.read, downloadLabel: t.books.download }}
+            />
+          ),
+        };
+      }),
     })),
   }));
 
-  // Structured data for search engines: this page is a list of these books, with their authors and covers.
+  // Structured data for search engines: this page is a list of these books, with their authors, covers, what they
+  // cover and where they are read.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -59,8 +83,13 @@ export default async function EntertainmentBooksPage() {
         position: index + 1,
         item: {
           "@type": "Book",
-          name: book.title,
-          ...(book.author && { author: { "@type": "Person", name: book.author } }),
+          name: inLocale(book.title, locale),
+          // Zad's books are by an academy, the others by a person.
+          ...(book.author && {
+            author: { "@type": typeof book.author === "string" ? "Person" : "Organization", name: inLocale(book.author, locale) },
+          }),
+          ...(book.about && { description: book.about[locale] }),
+          ...(book.file && { url: book.file[locale].read }),
           ...(book.cover && { image: `${siteConfig.url}${book.cover}` }),
         },
       })),
