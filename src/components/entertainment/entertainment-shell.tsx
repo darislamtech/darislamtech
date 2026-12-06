@@ -21,7 +21,7 @@ export type EntertainmentGroupView = {
     note?: string;
     noteLink?: { label: string; href: string };
     items: { key: string; node: React.ReactNode }[];
-    /** Shown instead of the grid of items (the videos page uses a sortable row). */
+    /** Shown instead of the grid of items (the videos and books pages use a row). */
     content?: React.ReactNode;
   }[];
 };
@@ -49,8 +49,8 @@ type EntertainmentShellProps = {
   groups: EntertainmentGroupView[];
   /** Shown under a category with nothing in it yet, or once in a tab with no categories. */
   empty: string;
-  /** Grid columns for this kind of card. */
-  gridClassName: string;
+  /** Grid columns for this kind of card; not needed when every category brings its own content (videos, books). */
+  gridClassName?: string;
 };
 
 /**
@@ -129,7 +129,7 @@ function GroupTabs({
   groups: EntertainmentGroupView[];
   groupToolbar?: React.ReactNode;
   empty: string;
-  gridClassName: string;
+  gridClassName?: string;
 }) {
   return (
     <Tabs

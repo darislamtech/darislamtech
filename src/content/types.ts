@@ -77,8 +77,11 @@ export type RecommendedBook = {
   about?: Localized;
   /** Read and download links, only for books whose publisher allowed it (Zad Academy). */
   file?: Localized<BookFile>;
-  /** Cover image in public/, e.g. "/entertainment/books/<name>.jpg". Without it a plain cover with the title is drawn. */
-  cover?: string;
+  /**
+   * Cover image in public/, e.g. "/entertainment/books/<name>.jpg"; a localized one when each language's edition has its
+   * own cover (Zad's books). Without it a plain cover with the title is drawn.
+   */
+  cover?: string | Localized;
 };
 
 export type RecommendedPlaylist = {

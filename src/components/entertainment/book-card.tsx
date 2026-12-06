@@ -27,7 +27,7 @@ export function BookCard({ title, author, cover, file }: BookCardProps) {
             src={cover}
             alt=""
             fill
-            sizes="(min-width: 1024px) 16vw, (min-width: 768px) 20vw, (min-width: 640px) 25vw, 33vw"
+            sizes="(min-width: 1024px) 16vw, (min-width: 768px) 20vw, (min-width: 640px) 25vw, 40vw"
             className="object-cover"
           />
         ) : (

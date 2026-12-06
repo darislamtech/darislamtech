@@ -36,6 +36,10 @@ const drive = (id: string) => ({
   download: `https://drive.google.com/uc?export=download&id=${id}`,
 });
 
+// Each book's cover, the first page of its file in each language's edition, in public/ (level counted from 1).
+const cover = (level: number, id: ZadBook["id"]) =>
+  text(`/entertainment/books/zad/level-${level}-${id}-ar.jpg`, `/entertainment/books/zad/level-${level}-${id}-en.jpg`);
+
 // Each level's books are read in our order of the subjects (the owner's choice), not Zad's.
 const subjectOrder = ["aqeedah", "fiqh", "tarbiyah", "hadith", "seerah", "tafsir", "arabic"] as const;
 
@@ -307,6 +311,7 @@ export const zadBooks: EntertainmentCategory<RecommendedBook> = {
         author: text("أكاديمية زاد", "Zad Academy"),
         about: book.contents,
         file: book.file,
+        cover: cover(index + 1, book.id),
       })),
   ),
 };
