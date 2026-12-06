@@ -78,9 +78,15 @@ export function CardRow({ items, labels, itemClassName, gapClassName, arrowTopCl
 
   return (
     <div className="relative @container">
+      {/* A sideways scroller clips whatever is drawn outside it, such as the random pick's gold outline and focus
+          rings, so it gets 8px of room on every side, cancelled by a negative margin: the cards' widths and the
+          arrows (placed from the outer box) stay as they are. */}
       <div
         ref={scroller}
-        className={cn("flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", gapClassName)}
+        className={cn(
+          "-m-2 flex snap-x snap-mandatory scroll-px-2 overflow-x-auto p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          gapClassName,
+        )}
       >
         {items.map((item) => (
           <div key={item.key} className={cn("shrink-0 snap-start", itemClassName)}>
