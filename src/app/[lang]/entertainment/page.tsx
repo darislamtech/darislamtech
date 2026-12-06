@@ -127,7 +127,6 @@ export default async function EntertainmentPage() {
         description={t.description}
         groups={[allTab, ...groups]}
         empty={t.empty}
-        gridClassName="sm:grid-cols-2 lg:grid-cols-3"
         toolbar={<RandomPick label={t.random.videos} />}
         // The sort orders the rows of the group tabs; «الكل» keeps its random order.
         groupToolbar={<VideoSortControl label={t.sortLabel} options={sortOptions} />}

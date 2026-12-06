@@ -16,7 +16,7 @@ const ourChannel: RecommendedChannel = {
 export const entertainmentGroups: EntertainmentGroup[] = [
   {
     id: "cultural",
-    title: { ar: "محتوى ترفيهي تثقيفي", en: "Cultural entertainment" },
+    title: { ar: "محتوى ديني", en: "Islamic content" },
     videos: [
       {
         id: "music",
@@ -534,7 +534,7 @@ export const entertainmentGroups: EntertainmentGroup[] = [
   },
   {
     id: "tech",
-    title: { ar: "محتوى ترفيهي تقني", en: "Tech entertainment" },
+    title: { ar: "محتوى تقني", en: "Tech content" },
     videos: [
       {
         id: "ai-jobs",

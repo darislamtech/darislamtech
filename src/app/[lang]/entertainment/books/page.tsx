@@ -7,6 +7,7 @@ import { entertainmentGroups } from "@/content/entertainment";
 import { zadBooks } from "@/content/zad-books";
 import type { Localized } from "@/content/types";
 import { BookCard } from "@/components/entertainment/book-card";
+import { CardRow } from "@/components/entertainment/card-row";
 import { EntertainmentShell } from "@/components/entertainment/entertainment-shell";
 import { RandomPick } from "@/components/entertainment/random-pick";
 
@@ -46,12 +47,8 @@ export default async function EntertainmentBooksPage() {
   const groups = entertainmentGroups.map((group) => ({
     id: group.id,
     label: group.title[locale],
-    categories: group.books.map((category) => ({
-      id: category.id,
-      title: category.title[locale],
-      note: category.note?.[locale],
-      noteLink: category.noteLink && { label: category.noteLink.label[locale], href: category.noteLink.url[locale] },
-      items: category.items.map((book) => {
+    categories: group.books.map((category) => {
+      const items = category.items.map((book) => {
         const title = inLocale(book.title, locale);
         return {
           key: title,
@@ -59,13 +56,32 @@ export default async function EntertainmentBooksPage() {
             <BookCard
               title={title}
               author={book.author && inLocale(book.author, locale)}
-              cover={book.cover}
+              cover={book.cover && inLocale(book.cover, locale)}
               file={book.file && { ...book.file[locale], readLabel: t.books.read, downloadLabel: t.books.download }}
             />
           ),
         };
-      }),
-    })),
+      });
+      return {
+        id: category.id,
+        title: category.title[locale],
+        note: category.note?.[locale],
+        noteLink: category.noteLink && { label: category.noteLink.label[locale], href: category.noteLink.url[locale] },
+        items,
+        // One row per category, scrolled sideways like the videos (owner's choice): six at a time on large screens,
+        // two and a half on phones.
+        content: (
+          <CardRow
+            items={items}
+            labels={{ previous: t.previous, next: t.next }}
+            gapClassName="gap-3 sm:gap-5"
+            itemClassName="w-[40%] sm:w-[calc((100%-3.75rem)/4)] md:w-[calc((100%-5rem)/5)] lg:w-[calc((100%-6.25rem)/6)]"
+            // Over the middle of the 2:3 covers: three quarters of the card width down.
+            arrowTopClassName="top-[calc((100cqw-3.75rem)/4*0.75)] md:top-[calc((100cqw-5rem)/5*0.75)] lg:top-[calc((100cqw-6.25rem)/6*0.75)]"
+          />
+        ),
+      };
+    }),
   }));
 
   // Structured data for search engines: this page is a list of these books, with their authors, covers, what they
@@ -90,7 +106,7 @@ export default async function EntertainmentBooksPage() {
           }),
           ...(book.about && { description: book.about[locale] }),
           ...(book.file && { url: book.file[locale].read }),
-          ...(book.cover && { image: `${siteConfig.url}${book.cover}` }),
+          ...(book.cover && { image: `${siteConfig.url}${inLocale(book.cover, locale)}` }),
         },
       })),
     },
@@ -110,7 +126,6 @@ export default async function EntertainmentBooksPage() {
         groups={groups}
         empty={t.books.empty}
         toolbar={<RandomPick label={t.random.books} />}
-        gridClassName="grid-cols-3 gap-x-3 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6"
       />
     </>
   );
