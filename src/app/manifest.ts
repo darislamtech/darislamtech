@@ -3,7 +3,7 @@ import { defaultLocale } from "@/i18n/config";
 import { THEME_COLORS } from "@/components/theme/colors";
 import ar from "@/i18n/dictionaries/ar.json";
 
-// Web app manifest (makes the site installable as a PWA). The installed app opens on "/", which src/proxy.ts sends to
+// Web app manifest (makes the site installable as a PWA). The installed app opens on "/", which src/proxy.ts shows in
 // the visitor's saved language or their browser's language, like the website. Name and direction stay Arabic.
 export default function manifest(): MetadataRoute.Manifest {
   return {

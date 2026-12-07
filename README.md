@@ -15,7 +15,7 @@ The Dar Islam & Technology website — a free, open-source educational and da'wa
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000 → redirects to the visitor's language (/ar or /en)
+npm run dev      # http://localhost:3000 → the Arabic home page, or /en for English visitors
 npm run build    # production build
 npm run lint
 ```
@@ -24,7 +24,7 @@ npm run lint
 
 ```
 src/
-  app/[lang]/          # every page lives under /ar or /en
+  app/[lang]/          # every page lives under /ar or /en (the Arabic home page is served at /)
     page.tsx           # Home
     content/           # Articles, news, featured videos (+ [slug] detail)
     entertainment/     # Recommendations: videos, channels/, books/, playlists/ (groups → categories → items); the videos page opens on «الكل» (all videos, shuffled)
@@ -35,7 +35,7 @@ src/
   content/             # site content as typed data — edit these to publish
   i18n/dictionaries/   # UI text: ar.json (source of truth) and en.json
   config/site.ts       # email and social accounts
-  proxy.ts             # sends / to the visitor's language (saved choice, else English browsers → /en, others → /ar)
+  proxy.ts             # / shows the Arabic home page or sends English visitors to /en; /ar → /; other paths without a language → the visitor's language
 docs/                  # site documentation (Arabic), current state only
 ```
 

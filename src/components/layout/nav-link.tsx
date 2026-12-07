@@ -12,7 +12,7 @@ type NavLinkProps = {
 
 export function NavLink({ href, className, onNavigate, children }: NavLinkProps) {
   const pathname = usePathname();
-  // "/ar" (home) only matches exactly; sections also match their sub-pages.
+  // The home page ("/" or "/en") only matches exactly; sections also match their sub-pages.
   const isHome = href.split("/").length === 2;
   const isActive = isHome ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 

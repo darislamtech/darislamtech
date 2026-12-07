@@ -6,6 +6,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { InstallPrompt } from "@/components/layout/install-prompt";
+import { RememberLocale } from "@/components/layout/remember-locale";
 import { THEME_COLORS } from "@/components/theme/colors";
 import { ThemeScript } from "@/components/theme/theme-script";
 import "../globals.css";
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </main>
         <SiteFooter locale={locale} dict={dict} />
         <InstallPrompt labels={dict.install} />
+        <RememberLocale locale={locale} />
       </body>
     </html>
   );

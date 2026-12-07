@@ -21,11 +21,18 @@ export default function GlobalNotFound() {
             Page not found
           </p>
           <div className="mt-8 flex justify-center gap-3">
-            <Link href="/ar" className="rounded-full bg-primary-fill px-5 py-2.5 text-sm font-semibold text-on-primary">
+            {/* No prefetch: prefetching "/ar" would run its redirect, which saves Arabic as the visitor's language
+                before any click. "/ar" (not "/") so the Arabic button always opens Arabic. */}
+            <Link
+              href="/ar"
+              prefetch={false}
+              className="rounded-full bg-primary-fill px-5 py-2.5 text-sm font-semibold text-on-primary"
+            >
               الرئيسية
             </Link>
             <Link
               href="/en"
+              prefetch={false}
               lang="en"
               className="rounded-full border border-line-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink"
             >
