@@ -25,6 +25,8 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
             </Badge>
           </div>
           <h1 className="mt-7 animate-fade-up font-display text-[2.6rem] leading-[1.2] font-bold text-ink [animation-delay:80ms] sm:text-6xl lg:text-[4.25rem] ltr:tracking-tight ltr:lg:text-[3.6rem]">
+            {/* The site name heads the h1: Google checks that the home page itself uses the name it shows above results. */}
+            <span className="mb-4 block font-sans text-xl font-semibold text-primary sm:text-2xl">{dict.brand.name}</span>
             <span className="block">{home.titleLead}</span>
             <span className="relative inline-block text-tone-mint">
               {home.titleAccent}

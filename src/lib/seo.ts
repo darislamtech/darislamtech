@@ -10,7 +10,7 @@ const shareImage = { url: "/og-image.png", width: 1200, height: 630 };
 
 /**
  * ar/en/x-default alternates for a path after the locale ("" for home, "/about", ...). x-default is the same path
- * without a locale, which src/proxy.ts sends to the visitor's language.
+ * without a locale, which src/proxy.ts sends to the visitor's language (for home, "/" is also the Arabic page).
  */
 export function languageAlternates(path: string) {
   return {

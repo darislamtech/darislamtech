@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { locales } from "@/i18n/config";
+import { localePath, locales } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 function subscribe(onChange: () => void) {
@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 /** Overlays the homepage hero; gains a surface and border once scrolled. (Codex) */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = locales.some((locale) => pathname === `/${locale}` || pathname === `/${locale}/`);
+  const isHome = locales.some((locale) => pathname === localePath(locale) || pathname === `/${locale}/`);
   const scrolled = useSyncExternalStore(
     subscribe,
     () => window.scrollY > 8,

@@ -23,6 +23,9 @@ export default async function HomePage() {
   const dict = await getDictionary();
   const home = dict.home;
 
+  // Other names of the site, in order of preference; Google asks for the domain in lowercase as the last one.
+  const alternateName = [en.brand.name, "darislamtech", "darislamtech.com"];
+
   // Structured data for search engines: who publishes the site, its logo, email and accounts.
   const jsonLd = {
     "@context": "https://schema.org",
@@ -32,7 +35,7 @@ export default async function HomePage() {
         "@type": "Organization",
         "@id": `${siteConfig.url}/#organization`,
         name: ar.brand.name,
-        alternateName: [en.brand.name, "darislamtech"],
+        alternateName,
         url: siteConfig.url,
         logo: `${siteConfig.url}/icons/icon-512.png`,
         email: siteConfig.email,
@@ -45,7 +48,7 @@ export default async function HomePage() {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         name: ar.brand.name,
-        alternateName: [en.brand.name, "darislamtech"],
+        alternateName,
         url: `${siteConfig.url}/`,
         publisher: { "@id": `${siteConfig.url}/#organization` },
       },

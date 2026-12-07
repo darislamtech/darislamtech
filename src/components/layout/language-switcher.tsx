@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Languages } from "lucide-react";
-import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
+import { rememberLocale } from "@/lib/locale-cookie";
 
 type LanguageSwitcherProps = {
   locale: Locale;
@@ -19,14 +19,17 @@ export function LanguageSwitcher({ locale, label, ariaLabel, className }: Langua
   const target: Locale = locale === "ar" ? "en" : "ar";
   const rest = pathname.split("/").slice(2).join("/");
 
-  // Remember the choice for a year, so the next visit to the site without a language opens in it (src/proxy.ts).
+  // Remember the choice before leaving: the Arabic home page is "/", which opens in the saved language.
   function rememberChoice() {
-    document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
+    rememberLocale(target);
   }
 
+  // A plain link (full page load), not next/link: next/link would prefetch "/" while the cookie still says English,
+  // keep the proxy's redirect to /en, and reuse it on click. Changing language reloads the whole page anyway
+  // (<html lang dir> changes).
   return (
-    <Link
-      href={`/${target}${rest ? `/${rest}` : ""}`}
+    <a
+      href={localePath(target, rest ? `/${rest}` : "")}
       hrefLang={target}
       lang={target}
       aria-label={ariaLabel}
@@ -38,6 +41,6 @@ export function LanguageSwitcher({ locale, label, ariaLabel, className }: Langua
     >
       <Languages aria-hidden="true" className="size-4" />
       <span className="max-sm:hidden">{label}</span>
-    </Link>
+    </a>
   );
 }
