@@ -80,7 +80,7 @@ export const auth = betterAuth({
     deleteUser: { enabled: true },
   },
   databaseHooks: {
-    // Keep only the name and email: drop the Google profile picture.
+    // Keep only the name, email and Google's verified flag (with the Google account ID on the account row): drop the picture.
     user: {
       create: { before: async (user) => ({ data: { ...user, image: null } }) },
       update: { before: async (user) => ({ data: { ...user, image: null } }) },
@@ -95,7 +95,8 @@ export const auth = betterAuth({
     session: {
       create: {
         before: async (session) => ({ data: { ...session, ipAddress: null, userAgent: null } }),
-        // Better Auth never deletes expired rows on its own: clear expired sessions and sign-in states on each sign-in.
+        // Better Auth never deletes expired sessions on its own, and clears expired sign-in states only when one is read:
+        // clear both on each sign-in.
         // A failed cleanup must not block the sign-in itself; the next sign-in tries again.
         after: async () => {
           const now = new Date();

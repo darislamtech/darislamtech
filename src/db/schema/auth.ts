@@ -10,7 +10,7 @@ const updatedAt = () =>
     .$onUpdate(() => new Date())
     .notNull();
 
-/** A learner. Only the name and email from Google are kept: the profile picture is dropped (see `src/lib/auth.ts`). */
+/** A learner. From Google only the name, email and verified flag are kept: the profile picture is dropped (see `src/lib/auth.ts`). */
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),

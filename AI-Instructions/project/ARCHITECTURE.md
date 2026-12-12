@@ -5,7 +5,7 @@ Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript + T
 ## Layout
 ```
 next.config.ts              # security headers, Content-Security-Policy (production host only), vercel.app → domain redirect
-drizzle.config.ts           # drizzle-kit: schema in src/db/schema, migrations in src/db/migrations, DATABASE_URL from .env.local
+drizzle.config.ts           # drizzle-kit: schema in src/db/schema, migrations in src/db/migrations, database from .env.local (DATABASE_URL_UNPOOLED, else DATABASE_URL)
 SECURITY.md                 # how to report a vulnerability
 public/og-image.png         # 1200×630 share image used by every page
 src/

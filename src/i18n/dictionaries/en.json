@@ -501,7 +501,7 @@
     "eyebrow": "Privacy",
     "title": "Privacy policy",
     "description": "In short: we don't track you, show ads, or sell any data. An account is optional, and it keeps only what signing in needs.",
-    "updated": "Last updated: 12 December 2026",
+    "updated": "Last updated: 13 December 2026",
     "sections": [
       {
         "title": "What we keep on your device",
@@ -517,9 +517,9 @@
         "points": [
           "An account is optional, and you sign in with Google only, with no password. Signing in takes you to Google's page, where Google's privacy policy applies.",
           "We ask Google for your basic profile: your name, email and picture (Google doesn't give the name without the picture), and for no other permission.",
-          "Of these we keep your name, your email, your Google account number (to recognize you when you sign in again) and whether Google has verified your email; we don't keep your picture.",
+          "Of these we keep your name, your email, your Google account number (to recognize you when you sign in again) whether Google has verified your email, and when you created your account and each time you signed in; we don't keep your picture.",
           "When you sign in, Google sends sign-in tokens we don't need afterwards, so we don't keep them.",
-          "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically. During sign-in only, a short-lived cookie protects the sign-in itself.",
+          "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically at the next sign-in on the site. During sign-in only, a short-lived cookie protects the sign-in itself.",
           "This data is kept in the site's own database on the Neon service.",
           "You can sign out or delete your account for good at any time from your account page; your name, email and everything that belongs to your account are deleted from the database, and may stay in its backups for a short time before they are erased."
         ]
