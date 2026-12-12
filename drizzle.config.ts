@@ -9,7 +9,8 @@ export default defineConfig({
   schema: "./src/db/schema/index.ts",
   out: "./src/db/migrations",
   dialect: "postgresql",
-  dbCredentials: { url: process.env.DATABASE_URL ?? "" },
+  // Migrations use the direct connection when there is one (Neon recommends it over the pooled DATABASE_URL).
+  dbCredentials: { url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || "" },
   strict: true,
   verbose: true,
 });

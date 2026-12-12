@@ -15,9 +15,9 @@ Package manager: npm. Node 24.
 
 ## Environment variables
 - Accounts (required for `/account`; without them the site still builds and the other pages work):
-  - `DATABASE_URL`: Postgres connection string. Vercel: set by the Neon integration (store `darislamtech-db`, Frankfurt); each preview deployment gets its own Neon branch copied from production, without later migrations until they reach production. Locally: the Neon `dev` branch, never production.
+  - `DATABASE_URL`: Postgres connection string. Vercel: set by the Neon integration (store `darislamtech-db`, Frankfurt); each preview deployment gets its own Neon branch copied from production, without later migrations until they reach production. Before production holds learners' data this must change (previews branched from `dev`, or no database for previews), so unreviewed code never runs on a copy of their data and a deleted account leaves no copies (owner decision pending). Locally: the Neon `dev` branch, never production.
   - `BETTER_AUTH_URL`: `https://darislamtech.com` in Vercel production, `http://localhost:3000` locally.
-  - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally and in production.
+  - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally, in preview and in production. Without it every auth call fails (the build still passes), so `/account` errors on that deployment.
   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: the OAuth client of the Google Cloud project owned by darislamtech@gmail.com (project `darislamtech-517519`, client «darislamtech.com»; redirect URIs `https://darislamtech.com/api/auth/callback/google`, `http://localhost:3000/api/auth/callback/google`, and `http://localhost:3107/api/auth/callback/google` for an agent's own test server, started with `BETTER_AUTH_URL=http://localhost:3107`).
   - Locally all of them go in `.env.local` (git-ignored).
 - `YOUTUBE_API_KEY` (optional): YouTube Data API key for video view counts. Set in Vercel (production + preview). Locally, put it in `.env.local` (git-ignored); without it the site still builds and view counts come from the watch page or stay empty.

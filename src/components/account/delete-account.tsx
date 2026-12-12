@@ -53,7 +53,7 @@ export function DeleteAccount({ returnTo, text }: { returnTo: string; text: Dele
       </h2>
       <p className="leading-relaxed text-ink-2">{text.body}</p>
 
-      {state === "idle" && (
+      {(state === "idle" || state === "error") && (
         <button type="button" onClick={() => setState("confirming")} className={buttonClasses({ variant: "secondary" })}>
           {text.delete}
         </button>

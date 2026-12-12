@@ -39,7 +39,7 @@ export const session = pgTable(
   (table) => [index("session_user_id_idx").on(table.userId)],
 );
 
-/** The Google account a learner signs in with. Google's tokens are stored encrypted (`account.encryptOAuthTokens`). */
+/** The Google account a learner signs in with. The token columns stay empty: src/lib/auth.ts drops Google's tokens. */
 export const account = pgTable(
   "account",
   {

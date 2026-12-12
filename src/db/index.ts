@@ -16,6 +16,8 @@ const pool =
     // Serverless functions run many small instances: keep each one's pool small and let idle connections go.
     max: 5,
     idleTimeoutMillis: 10_000,
+    // Fail fast instead of hanging the request until the function times out when the database can't be reached.
+    connectionTimeoutMillis: 10_000,
   });
 
 if (process.env.NODE_ENV !== "production") globalForDb.dbPool = pool;
