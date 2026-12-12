@@ -517,7 +517,7 @@
         "points": [
           "An account is optional, and you sign in with Google only, with no password. Signing in takes you to Google's page, where Google's privacy policy applies.",
           "We ask Google for your basic profile: your name, email and picture (Google doesn't give the name without the picture), and for no other permission.",
-          "Of these we keep your name, your email, your Google account number (to recognize you when you sign in again) whether Google has verified your email, and when you created your account and each time you signed in; we don't keep your picture.",
+          "Of these we keep your name, your email, your Google account number (to recognize you when you sign in again), whether Google has verified your email, and when you created your account and last signed in; we don't keep your picture.",
           "When you sign in, Google sends sign-in tokens we don't need afterwards, so we don't keep them.",
           "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically at the next sign-in on the site. During sign-in only, a short-lived cookie protects the sign-in itself.",
           "This data is kept in the site's own database on the Neon service.",

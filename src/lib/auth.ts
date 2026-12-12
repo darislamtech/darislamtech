@@ -95,8 +95,8 @@ export const auth = betterAuth({
     session: {
       create: {
         before: async (session) => ({ data: { ...session, ipAddress: null, userAgent: null } }),
-        // Better Auth never deletes expired sessions on its own, and clears expired sign-in states only when one is read:
-        // clear both on each sign-in.
+        // Better Auth deletes an expired session only when its cookie comes back, and an expired sign-in state only when one
+        // is read: clear both on each sign-in.
         // A failed cleanup must not block the sign-in itself; the next sign-in tries again.
         after: async () => {
           const now = new Date();
