@@ -10,9 +10,24 @@ Package manager: npm. Node 24.
 | Type check | `npx tsc --noEmit` |
 | Build | `npm run build` |
 | Run production build | `npm run start` |
+| New migration after a schema change | `npm run db:generate` (writes SQL to `src/db/migrations`, no database needed) |
+| Apply migrations to the database in `DATABASE_URL` | `npm run db:migrate` (locally the Neon `dev` branch; production only per `workflows/database-change.md`) |
 
 ## Environment variables
+- Accounts (required for `/account`; without them the site still builds and the other pages work):
+  - `DATABASE_URL`: Postgres connection string. Vercel: set by the Neon integration (store `darislamtech-db`, Frankfurt); each preview deployment gets its own Neon branch copied from production, without later migrations until they reach production. Locally: the Neon `dev` branch, never production.
+  - `BETTER_AUTH_URL`: `https://darislamtech.com` in Vercel production, `http://localhost:3000` locally.
+  - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally and in production.
+  - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: the OAuth client of the Google Cloud project owned by darislamtech@gmail.com (project `darislamtech-517519`, client «darislamtech.com»; redirect URIs `https://darislamtech.com/api/auth/callback/google`, `http://localhost:3000/api/auth/callback/google`, and `http://localhost:3107/api/auth/callback/google` for an agent's own test server, started with `BETTER_AUTH_URL=http://localhost:3107`).
+  - Locally all of them go in `.env.local` (git-ignored).
 - `YOUTUBE_API_KEY` (optional): YouTube Data API key for video view counts. Set in Vercel (production + preview). Locally, put it in `.env.local` (git-ignored); without it the site still builds and view counts come from the watch page or stay empty.
+
+## Database migrations
+| Migration | What it does | `dev` branch | Production |
+|---|---|---|---|
+| `0000_auth_tables.sql` | Better Auth tables: user, session, account, verification | applied 2026-12-12 (claude) | not applied yet |
+
+Rollback before any real data: drop the tables of that migration. After learners exist: a new migration, never an edit or a drop.
 
 ## Verification
 - No automated test suite exists yet. Verify with lint, type check and build, then check the affected pages in both Arabic (`/ar/...`, home at `/`) and English (`/en/...`), at desktop and mobile width.

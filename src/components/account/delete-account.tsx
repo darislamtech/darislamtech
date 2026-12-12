@@ -1,0 +1,104 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+import { buttonClasses } from "@/components/ui";
+
+type DeleteAccountText = {
+  title: string;
+  body: string;
+  delete: string;
+  confirm: string;
+  cancel: string;
+  reauth: string;
+  reauthButton: string;
+  error: string;
+};
+
+// Better Auth asks for a recent sign-in before deleting an account that has no password (all of ours): a session
+// older than a day gets this code, and the learner signs in again first.
+const RECENT_SIGN_IN_REQUIRED = "SESSION_EXPIRED";
+
+/** Deletes the learner's account for good, after a second click to confirm. */
+export function DeleteAccount({ returnTo, text }: { returnTo: string; text: DeleteAccountText }) {
+  const router = useRouter();
+  const [state, setState] = useState<"idle" | "confirming" | "pending" | "reauth" | "error">("idle");
+
+  async function deleteAccount() {
+    setState("pending");
+    const { error } = await authClient.deleteUser();
+    if (error) {
+      setState(error.code === RECENT_SIGN_IN_REQUIRED ? "reauth" : "error");
+      return;
+    }
+    // The account and its session are gone: show the signed-out page.
+    router.refresh();
+  }
+
+  async function signInAgain() {
+    setState("pending");
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: returnTo,
+      errorCallbackURL: returnTo,
+    });
+    if (error) setState("error");
+  }
+
+  return (
+    <section aria-labelledby="delete-account-title" className="space-y-3">
+      <h2 id="delete-account-title" className="font-display text-lg font-semibold text-ink">
+        {text.title}
+      </h2>
+      <p className="leading-relaxed text-ink-2">{text.body}</p>
+
+      {state === "idle" && (
+        <button type="button" onClick={() => setState("confirming")} className={buttonClasses({ variant: "secondary" })}>
+          {text.delete}
+        </button>
+      )}
+
+      {(state === "confirming" || state === "pending") && (
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={deleteAccount}
+            disabled={state === "pending"}
+            className={buttonClasses({
+              variant: "secondary",
+              className: "border-danger text-danger-ink hover:border-danger hover:bg-danger-soft",
+            })}
+          >
+            {text.confirm}
+          </button>
+          <button
+            type="button"
+            onClick={() => setState("idle")}
+            disabled={state === "pending"}
+            className={buttonClasses({ variant: "ghost" })}
+          >
+            {text.cancel}
+          </button>
+        </div>
+      )}
+
+      {state === "reauth" && (
+        <div className="space-y-3">
+          <p role="alert" className="leading-relaxed text-ink-2">
+            {text.reauth}
+          </p>
+          <button type="button" onClick={signInAgain} className={buttonClasses()}>
+            {text.reauthButton}
+          </button>
+        </div>
+      )}
+
+      {state === "error" && (
+        <p role="alert" className="text-sm text-ink-2">
+          {text.error}
+        </p>
+      )}
+    </section>
+  );
+}

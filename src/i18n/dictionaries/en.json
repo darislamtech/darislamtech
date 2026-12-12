@@ -500,8 +500,8 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy policy",
-    "description": "In short: we don't track you, show ads, sell any data, or ask you for an account.",
-    "updated": "Last updated: 7 December 2026",
+    "description": "In short: we don't track you, show ads, or sell any data. An account is optional, and it keeps only your name and email.",
+    "updated": "Last updated: 12 December 2026",
     "sections": [
       {
         "title": "What we keep on your device",
@@ -513,10 +513,21 @@
         ]
       },
       {
+        "title": "Your account (optional)",
+        "points": [
+          "An account is optional, and you sign in with Google only, with no password. Signing in takes you to Google's page, where Google's privacy policy applies.",
+          "From your Google account we keep only your name and email, not your picture. We ask Google for no permission beyond knowing your name and email.",
+          "When you sign in, Google sends sign-in tokens we don't need afterwards, so we don't keep them.",
+          "To keep you signed in we put a session cookie in your browser and keep the session for 7 days, renewed while you use the site, without your IP address or your device or browser type.",
+          "This data is kept in the site's own database on the Neon service.",
+          "You can sign out or delete your account for good at any time from your account page; your name, email and everything that belongs to your account are deleted."
+        ]
+      },
+      {
         "title": "What we don't do",
         "points": [
           "We use no analytics or tracking tools, and show no ads.",
-          "There are no accounts or forms on the site that collect your data.",
+          "There are no forms on the site that collect your data, and the optional account keeps only what is listed under \"Your account\".",
           "We don't sell or share any data with anyone."
         ]
       },
@@ -548,5 +559,34 @@
       }
     ],
     "questions": "For any question about privacy, email us at:"
+  },
+  "account": {
+    "eyebrow": "Account",
+    "title": "My account",
+    "description": "Sign in with Google. We keep only your name and email, and you can delete your account at any time.",
+    "loading": "Loading…",
+    "signedOut": {
+      "title": "Sign in to your account",
+      "body": "Sign in with Google only, with no password. We keep your name and email, and nothing else."
+    },
+    "signIn": "Sign in with Google",
+    "signingIn": "Taking you to Google…",
+    "signInFailed": "Sign-in didn't finish. Please try again.",
+    "error": "Something went wrong. Please try again.",
+    "signedIn": {
+      "title": "Your account details",
+      "name": "Name",
+      "email": "Email"
+    },
+    "signOut": "Sign out",
+    "deleteAccount": {
+      "title": "Delete account",
+      "body": "Deletes your name, email and everything that belongs to your account for good. It can't be undone.",
+      "delete": "Delete my account",
+      "confirm": "Yes, delete it for good",
+      "cancel": "Cancel",
+      "reauth": "For your security, sign in with Google again, then delete your account.",
+      "reauthButton": "Sign in again"
+    }
   }
 }
