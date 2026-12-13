@@ -18,16 +18,16 @@ Package manager: npm. Node 24.
   - `DATABASE_URL`: Postgres connection string. Vercel: set by the Neon integration (store `darislamtech-db`, Frankfurt, Neon project `sparkling-mud-12029041`), **production only**. Preview deployments have no database (connection changed to Production only on 2026-12-13 by claude, under the owner's «اعمل انت كل حاجه»; before that previews used the production branch itself): unreviewed code never touches learners' data, and `/account` errors on previews, where Google sign-in can't work anyway. Neon keeps 6 hours of history (free plan), which is the "backups for a short time" on the privacy page. Neon's Data API is off; Neon's own Managed Better Auth is on but unused (its `neon_auth` schema is not ours). Locally: the Neon `dev` branch, never production.
   - `DATABASE_URL_UNPOOLED` (optional): the direct (non-pooled) URL of the same Neon branch as `DATABASE_URL`, used only by drizzle-kit (`npm run db:migrate`; `db:generate` also checks it matches `DATABASE_URL`). Vercel's Neon integration sets it; locally it may be left out.
   - `BETTER_AUTH_URL`: `https://darislamtech.com` in Vercel production (set 2026-12-13, claude), `http://localhost:3000` locally.
-  - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally and in production (not set in Vercel yet: the owner adds it as a Sensitive production variable). Without it every auth call fails (the build still passes), so `/account` errors on that deployment.
+  - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally and in production (Vercel production: set 2026-12-13 by the owner, production only). Without it every auth call fails (the build still passes), so `/account` errors on that deployment.
   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: the OAuth client of the Google Cloud project owned by darislamtech@gmail.com (project `darislamtech-517519`, client «darislamtech.com»; redirect URIs `https://darislamtech.com/api/auth/callback/google`, `http://localhost:3000/api/auth/callback/google`, and `http://localhost:3107/api/auth/callback/google` for an agent's own test server, started with `BETTER_AUTH_URL=http://localhost:3107`).
-  - Vercel production: `GOOGLE_CLIENT_ID` set 2026-12-13 (claude); `GOOGLE_CLIENT_SECRET` not set yet (the owner adds it as a Sensitive production variable). The client has one secret, created 2026-12-13 (ends `8gtM`); the 2026-12-12 one leaked into an agent's context and was disabled and deleted the same day.
+  - Vercel production: `GOOGLE_CLIENT_ID` set 2026-12-13 (claude); `GOOGLE_CLIENT_SECRET` set 2026-12-13 by the owner, production only. Both secrets are the readable "Config" kind; Vercel's API only turns a variable into "Secret" when its value is sent again, so the owner can re-add them as Secret from the dashboard. The client has one secret, created 2026-12-13 (ends `8gtM`); the 2026-12-12 one leaked into an agent's context and was disabled and deleted the same day.
   - Locally all of them go in `.env.local` (git-ignored).
 - `YOUTUBE_API_KEY` (optional): YouTube Data API key for video view counts. Set in Vercel (production + preview). Locally, put it in `.env.local` (git-ignored); without it the site still builds and view counts come from the watch page or stay empty.
 
 ## Database migrations
 | Migration | What it does | `dev` branch | Production |
 |---|---|---|---|
-| `0000_auth_tables.sql` | Better Auth tables: user, session, account, verification | applied 2026-12-12 (claude) | not applied yet |
+| `0000_auth_tables.sql` | Better Auth tables: user, session, account, verification | applied 2026-12-12 (claude) | applied 2026-12-13 after #53 merged (claude) |
 
 Rollback before any real data: drop the tables of that migration. After learners exist: a new migration, never an edit or a drop.
 
