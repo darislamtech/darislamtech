@@ -56,6 +56,6 @@ function preferredLocale(request: NextRequest): Locale {
 }
 
 export const config = {
-  // Skip Next.js internals and files with an extension (favicon.ico, images, ...).
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Skip Next.js internals, API routes (they have no locale) and files with an extension (favicon.ico, images, ...).
+  matcher: ["/((?!_next|api/|.*\\..*).*)"],
 };

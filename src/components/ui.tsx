@@ -32,10 +32,27 @@ const buttonSizes = {
   lg: "h-12 gap-2 px-6 text-base",
 };
 
+export type ButtonVariant = keyof typeof buttonVariants;
+export type ButtonSize = keyof typeof buttonSizes;
+
+/** The site's button look, shared by links (`ButtonLink`) and real `<button>`s. */
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  className,
+}: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
+  return cn(
+    "group inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60",
+    buttonVariants[variant],
+    buttonSizes[size],
+    className,
+  );
+}
+
 type ButtonLinkProps = {
   href: string;
-  variant?: keyof typeof buttonVariants;
-  size?: keyof typeof buttonSizes;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   external?: boolean;
   arrow?: boolean;
   className?: string;
@@ -51,12 +68,7 @@ export function ButtonLink({
   className,
   children,
 }: ButtonLinkProps) {
-  const classes = cn(
-    "group inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200",
-    buttonVariants[variant],
-    buttonSizes[size],
-    className,
-  );
+  const classes = buttonClasses({ variant, size, className });
   const content = (
     <>
       {children}
