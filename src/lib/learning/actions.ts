@@ -10,6 +10,7 @@ import { examAttempt, lessonSubmission, question, user, type ExamItem } from "@/
 import { getCourse } from "@/content/courses";
 import { isAvatar } from "@/content/avatars";
 import { getCurrentUser } from "@/lib/current-user";
+import { cleanName } from "@/lib/names";
 import { EXAM_GRACE_SECONDS, EXAM_MINUTES, EXAM_QUESTIONS } from "./grading";
 import { getCourseProgress, gradeAttempt } from "./progress";
 
@@ -176,14 +177,12 @@ export async function submitExam(attemptId: unknown): Promise<ActionResult> {
   return { ok: true };
 }
 
-const NAME_MAX = 60;
-
 /** Updates the learner's name (shown on their congratulation) and the avatar they picked from ours. */
 export async function updateProfile(name: unknown, avatar: unknown): Promise<ActionResult> {
   const learner = await getCurrentUser();
   if (!learner) return { ok: false, error: "signedOut" };
-  const trimmed = typeof name === "string" ? name.trim().replace(/\s+/g, " ") : "";
-  if (trimmed.length === 0 || trimmed.length > NAME_MAX) return invalid;
+  const trimmed = cleanName(name);
+  if (!trimmed) return invalid;
   if (avatar !== null && !isAvatar(avatar)) return invalid;
   await db.update(user).set({ name: trimmed, avatar }).where(eq(user.id, learner.id));
   refresh();

@@ -111,7 +111,8 @@ async function ExamForVisitor({ course, locale, dict }: { course: Course; locale
     );
   }
 
-  const progress = await getCourseProgress(user.id, course, new Date());
+  const now = new Date();
+  const progress = await getCourseProgress(user.id, course, now);
   const { exam } = progress;
 
   if (exam.state === "locked") {
@@ -132,7 +133,7 @@ async function ExamForVisitor({ course, locale, dict }: { course: Course; locale
       return (
         <ExamRunner
           attemptId={attempt.id}
-          deadline={attempt.deadline.toISOString()}
+          remainingMs={attempt.deadline.getTime() - now.getTime()}
           questions={questions}
           initialChosen={attempt.chosen}
           locale={locale}

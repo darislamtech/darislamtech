@@ -10,6 +10,7 @@ import { and, eq, lt, ne, notExists } from "drizzle-orm";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { actionEmail, sendEmail } from "./email";
+import { cleanName, NAME_MAX } from "./names";
 
 const NO_PROVIDER_TOKENS = {
   accessToken: null,
@@ -158,6 +159,9 @@ export const auth = betterAuth({
     facebook: {
       clientId: process.env.FACEBOOK_CLIENT_ID ?? "",
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET ?? "",
+      // Facebook gives an app the email only once its owner has confirmed it, but Better Auth marks it unconfirmed,
+      // which would send Facebook learners a "confirm your email" email. It is trusted for linking (accountLinking).
+      mapProfileToUser: () => ({ emailVerified: true }),
     },
   },
   account: {
@@ -166,7 +170,8 @@ export const auth = betterAuth({
     encryptOAuthTokens: true,
     // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
     // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
-    // else's email is never joined to their Google or Facebook. Both providers give only confirmed emails.
+    // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
+    // didn't make (the email tells them to ignore it). Both providers give only confirmed emails.
     accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
@@ -180,7 +185,17 @@ export const auth = betterAuth({
   databaseHooks: {
     // Keep only the name, email and verified flag (with the provider's account ID on the account row): drop the picture.
     user: {
-      create: { before: async (user) => ({ data: { ...user, image: null } }) },
+      // The name shows on the public congratulation, so it gets the profile editor's rule. Never refused (a long Google or
+      // Facebook name must not block signing in): cut to length, or the email's first part when it is empty.
+      create: {
+        before: async (user) => {
+          const name =
+            cleanName(String(user.name ?? "").trim().slice(0, NAME_MAX)) ??
+            cleanName(user.email.split("@")[0].slice(0, NAME_MAX)) ??
+            "—";
+          return { data: { ...user, name, image: null } };
+        },
+      },
       update: { before: async (user) => ({ data: { ...user, image: null } }) },
     },
     // Don't keep Google's or Facebook's tokens: we never call them after sign-in, and the ID token holds the name, email

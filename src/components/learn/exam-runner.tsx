@@ -19,18 +19,20 @@ function clock(locale: Locale, ms: number): string {
 /**
  * An exam in progress: the questions, each answer saved on the server as it is picked, a countdown to the deadline,
  * and sending (by the learner, or on its own when the time is up). The server keeps the real deadline; the countdown
- * only shows it.
+ * starts from the time left as the server measured it when it sent the page and runs on performance.now(), never on
+ * the device's clock, which may be set wrong.
  */
 export function ExamRunner({
   attemptId,
-  deadline,
+  remainingMs,
   questions,
   initialChosen,
   locale,
   text,
 }: {
   attemptId: number;
-  deadline: string;
+  /** Milliseconds left when the server rendered the page. */
+  remainingMs: number;
   questions: ExamQuestion[];
   initialChosen: Record<number, number>;
   locale: Locale;
@@ -40,29 +42,37 @@ export function ExamRunner({
   const [saveFailed, setSaveFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
-  const [now, setNow] = useState<number | null>(null);
+  const [sendFailed, setSendFailed] = useState(false);
+  const [left, setLeft] = useState<number | null>(null);
   const sent = useRef(false);
-  const end = new Date(deadline).getTime();
 
   const send = useCallback(async () => {
     if (sent.current) return;
     sent.current = true;
     setSending(true);
-    // The server grades it and refreshes the page into the result.
-    await submitExam(attemptId);
+    setSendFailed(false);
+    // The server grades it and refreshes the page into the result. If the request fails (no connection), unlock the
+    // page so the learner can send again; the server still accepts it until its deadline.
+    const result = await submitExam(attemptId).catch(() => null);
+    if (!result?.ok) {
+      sent.current = false;
+      setSending(false);
+      setSendFailed(true);
+    }
   }, [attemptId]);
 
-  // The countdown; at zero the exam is sent.
+  // The countdown; at zero the exam is sent (and retried each second while sending fails).
   useEffect(() => {
+    const start = performance.now();
     const tick = () => {
-      const current = Date.now();
-      setNow(current);
-      if (current >= end) void send();
+      const remaining = remainingMs - (performance.now() - start);
+      setLeft(remaining);
+      if (remaining <= 0) void send();
     };
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [end, send]);
+  }, [remainingMs, send]);
 
   async function pick(questionId: number, choice: number) {
     setChosen((current) => ({ ...current, [questionId]: choice }));
@@ -72,7 +82,6 @@ export function ExamRunner({
 
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
   const answered = questions.filter((question) => chosen[question.id] !== undefined).length;
-  const left = now === null ? null : end - now;
 
   return (
     <div className="space-y-6">
@@ -89,6 +98,11 @@ export function ExamRunner({
         <p className="text-sm text-ink-2">{fill(text.answered, { n: number(answered), total: number(questions.length) })}</p>
       </div>
 
+      {sendFailed && (
+        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
+          {text.sendFailed}
+        </p>
+      )}
       {saveFailed && (
         <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
           {text.saveFailed}
