@@ -135,3 +135,16 @@ export function CtaPanel({
     </section>
   );
 }
+
+/** A page's placeholder while its route params are read on a client navigation: an empty hero band, no text. */
+export function PageLoading() {
+  return (
+    <section aria-busy="true" className="border-b border-line">
+      <Container className="pt-10 pb-16 sm:pt-12 sm:pb-20">
+        <div className="h-4 w-40 rounded-full bg-surface-2" />
+        <div className="mt-14 h-12 w-2/3 max-w-xl rounded-2xl bg-surface-2" />
+        <div className="mt-6 h-5 w-full max-w-2xl rounded-full bg-surface-2" />
+      </Container>
+    </section>
+  );
+}

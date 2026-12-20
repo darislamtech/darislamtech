@@ -1,12 +1,17 @@
-// The signed-in learner, read from the session cookie on the server. Pages read the learner only through this, and
-// only the fields they show leave the server. Reads the request, so callers sit behind a <Suspense> boundary.
+// The signed-in learner, read from the session cookie on the server. Pages and server actions read the learner only
+// through this, and only the fields a page shows leave the server. Reads the request, so pages call it behind a
+// <Suspense> boundary.
 import "server-only";
+import { cache } from "react";
 import { headers } from "next/headers";
 import { auth } from "./auth";
 
-export type CurrentUser = { name: string; email: string };
+export type CurrentUser = { id: string; name: string; email: string; avatar: string | null };
 
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+/** Once per request, however many parts of the page ask. */
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const session = await auth.api.getSession({ headers: await headers() });
-  return session ? { name: session.user.name, email: session.user.email } : null;
-}
+  if (!session) return null;
+  const { id, name, email, avatar } = session.user;
+  return { id, name, email, avatar: avatar ?? null };
+});

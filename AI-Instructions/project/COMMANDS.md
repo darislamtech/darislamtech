@@ -11,6 +11,7 @@ Package manager: npm. Node 24.
 | Build | `npm run build` |
 | Run production build | `npm run start` |
 | New migration after a schema change | `npm run db:generate` (writes SQL to `src/db/migrations`, no database needed) |
+| Load a series' questions into the database (from the studio's quiz file, never committed here) | `npm run db:seed-questions -- <series> <path to quiz json>` (e.g. `aqeedah` and `../استوديو الفيديوهات/src/zad/quiz/aqeedah.json`; updates by key, prints counts only; uses `.env.local`, so locally the Neon `dev` branch) |
 | Apply migrations to the database in `DATABASE_URL_UNPOOLED` (or `DATABASE_URL` when that isn't set) | `npm run db:migrate` (locally the Neon `dev` branch; it stops if the two URLs point at different databases; production only per `workflows/database-change.md`) |
 
 ## Environment variables
@@ -21,6 +22,9 @@ Package manager: npm. Node 24.
   - `BETTER_AUTH_SECRET`: random, at least 32 characters; a different one locally and in production (Vercel production: set 2026-12-13 by the owner, production only). Without it every auth call fails (the build still passes), so `/account` errors on that deployment.
   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: the OAuth client of the Google Cloud project owned by darislamtech@gmail.com (project `darislamtech-517519`, client «darislamtech.com»; redirect URIs `https://darislamtech.com/api/auth/callback/google`, `http://localhost:3000/api/auth/callback/google`, and `http://localhost:3107/api/auth/callback/google` for an agent's own test server, started with `BETTER_AUTH_URL=http://localhost:3107`).
   - Vercel production: `GOOGLE_CLIENT_ID` set 2026-12-13 (claude); `GOOGLE_CLIENT_SECRET` set 2026-12-13 by the owner, production only. Both secrets are the readable "Config" kind; Vercel's API only turns a variable into "Secret" when its value is sent again, so the owner can re-add them as Secret from the dashboard. The client has one secret, created 2026-12-13 (ends `8gtM`); the 2026-12-12 one leaked into an agent's context and was disabled and deleted the same day.
+  - `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET`: the Meta app below. Not set anywhere yet; without them the Facebook button fails (Better Auth logs a warning).
+  - `RESEND_API_KEY`: Resend API key for the confirmation and password emails, sent from `EMAIL_FROM` (optional; default «دار الإسلام والتقنية <no-reply@darislamtech.com>», so darislamtech.com must be verified in Resend with its DNS records). Not set yet. Locally without it the emails are printed to the dev server's log; in production sending fails without it, so email sign-up can't finish.
+  - Facebook: Meta app «دار الإسلام والتقنية», App ID `1816952429389722`, created 2026-12-20 (claude) under the business portfolio «دار الاسلام و التقنية - Dar Islam & Technology» (unverified). Facebook Login with `public_profile` and `email`; strict redirect URI `https://darislamtech.com/api/auth/callback/facebook`; app domain darislamtech.com; privacy and data-deletion URL `https://darislamtech.com/ar/privacy`; category Education. Still in development mode: Meta enables Publish only after each permission has a successful test call (up to 24 hours to register), so publish after the sign-in code is tested. The App Secret is not in Vercel or `.env.local` yet.
   - Locally all of them go in `.env.local` (git-ignored).
 - `YOUTUBE_API_KEY` (optional): YouTube Data API key for video view counts. Set in Vercel (production + preview). Locally, put it in `.env.local` (git-ignored); without it the site still builds and view counts come from the watch page or stay empty.
 
@@ -28,6 +32,7 @@ Package manager: npm. Node 24.
 | Migration | What it does | `dev` branch | Production |
 |---|---|---|---|
 | `0000_auth_tables.sql` | Better Auth tables: user, session, account, verification | applied 2026-12-12 (claude) | applied 2026-12-13 after #53 merged (claude) |
+| `0001_learning.sql` | `user.avatar`; question, lesson_submission, exam_attempt (one open attempt per learner and series), series_completion | applied 2026-12-20 (claude), Aqeedah questions loaded (99 lesson + 100 exam) | not yet: after review, merge and the owner's approval, then load the questions |
 
 Rollback before any real data: drop the tables of that migration. After learners exist: a new migration, never an edit or a drop.
 

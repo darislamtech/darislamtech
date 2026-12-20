@@ -1,22 +1,42 @@
-import { getCurrentUser } from "@/lib/current-user";
+import { connection } from "next/server";
+import { courses } from "@/content/courses";
+import { shariaFoundationSteps } from "@/content/learn";
+import { isAvatar } from "@/content/avatars";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { getCurrentUser } from "@/lib/current-user";
+import { getCourseProgress } from "@/lib/learning/progress";
+import { fill, formatNumber } from "@/lib/text";
+import { CourseProgressCard } from "@/components/learn/course-progress-card";
+import { ProgressBar } from "@/components/learn/progress-bar";
 import { DeleteAccount } from "./delete-account";
-import { SignInButton } from "./sign-in-button";
+import { ProfileEditor } from "./profile-editor";
+import { SignInPanel } from "./sign-in-panel";
 import { SignOutButton } from "./sign-out-button";
 
+/** Better Auth's error code when a Google or Facebook sign-in meets an email sign-up that isn't confirmed yet. */
+const ACCOUNT_NOT_LINKED = "account_not_linked";
+
 /**
- * The account page's body: Google sign-in for a visitor, or the learner's name and email with sign-out and delete.
- * Reads the session, so the page renders it behind a <Suspense> boundary.
+ * The account page's body: the ways to sign in for a visitor; for a learner, their profile, their progress in each
+ * series and in the path, then sign-out and delete. Reads the session, so the page renders it behind <Suspense>.
  */
 export async function AccountPanel({
-  text,
+  locale,
+  dict,
+  accountPath,
   returnTo,
-  signInFailed,
+  error,
 }: {
-  text: Dictionary["account"];
+  locale: Locale;
+  dict: Dictionary;
+  accountPath: string;
+  /** Where to land after signing in: back to the lesson the learner came from, or this page. */
   returnTo: string;
-  signInFailed: boolean;
+  /** Better Auth's `?error=` after a failed Google or Facebook sign-in. */
+  error: string | null;
 }) {
+  const text = dict.account;
   const user = await getCurrentUser();
 
   if (!user) {
@@ -26,43 +46,62 @@ export async function AccountPanel({
           <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">{text.signedOut.title}</h2>
           <p className="leading-relaxed text-ink-2">{text.signedOut.body}</p>
         </div>
-        {signInFailed && (
-          <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
-            {text.signInFailed}
+        {error !== null && (
+          <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm leading-relaxed text-danger-ink">
+            {error === ACCOUNT_NOT_LINKED ? text.messages.accountNotLinked : text.signInFailed}
           </p>
         )}
-        <SignInButton
-          returnTo={returnTo}
-          label={text.signIn}
-          pendingLabel={text.signingIn}
-          errorLabel={text.error}
-        />
+        <SignInPanel text={text} returnTo={returnTo} accountPath={accountPath} />
       </div>
     );
   }
 
+  await connection();
+  const now = new Date();
+  const progress = await Promise.all(courses.map((course) => getCourseProgress(user.id, course, now)));
+  const passedSteps = new Set(courses.filter((_, index) => progress[index].passed).map((course) => course.step));
+  const pathDone = shariaFoundationSteps.filter((step) => passedSteps.has(step.id)).length;
+  const p = dict.progress;
+
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section aria-labelledby="account-details-title" className="space-y-5">
         <h2 id="account-details-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">
           {text.signedIn.title}
         </h2>
-        <dl className="space-y-3 rounded-3xl border border-line bg-surface p-6 shadow-panel">
-          <div>
-            <dt className="text-sm text-muted">{text.signedIn.name}</dt>
-            <dd className="font-semibold text-ink">{user.name}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted">{text.signedIn.email}</dt>
-            <dd className="font-semibold break-all text-ink">
-              <bdi dir="ltr">{user.email}</bdi>
-            </dd>
-          </div>
-        </dl>
-        <SignOutButton label={text.signOut} errorLabel={text.error} />
+        <ProfileEditor
+          name={user.name}
+          email={user.email}
+          avatar={isAvatar(user.avatar) ? user.avatar : null}
+          locale={locale}
+          text={text}
+        />
       </section>
-      <div className="border-t border-line pt-8">
-        <DeleteAccount returnTo={returnTo} text={{ ...text.deleteAccount, error: text.error }} />
+
+      <section aria-labelledby="account-progress-title" className="space-y-5">
+        <h2 id="account-progress-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">
+          {p.title}
+        </h2>
+        <div className="space-y-2 rounded-3xl border border-line bg-tone-mint-soft p-5 sm:p-6">
+          <p className="font-semibold text-ink">{p.path}</p>
+          <ProgressBar
+            value={pathDone}
+            max={shariaFoundationSteps.length}
+            label={fill(p.pathCount, {
+              done: formatNumber(locale, pathDone),
+              total: formatNumber(locale, shariaFoundationSteps.length),
+            })}
+          />
+          <p className="text-sm text-ink-2">{p.pathNote}</p>
+        </div>
+        {courses.map((course, index) => (
+          <CourseProgressCard key={course.slug} course={course} progress={progress[index]} locale={locale} text={p} />
+        ))}
+      </section>
+
+      <div className="space-y-8 border-t border-line pt-8">
+        <SignOutButton label={text.signOut} errorLabel={text.error} />
+        <DeleteAccount text={{ ...text.deleteAccount, error: text.error }} />
       </div>
     </div>
   );

@@ -15,7 +15,10 @@ export function getNavItems(locale: Locale, dict: Dictionary): NavItem[] {
   ];
 }
 
-/** Mobile menu: home first, and "Contribute" placed before the about/contact pages. "Support us" lives in the footer only. */
+/**
+ * Mobile menu: home first, "Contribute" placed before the about/contact pages, and the account last (on wider screens
+ * it is an icon in the header). "Support us" lives in the footer only.
+ */
 export function getAllNavItems(locale: Locale, dict: Dictionary): NavItem[] {
   const items = getNavItems(locale, dict);
   const aboutIndex = items.findIndex((item) => item.href === localePath(locale, "/about"));

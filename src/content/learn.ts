@@ -197,3 +197,9 @@ export const curriculum: CurriculumStage[] = [
     ],
   },
 ];
+
+/** The series of the foundation stage in Islamic knowledge: the certificate comes once all of them are done. */
+export const shariaFoundationSteps: CurriculumStep[] = curriculum
+  .flatMap((stage) => (stage.id === "foundation" ? stage.columns : []))
+  .filter((column) => column.id === "sharia")
+  .flatMap((column) => column.branches.flatMap((branch) => branch.steps));

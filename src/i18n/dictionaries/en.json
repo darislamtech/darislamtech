@@ -26,7 +26,8 @@
     "switchLanguageLabel": "التبديل إلى العربية",
     "skipToContent": "Skip to content",
     "breadcrumb": "Breadcrumb",
-    "theme": "Switch between light and dark theme"
+    "theme": "Switch between light and dark theme",
+    "account": "My account"
   },
   "common": {
     "now": "Now",
@@ -217,7 +218,8 @@
     "goal": "That every learner takes on a da'wah project, starts calling people to Allah, and produces work that benefits the Muslim ummah.",
     "suggestTitle": "Have a suggestion for the curriculum?",
     "suggestBody": "Your opinion helps us build the curriculum.",
-    "suggestCta": "Share your opinion"
+    "suggestCta": "Share your opinion",
+    "seriesLink": "Watch the series and answer its questions"
   },
   "contribute": {
     "eyebrow": "Contribute",
@@ -500,8 +502,8 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy policy",
-    "description": "In short: we don't track you, show ads, or sell any data. An account is optional, and it keeps only what signing in needs.",
-    "updated": "Last updated: 13 December 2026",
+    "description": "In short: we don't track you, show ads, or sell any data. An account is optional, and it keeps only what signing in and saving your progress in the lessons need.",
+    "updated": "Last updated: 20 December 2026",
     "sections": [
       {
         "title": "What we keep on your device",
@@ -515,20 +517,24 @@
       {
         "title": "Your account (optional)",
         "points": [
-          "An account is optional, and you sign in with Google only, with no password. Signing in takes you to Google's page, where Google's privacy policy applies.",
-          "We ask Google for your basic profile: your name, email and picture (Google doesn't give the name without the picture), and for no other permission.",
-          "Of these we keep your name, your email, your Google account number (to recognize you when you sign in again), whether Google has verified your email, and when you created your account and last signed in; we don't keep your picture.",
-          "When you sign in, Google sends sign-in tokens we don't need afterwards, so we don't keep them.",
-          "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically at the next sign-in on the site. During sign-in only, a short-lived cookie protects the sign-in itself.",
+          "An account is optional: the first lesson of each series is open without one, and an account is needed to answer the questions, go on to the next lessons and keep your grades.",
+          "You sign in one of three ways: a Google account, a Facebook account, or your email and a password. Signing in with Google or Facebook takes you to their page, where their own privacy policy applies.",
+          "We ask Google or Facebook for your basic profile only: your name, email and picture (neither gives the name without the picture), and for no other permission. Of these we keep your name, your email, your account number with them (to recognize you when you sign in again) and whether your email is confirmed; we don't keep your picture, or the sign-in tokens they send.",
+          "If you sign in with your email, we keep your password hashed in a way that can't be reversed, so nobody knows it, us included. We email you a link to confirm your email, and a link for a new password if you ask for one; each works for one hour. An account whose email isn't confirmed within a day is deleted.",
+          "The confirmation and password emails come from no-reply@darislamtech.com through the Resend service, which sees your email address and the message only to send it. We send you no other emails.",
+          "On your account page you can change your name and pick a picture from the ones we provide (scenes and patterns); otherwise the first letter of your name shows.",
+          "Your progress in the lessons: we keep your answers to each lesson's questions and when you sent them, your final exam attempts (the questions you were given, your answers, when you started and sent it, and your score), and the result of each series you pass, to work out your grade and show your progress.",
+          "When you pass a series you get a congratulation page at a random link, with your name as it is on your account, the series, your result and the date. Only people you give the link to can reach it, and it isn't shown in search engines. If you change your name, it changes there; if you delete your account, it is deleted.",
+          "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically. During a Google or Facebook sign-in only, a short-lived cookie protects the sign-in itself.",
           "This data is kept in the site's own database on the Neon service.",
-          "You can sign out or delete your account for good at any time from your account page; your name, email and everything that belongs to your account are deleted from the database, and may stay in its backups for a short time before they are erased."
+          "You can sign out or delete your account for good at any time from your account page; your name, email, progress, grades, congratulation page and everything that belongs to your account are deleted from the database, and may stay in its backups for a short time before they are erased."
         ]
       },
       {
         "title": "What we don't do",
         "points": [
           "We use no analytics or tracking tools, and show no ads.",
-          "There are no forms on the site that collect your data, and the optional account keeps only what is listed under \"Your account\".",
+          "The only forms on the site are those of the optional account, and they keep only what is listed under \"Your account\".",
           "We don't sell or share any data with anyone."
         ]
       },
@@ -564,20 +570,16 @@
   "account": {
     "eyebrow": "Account",
     "title": "My account",
-    "description": "Sign in with Google. We keep only what signing in needs, not your picture, and you can delete your account at any time.",
+    "description": "Sign in to keep your progress in the lessons and your grades. We keep only what's needed, and you can delete your account any time.",
     "loading": "Loading…",
     "signedOut": {
       "title": "Sign in to your account",
-      "body": "Sign in with Google only, with no password. We keep your name, email and Google account number, not your picture."
+      "body": "Choose how to sign in. Your account keeps your progress in the lessons and your grades."
     },
-    "signIn": "Sign in with Google",
-    "signingIn": "Taking you to Google…",
     "signInFailed": "Sign-in didn't finish. Please try again.",
     "error": "Something went wrong. Please try again.",
     "signedIn": {
-      "title": "Your account details",
-      "name": "Name",
-      "email": "Email"
+      "title": "Your details"
     },
     "signOut": "Sign out",
     "deleteAccount": {
@@ -586,8 +588,183 @@
       "delete": "Delete my account",
       "confirm": "Yes, delete it for good",
       "cancel": "Cancel",
-      "reauth": "For your security, sign in with Google again, then delete your account.",
-      "reauthButton": "Sign in again"
+      "reauth": "For your security, sign out and sign in again, then delete your account.",
+      "reauthButton": "Sign out to sign in again"
+    },
+    "google": "Sign in with Google",
+    "facebook": "Sign in with Facebook",
+    "redirecting": "Taking you there…",
+    "or": "or",
+    "tabs": {
+      "label": "Email sign-in",
+      "signIn": "I have an account",
+      "signUp": "New account"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters.",
+      "showPassword": "Show password",
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "forgot": "Forgot your password?",
+      "sending": "Sending…"
+    },
+    "messages": {
+      "checkEmail": "We sent a confirmation link to {email}. Open the email and press the link to open your account; it works for one hour. If you can't find it, check your spam folder.",
+      "notVerified": "Your email isn't confirmed yet, so we sent you the confirmation link again.",
+      "wrongCredentials": "Wrong email or password.",
+      "shortPassword": "The password needs at least 8 characters.",
+      "tooMany": "Too many attempts. Wait a little, then try again.",
+      "accountNotLinked": "This email has a password account whose email isn't confirmed yet. Confirm it from the email we sent you, then sign in any way you like."
+    },
+    "forgot": {
+      "title": "Forgot your password",
+      "body": "Enter your email and we'll send you a link to set a new password.",
+      "send": "Send the link",
+      "sent": "If this email has a password account, an email with the link will reach you in a few minutes. It works for one hour.",
+      "back": "Back to sign-in"
+    },
+    "reset": {
+      "title": "New password",
+      "description": "Set a new password for your Dar Islam & Technology account.",
+      "body": "Enter your account's new password.",
+      "save": "Save the password",
+      "done": "Your new password is saved, and you were signed out on other devices. Sign in with it now.",
+      "invalid": "This link expired or was already used. Ask for a new one from the sign-in page.",
+      "toSignIn": "Go to sign-in"
+    },
+    "profile": {
+      "edit": "Edit name and picture",
+      "nameHint": "It shows on your congratulation when you finish a series.",
+      "avatar": "Account picture",
+      "noAvatar": "Your name's first letter",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "invalidName": "Enter a name of 1 to 60 characters."
     }
+  },
+  "progress": {
+    "title": "Your progress",
+    "path": "Foundations of Islamic knowledge",
+    "pathCount": "{done} of {total} series finished",
+    "pathNote": "The certificate comes after finishing every series of the path.",
+    "lessons": "{done} of {total} lessons",
+    "lessonsPoints": "Lesson questions",
+    "examPoints": "Final exam",
+    "total": "Total",
+    "outOf": "{points} of {max}",
+    "passMark": "Pass mark: {mark}",
+    "continue": "Continue where you stopped",
+    "start": "Start the series",
+    "toExam": "Go to the exam",
+    "examLabel": "Exam",
+    "exam": {
+      "locked": "Opens after all the lesson questions",
+      "open": "Open now",
+      "inProgress": "Started, not sent yet",
+      "waiting": "Retake opens {date}",
+      "passed": "Passed"
+    },
+    "attempts": "Attempts: {n}",
+    "best": "Best: {n} of {total} questions",
+    "congrats": "Your congratulation page"
+  },
+  "course": {
+    "eyebrow": "Learning series",
+    "lessonsTitle": "Lessons",
+    "lessonNumber": "Lesson {n}",
+    "gradingTitle": "How you're graded",
+    "grading": [
+      "Each lesson ends with three questions you answer once; then the next lesson opens. All the lesson questions together are worth 40 points.",
+      "After the last lesson comes a final exam: 50 questions in one hour, worth 60 points.",
+      "The pass mark is 75 of 100. Whoever passes gets a congratulation with their name and result to share; the certificate comes after finishing every series of the foundation stage."
+    ],
+    "state": {
+      "done": "{n} of 3 right",
+      "open": "Start",
+      "locked": "Locked",
+      "soon": "Coming soon",
+      "soonOn": "Coming {date}"
+    },
+    "signInBanner": "The first lesson is open to everyone. Sign in to answer the questions, go on to the next lessons and keep your progress.",
+    "signIn": "Sign in",
+    "examTitle": "The final exam",
+    "examBody": "50 questions from the whole series in one hour. It opens once you've answered every lesson's questions.",
+    "toExam": "Go to the exam"
+  },
+  "lesson": {
+    "questionsTitle": "Lesson questions",
+    "questionsNote": "Your answers count once, so check them before sending. Then the next lesson opens.",
+    "questionLabel": "Question {n}",
+    "submit": "Send my answers",
+    "submitting": "Sending…",
+    "answerAll": "Answer all three questions first.",
+    "result": "You got {n} of 3 right.",
+    "right": "Right",
+    "wrong": "Wrong",
+    "yourAnswer": "Your answer",
+    "next": "Next lesson",
+    "previous": "Previous lesson",
+    "backToCourse": "All lessons",
+    "soon": "This lesson comes out soon.",
+    "soonOn": "This lesson comes out {date}.",
+    "locked": "This lesson opens after you send the previous lesson's answers.",
+    "signInToContinue": "Sign in to go on with the lessons and keep your progress.",
+    "signInToAnswer": "Sign in to answer the lesson's questions and keep your grade.",
+    "toExam": "Go to the final exam",
+    "nextSoon": "The next lesson comes out soon.",
+    "nextSoonOn": "The next lesson comes out {date}."
+  },
+  "exam": {
+    "title": "Final exam",
+    "description": "The series' final exam: 50 questions in one hour.",
+    "rules": [
+      "50 questions drawn from the whole series, in an order of their own for each learner.",
+      "You have one hour; when it's up, the exam is sent on its own.",
+      "Each answer is saved as you pick it: if the connection drops or you close the page, come back and go on in the time left.",
+      "The exam is worth 60 points, and the pass mark is 75 of the series' total. Whoever doesn't pass retakes it after 24 hours with other questions, and the best score counts."
+    ],
+    "start": "Start the exam",
+    "starting": "Getting it ready…",
+    "locked": "The exam opens after you send every lesson's answers. You've done {done} of {total} lessons.",
+    "signIn": "Sign in to take the exam.",
+    "timeLeft": "Time left",
+    "answered": "{n} of {total} answered",
+    "saveFailed": "Your last answer wasn't saved. Check your connection, then pick it again.",
+    "submit": "Send the exam",
+    "confirmSubmit": "After sending, the answers can't change. Send the exam?",
+    "unanswered": "{n} questions are still unanswered.",
+    "confirm": "Yes, send it",
+    "cancel": "Back to the questions",
+    "submitting": "Sending…",
+    "resultTitle": "Your last attempt",
+    "resultScore": "You got {n} of {total} questions right.",
+    "review": "Review these lessons, where your mistakes were:",
+    "seriesTotal": "Your series total: {points} of 100.",
+    "passed": "Congratulations, you passed the series! May Allah accept it from you and make you of benefit.",
+    "toCongrats": "Go to your congratulation",
+    "waiting": "You haven't reached 75 yet. You can retake the exam {date} with other questions; the best score counts.",
+    "retake": "Retake the exam"
+  },
+  "congrats": {
+    "title": "Congratulations",
+    "description": "A congratulation for finishing a series on Dar Islam & Technology.",
+    "heading": "Congratulations!",
+    "body": "on finishing {course} on Dar Islam & Technology and passing it with {score} of 100.",
+    "date": "On {date}",
+    "dua": "May Allah accept it and make the knowledge of benefit.",
+    "share": "Share it",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "x": "X",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "image": "Download the image",
+    "shareText": "I finished {course} on Dar Islam & Technology with {score} of 100, praise be to Allah.",
+    "learnMore": "Start the series yourself"
   }
 }
