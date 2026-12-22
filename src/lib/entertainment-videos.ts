@@ -29,7 +29,7 @@ async function resolveVideo(item: RecommendedVideo, order: number): Promise<Reso
   return { ...video, ...details, order, date: Number.isNaN(published) ? added : published };
 }
 
-// How many videos a page resolves at once. Pages list hundreds of videos, and asking YouTube about all of them together
+// How many videos a page resolves at once. Asking YouTube about hundreds of videos together once
 // saturated the connection during the build: most requests timed out and the videos lost their titles.
 const RESOLVE_PARALLEL = 8;
 
