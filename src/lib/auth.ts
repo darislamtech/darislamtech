@@ -1,7 +1,7 @@
-// Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google or an email and
-// password, and Facebook when it is on (config/sign-in.ts) (owner's decision, 2026-12-20). Kept to what the site needs: no plugins beyond nextCookies and every
-// unused endpoint switched off, because every extra feature adds attack surface (AI-Instructions/project/RULES.md,
-// "Accounts").
+// Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google or an email
+// and password, and Facebook when it is on (config/sign-in.ts; owner's decision, 2026-12-20). Kept to what the site
+// needs: no plugins beyond nextCookies and every unused endpoint switched off, because every extra feature adds attack
+// surface (AI-Instructions/project/RULES.md, "Accounts").
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
