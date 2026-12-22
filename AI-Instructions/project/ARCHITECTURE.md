@@ -5,6 +5,7 @@ Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript + T
 ## Layout
 ```
 next.config.ts              # security headers, Content-Security-Policy (production host only), vercel.app → domain redirect
+vercel.json                 # the server functions run in Frankfurt (fra1), next to the database; keep the two in the same region (owner, 2026-12-23)
 drizzle.config.ts           # drizzle-kit: schema in src/db/schema, migrations in src/db/migrations, database from .env.local (DATABASE_URL_UNPOOLED, else DATABASE_URL)
 SECURITY.md                 # how to report a vulnerability
 public/og-image.png         # 1200×630 share image used by every page
@@ -19,7 +20,7 @@ src/
     api/auth/[...all]/route.ts   # every Better Auth endpoint (Google sign-in and callback, Facebook's when on, email sign-up/sign-in, email confirmation, password reset, session, sign-out, delete account)
     yt/[...path]/route.ts   # YouTube thumbnails (/yt/vi/<id>.jpg) and channel pictures (/yt/avatar/<key>.jpg) fetched from YouTube and served from the site, cached up to 30 days at the CDN (per deployment and region: each deploy starts cold)
     [lang]/                 # root layout; every page lives under /ar or /en (the Arabic home page is served at "/")
-      layout.tsx            # <html lang dir data-theme>, theme script, fonts, header, footer, metadata
+      layout.tsx            # <html lang dir data-theme>, theme and account scripts, fonts, header, footer, metadata
       page.tsx              # Home
       content/ entertainment/ products/ learn/ contribute/ support/ about/ contact/ privacy/
       account/              # the learner's account: sign-in (?next= returns to a lesson), profile (name, avatar), progress per series and in the path, sign-out, delete; noindex, not in the sitemap
@@ -32,7 +33,7 @@ src/
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
   components/               # root: only shared building blocks used across pages — ui.tsx (primitives), page-blocks.tsx, icons.tsx, pattern.tsx, brand.tsx (logo), tabs.tsx, copy-button.tsx. Everything else lives in a feature folder:
-    layout/                 # the site shell: site-header (+ header-shell, account-link (sign-in button, or who is signed in), mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
+    layout/                 # the site shell: site-header (+ header-shell, account-link (sign-in button, or who is signed in), remembered-account and account-script (that name and picture kept in the browser, shown before the server answers), mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
     theme/                  # light/dark theme: colors.ts (theme-color values), theme-script (applied before paint), theme-toggle
     video/                  # youtube-player.tsx (the one YouTube iframe), video-card.tsx (thumbnail → player, one at a time), youtube-embed.tsx (a video shown in place), playback.ts (where each video stopped this visit; stopAllVideos)
     content/                # post-card.tsx
