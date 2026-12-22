@@ -63,18 +63,10 @@ export const entertainmentGroups: EntertainmentGroup[] = [
         ],
       },
       {
-        id: "islamic-studies",
-        title: { ar: "طلب العلم الشرعي", en: "Studying Islamic knowledge" },
-        items: [
-          { url: "https://www.youtube.com/watch?v=K9m35qrKtTE", added: "2026-11-06T18:26" },
-        ],
-      },
-      {
         id: "family",
         title: { ar: "الأسرة والمجتمع", en: "Family and society" },
         items: [
           { url: "https://www.youtube.com/watch?v=pm1PRg-_q5g", added: "2026-11-06T18:20" },
-          { url: "https://www.youtube.com/watch?v=SoNssPRyQTE", added: "2026-11-06T18:23" },
         ],
       },
       {
