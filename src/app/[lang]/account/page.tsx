@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { localePath } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { AccountPanel } from "@/components/account/account-panel";
@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The learner's account: Google sign-in, then name and email with sign-out and delete. Not linked from the site yet;
- * the header gets an entry once the lesson questions use accounts.
+ * The learner's account: the ways to sign in (Google, Facebook, email and password); once signed in, the profile,
+ * the progress in each series and in the path, sign-out and delete. Linked from the header.
  */
 export default async function AccountPage({ searchParams }: PageProps<"/[lang]/account">) {
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.account;
-  const returnTo = localePath(locale, "/account");
+  const accountPath = localePath(locale, "/account");
 
   return (
     <>
@@ -36,29 +36,45 @@ export default async function AccountPage({ searchParams }: PageProps<"/[lang]/a
         crumbsLabel={dict.nav.breadcrumb}
         crumbs={[
           { href: localePath(locale), label: dict.nav.home },
-          { href: returnTo, label: t.title },
+          { href: accountPath, label: t.title },
         ]}
       />
 
-      <Container className="max-w-2xl py-16 sm:py-20">
+      <Container className="max-w-3xl py-16 sm:py-20">
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
-          <AccountPanelForRequest searchParams={searchParams} text={t} returnTo={returnTo} />
+          <AccountPanelForRequest searchParams={searchParams} locale={locale} dict={dict} accountPath={accountPath} />
         </Suspense>
       </Container>
     </>
   );
 }
 
-/** Reads the request (the session cookie and `?error=` from a failed Google sign-in), so it streams in. */
+/** Only a path on this site in the page's language (`/ar/learn/aqeedah/3`), so `?next=` can't send anyone elsewhere. */
+function safeReturnPath(value: string | string[] | undefined, locale: Locale): string | null {
+  if (typeof value !== "string") return null;
+  return new RegExp(`^/${locale}/[a-z0-9/-]{0,120}$`).test(value) && !value.includes("//") ? value : null;
+}
+
+/** Reads the request: the session cookie, `?error=` from a failed sign-in, and `?next=` from a lesson's sign-in link. */
 async function AccountPanelForRequest({
   searchParams,
-  text,
-  returnTo,
+  locale,
+  dict,
+  accountPath,
 }: {
   searchParams: PageProps<"/[lang]/account">["searchParams"];
-  text: Dictionary["account"];
-  returnTo: string;
+  locale: Locale;
+  dict: Dictionary;
+  accountPath: string;
 }) {
-  const { error } = await searchParams;
-  return <AccountPanel text={text} returnTo={returnTo} signInFailed={error !== undefined} />;
+  const { error, next } = await searchParams;
+  return (
+    <AccountPanel
+      locale={locale}
+      dict={dict}
+      accountPath={accountPath}
+      returnTo={safeReturnPath(next, locale) ?? accountPath}
+      error={typeof error === "string" ? error : error ? "" : null}
+    />
+  );
 }

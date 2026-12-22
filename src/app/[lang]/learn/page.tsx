@@ -3,7 +3,9 @@ import { Code, Construction, Cpu, GraduationCap, Megaphone, ScrollText, ShieldCh
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { curriculum } from "@/content/learn";
+import { courses } from "@/content/courses";
 import type { CurriculumColumn } from "@/content/types";
 import { CtaPanel, PageHero } from "@/components/page-blocks";
 import { Container, IconTile, toneDot, type Tone } from "@/components/ui";
@@ -27,7 +29,8 @@ const fallbackStyle = { icon: GraduationCap, tone: "mint" as Tone };
 /**
  * «تعلّم»: our goal, then the curriculum map, stage by stage (foundation, then specialization), each stage's columns
  * side by side on wide screens and stacked on phones, each column's steps in order, without numbers (owner's choice).
- * Every path is made by our channel; its series and books are added to the steps as they are published.
+ * Every path is made by our channel; its series and books are added to the steps as they are published: a step with a
+ * series (src/content/courses.ts) links to it.
  */
 export default async function LearnPage() {
   const locale = await getLocale();
@@ -77,6 +80,7 @@ export default async function LearnPage() {
                     column={column}
                     style={columnStyle[`${stage.id}/${column.id}`] ?? fallbackStyle}
                     locale={locale}
+                    seriesLabel={t.seriesLink}
                   />
                 ))}
               </div>
@@ -99,10 +103,12 @@ function Column({
   column,
   style,
   locale,
+  seriesLabel,
 }: {
   column: CurriculumColumn;
   style: { icon: React.ComponentType<{ className?: string }>; tone: Tone };
   locale: Locale;
+  seriesLabel: string;
 }) {
   const { icon: Icon, tone } = style;
   return (
@@ -122,7 +128,9 @@ function Column({
             {branch.title && <h4 className="mb-3 text-sm font-semibold text-ink-2">{branch.title[locale]}</h4>}
             {/* The steps of a branch are followed in order, joined by a line. */}
             <ol className="relative space-y-3 before:absolute before:start-4 before:top-4 before:bottom-4 before:w-px before:bg-line-strong">
-              {branch.steps.map((step) => (
+              {branch.steps.map((step) => {
+                const course = courses.find((item) => item.step === step.id);
+                return (
                 <li key={step.id} className="relative flex gap-3">
                   {/* A dot on the line, level with the step's title; the steps carry no numbers. */}
                   <span aria-hidden="true" className="relative z-10 flex w-8 shrink-0 justify-center pt-[1.125rem]">
@@ -135,9 +143,18 @@ function Column({
                         {step.topics[locale].join(locale === "ar" ? "، " : ", ")}
                       </p>
                     )}
+                    {course && (
+                      <Link
+                        href={localePath(locale, `/learn/${course.slug}`)}
+                        className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {seriesLabel}
+                      </Link>
+                    )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </div>
         ))}

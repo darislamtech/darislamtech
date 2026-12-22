@@ -1,0 +1,174 @@
+import type { Course, CourseLesson, Localized } from "./types";
+
+// The channel's series on the Learn path, each with its lessons in order. A lesson opens once its YouTube video is
+// public: give it `youtubeId` and, while the video is scheduled, `publishAt` (the time YouTube publishes it). Until
+// then it shows as «قريبًا». The questions and their answers are not here: the repository is public, so they live only
+// in the database (`npm run db:seed-questions`).
+
+const text = (ar: string, en: string): Localized => ({ ar, en });
+
+const lesson = (number: number, title: Localized, video?: { youtubeId: string; publishAt?: string }): CourseLesson => ({
+  number,
+  title,
+  ...video,
+});
+
+export const courses: Course[] = [
+  {
+    slug: "aqeedah",
+    // The step of the curriculum map (src/content/learn.ts) that this series fills.
+    step: "aqeedah",
+    title: text("سلسلة العقيدة", "The Aqeedah (creed) series"),
+    description: text(
+      "ثلاثة وثلاثون درسًا في العقيدة الصحيحة: معناها ومصادرها، والتوحيد بأقسامه، وأركان الإيمان، ونواقض التوحيد من الكفر والشرك والبدعة، وما يجب للصحابة والأولياء.",
+      "Thirty-three lessons on the sound creed: its meaning and sources, tawhid and its kinds, the pillars of faith, what breaks tawhid (disbelief, shirk and innovation), and what is owed to the Companions and the righteous.",
+    ),
+    lessons: [
+      lesson(1, text("معنى العقيدة الصحيحة، وأهميتها، وميزاتها", "The sound creed: its meaning, importance and features")),
+      lesson(2, text("من أين نأخذ عقيدتنا؟ مصادر تلقي العقيدة الصحيحة", "Where do we take our creed from? Its sources")),
+      lesson(
+        3,
+        text(
+          "أصول أهل السنة في إثبات مسائل العقيدة، وبدعة «إعادة فهم النص»",
+          "How Ahl al-Sunnah establish matters of creed, and the innovation of \"re-reading the text\"",
+        ),
+      ),
+      lesson(
+        4,
+        text(
+          "لماذا ينحرف الناس عن العقيدة؟ الهوى والكبر والغلو في الصالحين",
+          "Why do people stray from the creed? Desire, arrogance and excess over the righteous",
+        ),
+      ),
+      lesson(
+        5,
+        text(
+          "كيف تحمي نفسك من الانحراف؟ وسائل الوقاية، والبعد عن الغلو",
+          "How to protect yourself from straying: safeguards, and keeping away from excess",
+        ),
+      ),
+      lesson(
+        6,
+        text(
+          "التوحيد: تعريفه ومنزلته وأثره عليك، وأنه سبب الأمن في الدنيا والآخرة",
+          "Tawhid: its definition, rank and effect on you, and how it brings safety in this life and the next",
+        ),
+      ),
+      lesson(
+        7,
+        text(
+          "التوحيد هو الإسلام دين الأنبياء جميعًا، وبطلان «الأديان السماوية الثلاثة»",
+          "Tawhid is Islam, the religion of all the prophets, and the error of \"the three heavenly religions\"",
+        ),
+      ),
+      lesson(
+        8,
+        text(
+          "أركان التوحيد: النفي والإثبات، وبطلان «حرية الاعتقاد»",
+          "The pillars of tawhid: negation and affirmation, and the error of \"freedom of belief\"",
+        ),
+      ),
+      lesson(
+        9,
+        text(
+          "توحيد الربوبية: الخلق والملك والتدبير، وإقرار الكفار به، وآثاره الإيمانية",
+          "Tawhid of Lordship: creation, dominion and control, the disbelievers' acknowledgement of it, and its fruits",
+        ),
+      ),
+      lesson(
+        10,
+        text(
+          "أدلة وجود الله من غير الشرع: الفطرة والعقل والحس",
+          "Proofs of God's existence beyond revelation: innate nature, reason and the senses",
+        ),
+      ),
+      lesson(
+        11,
+        text(
+          "توحيد الألوهية: معناه وأهميته وكلمة التوحيد وشروطها",
+          "Tawhid of worship: its meaning and importance, and the word of tawhid and its conditions",
+        ),
+      ),
+      lesson(12, text("العبادة: معناها وأركانها وشرطا قبولها", "Worship: its meaning, pillars and the two conditions of its acceptance")),
+      lesson(
+        13,
+        text(
+          "توحيد الأسماء والصفات: منهج السلف، والتحريف والتعطيل والتمثيل، وأدلة الإثبات",
+          "Tawhid of the Names and Attributes: the way of the Salaf, distortion, denial and likening, and the proofs",
+        ),
+      ),
+      lesson(
+        14,
+        text(
+          "الإلحاد في أسماء الله وصفاته، ومعنى إحصائها",
+          "Deviation in Allah's Names and Attributes, and what \"enumerating\" them means",
+        ),
+      ),
+      lesson(15, text("قواعد أهل السنة في الأسماء والصفات بأمثلة", "The rules of Ahl al-Sunnah on the Names and Attributes, with examples")),
+      lesson(16, text("أمثلة تطبيقية في إثبات أسماء الله وصفاته", "Worked examples of affirming Allah's Names and Attributes")),
+      lesson(
+        17,
+        text(
+          "أقسام صفات الله عز وجل، والقاعدة في التعامل مع كيفياتها",
+          "The kinds of Allah's Attributes, and the rule on how they are",
+        ),
+      ),
+      lesson(
+        18,
+        text(
+          "ثمرات الإيمان بأسماء الله وصفاته، وجوانب تطبيقية لآثاره الإيمانية",
+          "The fruits of believing in Allah's Names and Attributes, and living by them",
+        ),
+      ),
+      lesson(19, text("الإيمان بالملائكة والكتب", "Belief in the angels and the books")),
+      lesson(20, text("الإيمان بالرسل", "Belief in the messengers")),
+      lesson(21, text("الإيمان باليوم الآخر، والإيمان بالقضاء والقدر", "Belief in the Last Day, and in divine decree")),
+      lesson(
+        22,
+        text("الكفر، أنواعه، والفروق بين الكفر الأكبر والأصغر", "Disbelief, its kinds, and major versus minor disbelief"),
+      ),
+      lesson(23, text("الشرك، تعريفه، وخطره، وأنواع الشرك الأكبر", "Shirk: its definition, its danger and the kinds of major shirk")),
+      lesson(24, text("سد الذرائع الموصلة للشرك: القبور، والرقى", "Closing the paths to shirk: graves and incantations")),
+      lesson(25, text("الشرك الأصغر وأقسامه", "Minor shirk and its kinds")),
+      lesson(26, text("التوسل وأقسامه", "Seeking a means to Allah (tawassul) and its kinds")),
+      lesson(
+        27,
+        text(
+          "الإلحاد المعاصر: معناه، وأسبابه، وأفكاره، وشبه الملاحدة والرد عليها، وسبل الوقاية منه",
+          "Modern atheism: its meaning, causes and ideas, the atheists' doubts and their answers, and how to stay safe",
+        ),
+      ),
+      lesson(
+        28,
+        text(
+          "البدعة: تعريفها، وحكمها، وخطرها، وأمثلتها، وأقسامها",
+          "Innovation (bid'ah): its definition, ruling, danger, examples and kinds",
+        ),
+      ),
+      lesson(29, text("التكفير وضوابطه", "Declaring someone a disbeliever (takfir) and its conditions")),
+      lesson(
+        30,
+        text("أشراط الساعة الصغرى والكبرى، وثمرات الإيمان بها", "The minor and major signs of the Hour, and the fruits of believing in them"),
+      ),
+      lesson(
+        31,
+        text(
+          "الصحابة وآل البيت: تعريفهم، وفضلهم، وموقف المسلم مما وقع بينهم، وحرمة سبهم، والواجب تجاههم",
+          "The Companions and the Prophet's family: who they are, their virtue, the Muslim's stance on their disputes, and what we owe them",
+        ),
+      ),
+      lesson(
+        32,
+        text(
+          "الأولياء وكراماتهم، والتحذير من الغلو فيهم وفي قبورهم",
+          "The friends of Allah and their wonders, and the warning against excess over them and their graves",
+        ),
+      ),
+      lesson(33, text("الشفاعة: تعريفها، وأقسامها، وشروطها", "Intercession: its definition, kinds and conditions")),
+    ],
+  },
+];
+
+export function getCourse(slug: string): Course | undefined {
+  return courses.find((course) => course.slug === slug);
+}

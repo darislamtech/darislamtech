@@ -27,7 +27,7 @@
 ## نظرة سريعة
 
 - **ما هو:** موقع مبادرة «دار الإسلام والتقنية» المجانية ومفتوحة المصدر.
-- **التقنية:** Next.js 16 (App Router)، React 19، TypeScript، Tailwind CSS 4. وحسابات المتعلمين: قاعدة بيانات Postgres على Neon عن طريق Drizzle، والدخول بجوجل عن طريق Better Auth.
+- **التقنية:** Next.js 16 (App Router)، React 19، TypeScript، Tailwind CSS 4. وحسابات المتعلمين وتقدّمهم: قاعدة بيانات Postgres على Neon عن طريق Drizzle، والدخول بجوجل أو فيسبوك أو البريد وكلمة المرور عن طريق Better Auth، ورسائل البريد عبر Resend.
 - **اللغات:** العربية (الافتراضية) والإنجليزية، كل صفحة تحت `/ar` أو `/en`، والرئيسية العربية على `/`.
 - **الكود:** [github.com/darislamtech/darislamtech](https://github.com/darislamtech/darislamtech)، بترخيص MIT (الكود فقط؛ الاسم والشعار غير مرخَّصين).
 - **الدومين والاستضافة:** `darislamtech.com` على Vercel.

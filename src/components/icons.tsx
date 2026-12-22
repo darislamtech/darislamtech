@@ -27,6 +27,17 @@ export function YouTubeIcon({ className }: IconProps) {
   );
 }
 
+export function GoogleIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M20.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.6" />
+      <path d="M12 21c2.4 0 4.4-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21" />
+      <path d="M7 13.8a5.4 5.4 0 0 1 0-3.6V7.9H4a9 9 0 0 0 0 8.2z" />
+      <path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.5-2.5A9 9 0 0 0 4 7.9l3 2.3c.7-2.1 2.7-3.6 5-3.6" />
+    </Svg>
+  );
+}
+
 export function FacebookIcon({ className }: IconProps) {
   return (
     <Svg className={className}>

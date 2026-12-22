@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Logo } from "../brand";
@@ -40,6 +41,15 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         {/* Phones: the theme, language and menu buttons look 36px but take taps over 44px (an invisible ::before);
             the 8px gap keeps those areas from overlapping. */}
         <div className="ms-auto flex items-center gap-1.5 max-sm:gap-2">
+          {/* Phones reach the account through the menu, so the logo and three buttons still fit at 320px. */}
+          <Link
+            href={localePath(locale, "/account")}
+            aria-label={dict.nav.account}
+            title={dict.nav.account}
+            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2 sm:grid"
+          >
+            <UserRound aria-hidden="true" className="size-[1.1rem]" />
+          </Link>
           <ThemeToggle label={dict.nav.theme} />
           <LanguageSwitcher
             locale={locale}

@@ -1,15 +1,19 @@
-// Learner accounts: sign-in with Google only, through Better Auth, stored in our own database (src/db).
-// Kept to the minimum on purpose: no other sign-in methods and no plugins beyond nextCookies, because every extra
-// feature adds attack surface (see AI-Instructions/project/RULES.md, "Accounts").
+// Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google, Facebook, or an email
+// and password (owner's decision, 2026-12-20). Kept to what the site needs: no plugins beyond nextCookies and every
+// unused endpoint switched off, because every extra feature adds attack surface (AI-Instructions/project/RULES.md,
+// "Accounts").
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { lt } from "drizzle-orm";
+import { and, eq, lt, ne, notExists } from "drizzle-orm";
+import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { actionEmail, sendEmail } from "./email";
+import { newAccountName } from "./names";
 
-const NO_GOOGLE_TOKENS = {
+const NO_PROVIDER_TOKENS = {
   accessToken: null,
   refreshToken: null,
   idToken: null,
@@ -18,18 +22,14 @@ const NO_GOOGLE_TOKENS = {
 };
 
 // Better Auth endpoints the site doesn't use, switched off so they can't be called ("Keep the auth surface minimal").
-// Left on: sign-in/social, callback, get-session, sign-out, delete-user, error, ok.
+// Left on: sign-in/social, callback, sign-up/email, sign-in/email, send-verification-email, verify-email,
+// request-password-reset, reset-password (and its link), get-session, sign-out, delete-user, error, ok.
+// The name and picture are changed by our own server action (src/lib/learning/actions.ts), not /update-user.
 const UNUSED_ENDPOINTS = [
   "/update-user",
   "/change-email",
   "/change-password",
   "/verify-password",
-  "/sign-in/email",
-  "/sign-up/email",
-  "/send-verification-email",
-  "/verify-email",
-  "/request-password-reset",
-  "/reset-password",
   "/link-social",
   "/unlink-account",
   "/list-accounts",
@@ -44,11 +44,44 @@ const UNUSED_ENDPOINTS = [
   "/delete-user/callback",
 ];
 
+/** What a new account keeps of what it was given: the name by the site's rule, and never a picture. */
+function newAccountFields(user: { name?: unknown; email: string }) {
+  return { name: newAccountName(user.name, user.email), image: null };
+}
+
+/** An account made with an email and password whose email was never confirmed is removed after this long. */
+const UNCONFIRMED_SIGN_UP_DAYS = 1;
+
+/**
+ * Clears what nobody will use again, on each sign-in: expired sessions and sign-in states (Better Auth deletes one
+ * only when it is read), and email sign-ups never confirmed. An unconfirmed sign-up holds its email address, which
+ * would otherwise keep its real owner from signing in with Google or Facebook: Better Auth never joins a sign-in to an
+ * account whose email isn't confirmed, which is what keeps someone from planting a password on another person's email.
+ */
+async function clearStaleRows() {
+  const now = new Date();
+  await db.delete(schema.session).where(lt(schema.session.expiresAt, now));
+  await db.delete(schema.verification).where(lt(schema.verification.expiresAt, now));
+  await db.delete(schema.user).where(
+    and(
+      eq(schema.user.emailVerified, false),
+      lt(schema.user.createdAt, new Date(now.getTime() - UNCONFIRMED_SIGN_UP_DAYS * 86_400_000)),
+      // Email sign-ups only: a learner who also has Google or Facebook is kept.
+      notExists(
+        db
+          .select({ id: schema.account.id })
+          .from(schema.account)
+          .where(and(eq(schema.account.userId, schema.user.id), ne(schema.account.providerId, "credential"))),
+      ),
+    ),
+  );
+}
+
 export const auth = betterAuth({
   // https://darislamtech.com in production, http://localhost:3000 locally. The secret is read from BETTER_AUTH_SECRET.
   baseURL: process.env.BETTER_AUTH_URL,
-  // In a transaction, so a dropped connection can't leave a user without their Google account (locked out for good)
-  // or half a deletion.
+  // In a transaction, so a dropped connection can't leave a user without their way in (locked out for good) or half a
+  // deletion.
   database: drizzleAdapter(db, { provider: "pg", schema, transaction: true }),
   disabledPaths: UNUSED_ENDPOINTS,
   // Sign-in errors (expired or missing state, a refused consent) land on the account page, which shows "sign-in
@@ -60,6 +93,71 @@ export const auth = betterAuth({
     // database row and leave the cookie to die on day 7.
     disableSessionRefresh: true,
   },
+  emailAndPassword: {
+    enabled: true,
+    // No session until the email is confirmed. A sign-up with an email that already has an account answers like a new
+    // one: the same fields (newAccountFields, avatar), and without waiting for the email (advanced.backgroundTasks).
+    // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
+    // "confirm your email" for a new account only, a message learners need.
+    requireEmailVerification: true,
+    customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
+    minPasswordLength: 8,
+    maxPasswordLength: 128,
+    // A new password signs the learner out everywhere else.
+    revokeSessionsOnPasswordReset: true,
+    async sendResetPassword({ user, url }) {
+      await sendEmail(
+        actionEmail({
+          to: user.email,
+          subject: "كلمة مرور جديدة · New password — دار الإسلام والتقنية",
+          url,
+          ar: {
+            lines: [
+              "طلبتَ تعيين كلمة مرور جديدة لحسابك في دار الإسلام والتقنية.",
+              "الرابط صالح لساعة واحدة. إن لم تطلب ذلك فتجاهل هذه الرسالة، ولن يتغير شيء.",
+            ],
+            button: "تعيين كلمة مرور جديدة",
+          },
+          en: {
+            lines: [
+              "You asked for a new password for your Dar Islam & Technology account.",
+              "The link works for one hour. If it wasn't you, ignore this email and nothing changes.",
+            ],
+            button: "Set a new password",
+          },
+        }),
+      );
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    // Signing in before confirming sends the link again.
+    sendOnSignIn: true,
+    autoSignInAfterVerification: true,
+    async sendVerificationEmail({ user, url }) {
+      await sendEmail(
+        actionEmail({
+          to: user.email,
+          subject: "تأكيد بريدك · Confirm your email — دار الإسلام والتقنية",
+          url,
+          ar: {
+            lines: [
+              "أهلًا بك في دار الإسلام والتقنية.",
+              "اضغط الزر لتأكيد بريدك وتفعيل حسابك. الرابط صالح لساعة واحدة. إن لم تنشئ حسابًا فتجاهل هذه الرسالة.",
+            ],
+            button: "تأكيد البريد",
+          },
+          en: {
+            lines: [
+              "Welcome to Dar Islam & Technology.",
+              "Press the button to confirm your email and open your account. The link works for one hour. If you didn't sign up, ignore this email.",
+            ],
+            button: "Confirm email",
+          },
+        }),
+      );
+    },
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
@@ -67,49 +165,61 @@ export const auth = betterAuth({
       // Always let the learner pick which Google account to use.
       prompt: "select_account",
     },
+    facebook: {
+      clientId: process.env.FACEBOOK_CLIENT_ID ?? "",
+      clientSecret: process.env.FACEBOOK_CLIENT_SECRET ?? "",
+      // Facebook gives an app the email only once its owner has confirmed it, but Better Auth marks it unconfirmed,
+      // which would send Facebook learners a "confirm your email" email. It is trusted for linking (accountLinking).
+      mapProfileToUser: () => ({ emailVerified: true }),
+    },
   },
   account: {
-    // Google's tokens are dropped before they are stored (see the account hooks below). This only covers a token that
-    // ever slips through: Better Auth encrypts the access and refresh tokens, but never the ID token.
+    // The providers' tokens are dropped before they are stored (see the account hooks below). This only covers a token
+    // that ever slips through: Better Auth encrypts the access and refresh tokens, but never the ID token.
     encryptOAuthTokens: true,
-    // Google is the only way in, so there is nothing to link an account to.
-    accountLinking: { enabled: false },
+    // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
+    // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
+    // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
+    // didn't make (the email tells them to ignore it). Both providers give only confirmed emails.
+    accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
     // Learners can delete their account (and with it every row that belongs to them) from the account page.
     deleteUser: { enabled: true },
+    additionalFields: {
+      // The picture the learner picks from ours (src/content/avatars.ts); set only by our profile action.
+      avatar: { type: "string", required: false, input: false },
+    },
   },
   databaseHooks: {
-    // Keep only the name, email and Google's verified flag (with the Google account ID on the account row): drop the picture.
+    // Keep only the name, email and verified flag (with the provider's account ID on the account row): drop the picture.
     user: {
-      create: { before: async (user) => ({ data: { ...user, image: null } }) },
+      create: { before: async (user) => ({ data: { ...user, ...newAccountFields(user) } }) },
       update: { before: async (user) => ({ data: { ...user, image: null } }) },
     },
-    // Don't keep Google's tokens: we never call Google after sign-in, and the ID token holds the name, email and
-    // picture link in plain text.
+    // Don't keep Google's or Facebook's tokens: we never call them after sign-in, and the ID token holds the name, email
+    // and picture link in plain text.
     account: {
-      create: { before: async (account) => ({ data: { ...account, ...NO_GOOGLE_TOKENS } }) },
-      update: { before: async (account) => ({ data: { ...account, ...NO_GOOGLE_TOKENS } }) },
+      create: { before: async (account) => ({ data: { ...account, ...NO_PROVIDER_TOKENS } }) },
+      update: { before: async (account) => ({ data: { ...account, ...NO_PROVIDER_TOKENS } }) },
     },
     // Don't keep the visitor's IP address or browser on their sessions (the privacy page says so).
     session: {
       create: {
         before: async (session) => ({ data: { ...session, ipAddress: null, userAgent: null } }),
-        // Better Auth deletes an expired session only when its cookie comes back, and an expired sign-in state only when one
-        // is read: clear both on each sign-in.
         // A failed cleanup must not block the sign-in itself; the next sign-in tries again.
         after: async () => {
-          const now = new Date();
           try {
-            await db.delete(schema.session).where(lt(schema.session.expiresAt, now));
-            await db.delete(schema.verification).where(lt(schema.verification.expiresAt, now));
+            await clearStaleRows();
           } catch (error) {
-            console.error("Clearing expired sessions failed", error);
+            console.error("Clearing stale sign-in rows failed", error);
           }
         },
       },
     },
   },
+  // Emails are sent after the response, so a slow email service doesn't hold up signing up.
+  advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
   // Lets server actions set Better Auth's cookies. Must stay the last plugin.
   plugins: [nextCookies()],
 });

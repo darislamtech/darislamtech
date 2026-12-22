@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript + Tailwind CSS 4. Pages are prerendered at build time; only the account page streams its session-dependent part. Learner accounts: Postgres on Neon through Drizzle ORM (`pg` driver), sign-in with Google through Better Auth.
+Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript + Tailwind CSS 4. Pages are prerendered at build time; the account, series, lesson, exam and congratulation pages stream their learner-dependent part. Learner accounts and progress: Postgres on Neon through Drizzle ORM (`pg` driver), sign-in with Google, Facebook or email and password through Better Auth, emails through Resend.
 
 ## Layout
 ```
@@ -16,13 +16,18 @@ src/
     sitemap.ts robots.ts    # /sitemap.xml (every page × locale with alternates) and /robots.txt
     icon.svg favicon.ico apple-icon.png   # generated from the logo paths in components/brand.tsx
     global-not-found.tsx    # bilingual 404 for URLs outside /[lang] (experimental.globalNotFound)
-    api/auth/[...all]/route.ts   # every Better Auth endpoint (Google sign-in and callback, session, sign-out, delete account)
+    api/auth/[...all]/route.ts   # every Better Auth endpoint (Google and Facebook sign-in and callbacks, email sign-up/sign-in, email confirmation, password reset, session, sign-out, delete account)
     yt/[...path]/route.ts   # YouTube thumbnails (/yt/vi/<id>.jpg) and channel pictures (/yt/avatar/<key>.jpg) fetched from YouTube and served from the site, cached up to 30 days at the CDN (per deployment and region: each deploy starts cold)
     [lang]/                 # root layout; every page lives under /ar or /en (the Arabic home page is served at "/")
       layout.tsx            # <html lang dir data-theme>, theme script, fonts, header, footer, metadata
       page.tsx              # Home
       content/ entertainment/ products/ learn/ contribute/ support/ about/ contact/ privacy/
-      account/              # the learner's account (Google sign-in, name and email, sign-out, delete); noindex, not in the sitemap, not linked yet
+      account/              # the learner's account: sign-in (?next= returns to a lesson), profile (name, avatar), progress per series and in the path, sign-out, delete; noindex, not in the sitemap
+        reset-password/     # a new password from the emailed link (?token=); noindex
+      learn/[course]/       # a series: grading note, lessons with their state for the visitor, exam card
+        [lesson]/           # a lesson: video, its 3 questions (answered once) or the result, next lesson
+        exam/               # the final exam: rules, start, the exam in progress, the last result; noindex
+      congrats/[code]/      # a passed series' congratulation, by its random code; public, noindex
       content/[slug]/ products/[slug]/   # detail pages; generateStaticParams from src/content
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
@@ -35,7 +40,8 @@ src/
     home/                   # the home page sections, one file each (home-hero, offer-section + bento-card, latest-posts, mission-section, channel-section) + hero-visual; app/[lang]/page.tsx assembles them and adds the site JSON-LD
     about/                  # roadmap-section.tsx: «أين نحن الآن», the project phases with the current one (CURRENT_PHASE)
     entertainment/          # shared layout of the four Entertainment pages (hero, links between them, then group tabs; a tab may have its own content, like the videos page's «الكل») + channel, book (with read/download for a permitted book) and playlist cards; card-row.tsx: the one-row-per-category carousel shared by the videos and the books; video-rows.tsx: the videos sort buttons and their sorted row; random-pick.tsx: the «اختر لي...» random pick button; shuffled-grid.tsx: the «الكل» tab's grid, shuffled in the browser
-    account/                # account-panel.tsx (server: reads the learner, shows sign-in or details) + the client buttons: sign-in-button, sign-out-button, delete-account (confirm, then sign in again when the session is over a day old)
+    account/                # account-panel.tsx (server: reads the learner, shows sign-in or profile and progress) + client parts: sign-in-panel (Google, Facebook, email sign-in/sign-up/forgot), reset-password-form, profile-editor, avatar (the SVG pictures), sign-out-button, delete-account (confirm, then sign out and in again when the session is over a day old)
+    learn/                  # lesson-list, course-progress-card, progress-bar (server); lesson-quiz, exam-runner, start-exam-button, congrats-share (client)
   content/                  # site content as typed data (posts, videos, entertainment + zad-books.ts, products, the Learn curriculum in learn.ts) + types.ts
   i18n/
     config.ts               # locales, direction, language cookie, localePath() (Arabic home → "/")
@@ -44,13 +50,17 @@ src/
     dictionaries/en.json    # must match ar.json's shape (type-checked)
   db/                       # the site's database
     index.ts                # the one Postgres connection (`db`, Drizzle over a small `pg` pool); server only
-    schema/                 # tables, one file per feature (auth.ts: Better Auth's user, session, account, verification), re-exported by index.ts
+    schema/                 # tables, one file per feature (auth.ts: Better Auth's user, session, account, verification, plus the user's avatar; learning.ts: question, lesson_submission, exam_attempt, series_completion), re-exported by index.ts
     migrations/             # SQL migration files generated by `npm run db:generate` (+ drizzle-kit's meta/); never edit one that was applied
   config/site.ts            # site URL, project email, Dar's and the founder's accounts, support links
   lib/cn.ts                 # clsx + tailwind-merge
-  lib/auth.ts               # Better Auth setup (server only): Google only, profile picture/IP/user agent dropped, Google tokens not stored, delete account on
-  lib/auth-client.ts        # Better Auth in the browser: Google sign-in, sign-out, delete account
-  lib/current-user.ts       # getCurrentUser(): the signed-in learner's name and email from the session (server only; the one way pages read the learner)
+  lib/auth.ts               # Better Auth setup (server only): Google, Facebook, email and password (confirmation and reset emails); pictures/IP/user agent dropped, provider tokens not stored, unconfirmed sign-ups cleared after a day, delete account on
+  lib/email.ts              # sendEmail() through Resend's API; actionEmail(): the Arabic + English email with one button (printed to the log locally without a key)
+  lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
+  lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
+  lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account
+  lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session (server only, cached per request; the one way pages read the learner)
+  lib/names.ts              # cleanName() (the profile editor's rule, 1 to 60 characters), newAccountName() (a new account's name, cut or replaced, never refused)
   lib/locale-cookie.ts      # rememberLocale(): writes the language cookie in the browser
   lib/entertainment-videos.ts   # resolveVideo()/resolveVideos(): one recommended video (or many, a few at a time) → title, channel, thumbnail, views, publish date; the topics meta description and the CollectionPage/VideoObject JSON-LD (videos page)
   lib/shuffle.ts            # shuffled(): random order (browser only, or after connection() on the server)
@@ -62,7 +72,7 @@ src/
 ## Data flow
 - Locale comes from the `[lang]` root param (`next/root-params`), never from props drilled through components.
 - UI strings come from the dictionaries; content entries carry both languages as `{ ar, en }`.
-- Client components are limited to interactivity: header scroll state, mobile menu, nav active state, language switcher, remembering the page's language, theme script and toggle, tabs, video player, videos sort and carousel, random pick, «الكل» shuffle, copy button, install prompt (mobile install card), and the account page's sign-in, sign-out and delete buttons.
+- Client components are limited to interactivity: header scroll state, mobile menu, nav active state, language switcher, remembering the page's language, theme script and toggle, tabs, video player, videos sort and carousel, random pick, «الكل» shuffle, copy button, install prompt (mobile install card), the account page's sign-in panel, password reset, profile editor, sign-out and delete buttons, the lesson questions, the exam (timer, saving answers), the start-exam button and the congratulation's sharing and picture, and the local date/time of a lesson or a retake.
 - The learner is read on the server only, through `getCurrentUser()` behind a `<Suspense>` boundary; the browser never sends who it is.
 
 ## Cache Components constraints

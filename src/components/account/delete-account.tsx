@@ -16,12 +16,12 @@ type DeleteAccountText = {
   error: string;
 };
 
-// Better Auth asks for a recent sign-in before deleting an account that has no password (all of ours): a session
-// older than a day gets this code, and the learner signs in again first.
+// Better Auth asks for a recent sign-in before deleting an account: a session older than a day gets this code, and the
+// learner signs out and in again first, with whichever way they use.
 const RECENT_SIGN_IN_REQUIRED = "SESSION_EXPIRED";
 
 /** Deletes the learner's account for good, after a second click to confirm. */
-export function DeleteAccount({ returnTo, text }: { returnTo: string; text: DeleteAccountText }) {
+export function DeleteAccount({ text }: { text: DeleteAccountText }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "confirming" | "pending" | "reauth" | "error">("idle");
 
@@ -36,14 +36,15 @@ export function DeleteAccount({ returnTo, text }: { returnTo: string; text: Dele
     router.refresh();
   }
 
-  async function signInAgain() {
+  async function signOutToSignInAgain() {
     setState("pending");
-    const { error } = await authClient.signIn.social({
-      provider: "google",
-      callbackURL: returnTo,
-      errorCallbackURL: returnTo,
-    });
-    if (error) setState("error");
+    const { error } = await authClient.signOut();
+    if (error) {
+      setState("error");
+      return;
+    }
+    // The account page now shows the sign-in panel.
+    router.refresh();
   }
 
   return (
@@ -88,7 +89,7 @@ export function DeleteAccount({ returnTo, text }: { returnTo: string; text: Dele
           <p role="alert" className="leading-relaxed text-ink-2">
             {text.reauth}
           </p>
-          <button type="button" onClick={signInAgain} className={buttonClasses()}>
+          <button type="button" onClick={signOutToSignInAgain} className={buttonClasses()}>
             {text.reauthButton}
           </button>
         </div>

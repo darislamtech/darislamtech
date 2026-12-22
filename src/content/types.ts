@@ -109,3 +109,16 @@ export type EntertainmentGroup = {
   books: EntertainmentCategory<RecommendedBook>[];
   playlists: EntertainmentCategory<RecommendedPlaylist>[];
 };
+
+/** A lesson of a course: open once its video is public on YouTube (`publishAt` passed, when the video is scheduled). */
+export type CourseLesson = { number: number; title: Localized; youtubeId?: string; publishAt?: string };
+
+/** A series of the channel on the Learn path, with its lessons in order (src/content/courses.ts). */
+export type Course = {
+  slug: string;
+  /** The curriculum step (src/content/learn.ts) the series fills. */
+  step: string;
+  title: Localized;
+  description: Localized;
+  lessons: CourseLesson[];
+};
