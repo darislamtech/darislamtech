@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Readex_Pro } from "next/font/googl
 import { siteConfig } from "@/config/site";
 import { getDirection, locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { AccountScript } from "@/components/layout/account-script";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { InstallPrompt } from "@/components/layout/install-prompt";
@@ -58,7 +59,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const dict = await getDictionary();
 
   return (
-    // data-theme may be switched to "dark" by ThemeScript before hydration, hence suppressHydrationWarning.
+    // data-theme may be switched to "dark" by ThemeScript, and data-account and --account-name added by AccountScript,
+    // before hydration, hence suppressHydrationWarning.
     // data-scroll-behavior: globals.css scrolls smoothly within a page; Next then jumps (instead of gliding) to the top
     // of a new page.
     <html
@@ -71,6 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <head>
         <ThemeScript />
+        <AccountScript />
       </head>
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before hydration. */}
       <body className="flex min-h-full flex-col font-sans" suppressHydrationWarning>

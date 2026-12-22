@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { forgetAccount } from "@/components/layout/remembered-account";
 import { buttonClasses } from "@/components/ui";
 
 type DeleteAccountText = {
@@ -32,6 +33,7 @@ export function DeleteAccount({ text }: { text: DeleteAccountText }) {
       setState(error.code === RECENT_SIGN_IN_REQUIRED ? "reauth" : "error");
       return;
     }
+    forgetAccount();
     // The account and its session are gone: show the signed-out page.
     router.refresh();
   }
@@ -43,6 +45,7 @@ export function DeleteAccount({ text }: { text: DeleteAccountText }) {
       setState("error");
       return;
     }
+    forgetAccount();
     // The account page now shows the sign-in panel.
     router.refresh();
   }
