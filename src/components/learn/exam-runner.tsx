@@ -79,6 +79,8 @@ export function ExamRunner({
   const stopped = useRef(false);
   /** The page was shown again or the clock changed: the time left must be asked for again. */
   const stale = useRef(false);
+  /** The countdown has run before: Next kept this page while the learner was elsewhere, and shows it again. */
+  const started = useRef(false);
   const checking = useRef(false);
   const nextCheck = useRef(0);
   const nextSave = useRef(0);
@@ -113,6 +115,7 @@ export function ExamRunner({
           if (unsaved.current[Number(id)] === choice) delete unsaved.current[Number(id)];
         }
       }
+      stopped.current = false;
       setSaveFailed(false);
       setSignedOut(false);
     } finally {
@@ -126,17 +129,22 @@ export function ExamRunner({
     checking.current = true;
     try {
       await save();
+      // Cleared before asking, and counted from then: the device may sleep before the answer arrives, and being shown
+      // again meanwhile must ask once more. A countdown a moment early is safe, the server refuses an early send.
+      stale.current = false;
+      const askedAt = Date.now();
       const state = await readExamState(attemptId).catch(() => null);
       if (!state) {
+        stale.current = true;
         nextCheck.current = Date.now() + RETRY_MS;
         return;
       }
-      stale.current = false;
       if (state.ok) {
-        end.current = Date.now() + state.remainingMs;
-        setLeft(state.remainingMs);
+        end.current = askedAt + state.remainingMs;
+        setLeft(end.current - Date.now());
         setSavedChoices(state.chosen);
         setSignedOut(false);
+        setSendFailed(false);
       } else if (state.error === "signedOut") stop();
       // The attempt is closed: show how it ended.
       else router.refresh();
@@ -160,6 +168,7 @@ export function ExamRunner({
       // This device's clock jumped ahead: go on with the time left the server gives.
       if (result?.error === "notYet") {
         end.current = Date.now() + result.remainingMs;
+        setSendFailed(false);
         return setLeft(result.remainingMs);
       }
       nextSend.current = Date.now() + sendDelay.current;
@@ -182,7 +191,8 @@ export function ExamRunner({
     const known = countdownEnds.get(key);
     end.current = known ?? Date.now() + remainingMs;
     if (known === undefined) countdownEnds.set(key, end.current);
-    else showAgain();
+    if (known !== undefined || started.current) showAgain();
+    started.current = true;
 
     let drift = Date.now() - performance.now();
     const tick = () => {
