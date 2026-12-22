@@ -68,7 +68,7 @@ src/
   lib/shuffle.ts            # shuffled(): random order (browser only, or after connection() on the server)
   lib/seo.ts                # pageMetadata(): canonical, ar/en/x-default alternates, Open Graph/X card for every page
   lib/youtube-image.ts      # youtubeImage(): a YouTube thumbnail or channel picture URL → its /yt/ path; youtubeImageSource(): the reverse, for the route
-  lib/youtube.ts            # link → video id; title via YouTube oEmbed ("use cache", cacheLife days), hqdefault thumbnail; channel name and picture from the channel page's Open Graph tags (same cache); video views and publish date (getYouTubeDetails) via the YouTube Data API when `YOUTUBE_API_KEY` is set (Vercel env), else the watch page
+  lib/youtube.ts            # link → video id; title via YouTube oEmbed ("use cache", cacheLife days), hqdefault thumbnail; channel name and picture, playlist video count, and video views and publish date (getYouTubeDetails) via the YouTube Data API when `YOUTUBE_API_KEY` is set (Vercel env), else YouTube's public pages (which send servers in Germany, where ours run, to a consent page); an unread channel or playlist is tried again after an hour
 ```
 
 ## Data flow

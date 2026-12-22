@@ -512,7 +512,7 @@
           "Your choice of light or dark theme, in your browser's storage.",
           "The reminder date if you choose \"Remind me in a week\" on the install card, in your browser's storage.",
           "If you sign in to your account: your name, the picture you picked from ours and when your sign-in ends, in your browser's storage, so your name and picture show at the top of a page as soon as it opens. They are erased when you sign out or delete your account in this browser.",
-        "If you sign out of your account: the time you signed out, in your browser's storage, so the site's other pages you have open sign out too.",
+          "If you sign out of your account: the time you signed out, in your browser's storage, so the site's other pages you have open sign out too.",
           "The language cookie reaches the site with each visit; we use it only to open the site in your language, and we don't store it. The rest of this list never leaves your browser. You can delete all of this any time in your browser's settings."
         ]
       },
