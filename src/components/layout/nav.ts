@@ -17,7 +17,7 @@ export function getNavItems(locale: Locale, dict: Dictionary): NavItem[] {
 
 /**
  * Mobile menu: home first, "Contribute" placed before the about/contact pages, and the account last (on wider screens
- * it is an icon in the header). "Support us" lives in the footer only.
+ * it is in the header, an icon with its label). "Support us" lives in the footer only.
  */
 export function getAllNavItems(locale: Locale, dict: Dictionary): NavItem[] {
   const items = getNavItems(locale, dict);
@@ -27,5 +27,6 @@ export function getAllNavItems(locale: Locale, dict: Dictionary): NavItem[] {
     ...items.slice(0, aboutIndex),
     { href: localePath(locale, "/contribute"), label: dict.nav.contribute },
     ...items.slice(aboutIndex),
+    { href: localePath(locale, "/account"), label: dict.nav.account },
   ];
 }

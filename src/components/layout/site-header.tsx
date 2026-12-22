@@ -23,8 +23,9 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           <Logo name={dict.brand.short} descriptor={dict.brand.descriptor} />
         </Link>
 
+        {/* 1024 to 1280px is tight in English: smaller gaps there keep the last button on screen. */}
         <nav aria-label={dict.nav.label} className="hidden lg:ms-2 lg:block">
-          <ul className="flex items-center gap-5 xl:gap-7">
+          <ul className="flex items-center gap-4 xl:gap-7">
             {items.map((item) => (
               <li key={item.href}>
                 <NavLink
@@ -44,11 +45,10 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           {/* Phones reach the account through the menu, so the logo and three buttons still fit at 320px. */}
           <Link
             href={localePath(locale, "/account")}
-            aria-label={dict.nav.account}
-            title={dict.nav.account}
-            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2 sm:grid"
+            className="hidden h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap text-ink-2 lg:max-xl:px-2 transition-colors hover:bg-paper-2 hover:text-ink sm:inline-flex"
           >
-            <UserRound aria-hidden="true" className="size-[1.1rem]" />
+            <UserRound aria-hidden="true" className="size-4" />
+            {dict.nav.account}
           </Link>
           <ThemeToggle label={dict.nav.theme} />
           <LanguageSwitcher
