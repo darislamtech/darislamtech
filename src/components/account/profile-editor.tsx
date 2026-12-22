@@ -31,7 +31,7 @@ export function ProfileEditor({
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("pending");
-    const result = await updateProfile(draftName, draftAvatar);
+    const result = await updateProfile(draftName, draftAvatar).catch(() => ({ ok: false, error: "failed" }) as const);
     if (result.ok) {
       setState("idle");
       setEditing(false);

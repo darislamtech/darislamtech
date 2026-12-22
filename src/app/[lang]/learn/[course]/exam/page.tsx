@@ -99,14 +99,16 @@ async function ExamForVisitor({ course, locale, dict }: { course: Course; locale
   const user = await getCurrentUser();
   const coursePath = localePath(locale, `/learn/${course.slug}`);
   const number = (value: number) => formatNumber(locale, value);
+  const signIn = {
+    href: `${localePath(locale, "/account")}?next=${encodeURIComponent(`${coursePath}/exam`)}`,
+    label: dict.course.signIn,
+  };
 
   if (!user) {
     return (
       <div className="flex flex-col gap-4 rounded-3xl border border-line bg-surface-2 p-5 sm:flex-row sm:items-center sm:p-6">
         <p className="flex-1 leading-relaxed text-ink-2">{t.signIn}</p>
-        <ButtonLink href={`${localePath(locale, "/account")}?next=${encodeURIComponent(`${coursePath}/exam`)}`}>
-          {dict.course.signIn}
-        </ButtonLink>
+        <ButtonLink href={signIn.href}>{signIn.label}</ButtonLink>
       </div>
     );
   }
@@ -132,12 +134,14 @@ async function ExamForVisitor({ course, locale, dict }: { course: Course; locale
       const questions = await getExamQuestions(attempt.items);
       return (
         <ExamRunner
+          key={attempt.id}
           attemptId={attempt.id}
           remainingMs={attempt.deadline.getTime() - now.getTime()}
           questions={questions}
           initialChosen={attempt.chosen}
           locale={locale}
           text={t}
+          signIn={signIn}
         />
       );
     }

@@ -60,6 +60,7 @@ src/
   lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
   lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account
   lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session (server only, cached per request; the one way pages read the learner)
+  lib/names.ts              # cleanName() (the profile editor's rule, 1 to 60 characters), newAccountName() (a new account's name, cut or replaced, never refused)
   lib/locale-cookie.ts      # rememberLocale(): writes the language cookie in the browser
   lib/entertainment-videos.ts   # resolveVideo()/resolveVideos(): one recommended video (or many, a few at a time) → title, channel, thumbnail, views, publish date; the topics meta description and the CollectionPage/VideoObject JSON-LD (videos page)
   lib/shuffle.ts            # shuffled(): random order (browser only, or after connection() on the server)

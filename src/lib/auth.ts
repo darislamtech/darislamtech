@@ -7,10 +7,11 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { and, eq, lt, ne, notExists } from "drizzle-orm";
+import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { actionEmail, sendEmail } from "./email";
-import { cleanName, NAME_MAX } from "./names";
+import { newAccountName } from "./names";
 
 const NO_PROVIDER_TOKENS = {
   accessToken: null,
@@ -43,6 +44,11 @@ const UNUSED_ENDPOINTS = [
   "/delete-user/callback",
 ];
 
+/** What a new account keeps of what it was given: the name by the site's rule, and never a picture. */
+function newAccountFields(user: { name?: unknown; email: string }) {
+  return { name: newAccountName(user.name, user.email), image: null };
+}
+
 /** An account made with an email and password whose email was never confirmed is removed after this long. */
 const UNCONFIRMED_SIGN_UP_DAYS = 1;
 
@@ -60,7 +66,7 @@ async function clearStaleRows() {
     and(
       eq(schema.user.emailVerified, false),
       lt(schema.user.createdAt, new Date(now.getTime() - UNCONFIRMED_SIGN_UP_DAYS * 86_400_000)),
-      // Email sign-ups only: a learner who also has Google or Facebook (Facebook leaves the flag unconfirmed) is kept.
+      // Email sign-ups only: a learner who also has Google or Facebook is kept.
       notExists(
         db
           .select({ id: schema.account.id })
@@ -90,8 +96,10 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     // No session until the email is confirmed. A sign-up with an email that already has an account answers like a new
-    // one, so nobody can find out who has an account.
+    // one, so nobody can find out who has an account: the same fields as a new account's (newAccountFields, avatar),
+    // and without waiting for the email (advanced.backgroundTasks).
     requireEmailVerification: true,
+    customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
     maxPasswordLength: 128,
     // A new password signs the learner out everywhere else.
@@ -185,17 +193,7 @@ export const auth = betterAuth({
   databaseHooks: {
     // Keep only the name, email and verified flag (with the provider's account ID on the account row): drop the picture.
     user: {
-      // The name shows on the public congratulation, so it gets the profile editor's rule. Never refused (a long Google or
-      // Facebook name must not block signing in): cut to length, or the email's first part when it is empty.
-      create: {
-        before: async (user) => {
-          const name =
-            cleanName(String(user.name ?? "").trim().slice(0, NAME_MAX)) ??
-            cleanName(user.email.split("@")[0].slice(0, NAME_MAX)) ??
-            "—";
-          return { data: { ...user, name, image: null } };
-        },
-      },
+      create: { before: async (user) => ({ data: { ...user, ...newAccountFields(user) } }) },
       update: { before: async (user) => ({ data: { ...user, image: null } }) },
     },
     // Don't keep Google's or Facebook's tokens: we never call them after sign-in, and the ID token holds the name, email
@@ -219,6 +217,8 @@ export const auth = betterAuth({
       },
     },
   },
+  // Emails are sent after the response, so how long it takes doesn't show whether an email has an account.
+  advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
   // Lets server actions set Better Auth's cookies. Must stay the last plugin.
   plugins: [nextCookies()],
 });

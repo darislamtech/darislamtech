@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { saveExamAnswer, submitExam } from "@/lib/learning/actions";
+import { saveExamAnswers, submitExam } from "@/lib/learning/actions";
 import type { ExamQuestion } from "@/lib/learning/questions";
 import { fill } from "@/lib/text";
 import { buttonClasses } from "@/components/ui";
@@ -16,11 +18,24 @@ function clock(locale: Locale, ms: number): string {
   return `${two.format(Math.floor(seconds / 60))}:${two.format(seconds % 60)}`;
 }
 
+const SAVE_RETRY_MS = 5_000;
+const SEND_RETRY_MS = 2_000;
+const SEND_RETRY_MAX_MS = 15_000;
+const CLOCK_CHANGE_MS = 2_000;
+
+/**
+ * When each countdown ends on this device's clock, by attempt and the time left the server sent with it. Kept outside
+ * the component because Next shows an old page again on browser Back, hours later if need be, with the time left it had
+ * then: the same page data must give the same end, not a fresh start.
+ */
+const countdownEnds = new Map<string, number>();
+
 /**
  * An exam in progress: the questions, each answer saved on the server as it is picked, a countdown to the deadline,
- * and sending (by the learner, or on its own when the time is up). The server keeps the real deadline; the countdown
- * starts from the time left as the server measured it when it sent the page and runs on performance.now(), never on
- * the device's clock, which may be set wrong.
+ * and sending (by the learner, or on its own when the time is up). The server keeps the real deadline and refuses an
+ * automatic send before it. The countdown measures from the time left as the server sent it, so a device clock set
+ * wrong doesn't matter, and asks the server again whenever the page is shown again (Back, another tab, a phone
+ * unlocked). An answer that didn't reach the server is kept, retried, and sent along with the exam.
  */
 export function ExamRunner({
   attemptId,
@@ -29,6 +44,7 @@ export function ExamRunner({
   initialChosen,
   locale,
   text,
+  signIn,
 }: {
   attemptId: number;
   /** Milliseconds left when the server rendered the page. */
@@ -37,47 +53,137 @@ export function ExamRunner({
   initialChosen: Record<number, number>;
   locale: Locale;
   text: Dictionary["exam"];
+  signIn: { href: string; label: string };
 }) {
-  const [chosen, setChosen] = useState(initialChosen);
+  const router = useRouter();
+  // What the learner picked on this page, over what the server had saved when it sent it.
+  const [picked, setPicked] = useState<Record<number, number>>({});
+  const chosen = { ...initialChosen, ...picked };
   const [saveFailed, setSaveFailed] = useState(false);
+  const [signedOut, setSignedOut] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
   const [left, setLeft] = useState<number | null>(null);
+  /** When the time is up, on this device's clock; set when the countdown starts. */
+  const end = useRef(Infinity);
   const sent = useRef(false);
+  /** Picks the server hasn't confirmed yet. */
+  const unsaved = useRef<Record<number, number>>({});
+  const saving = useRef(false);
+  /** The session ended: retrying is pointless until the learner signs in again. */
+  const stopped = useRef(false);
+  const nextSave = useRef(0);
+  const nextSend = useRef(0);
+  const sendDelay = useRef(SEND_RETRY_MS);
 
-  const send = useCallback(async () => {
-    if (sent.current) return;
-    sent.current = true;
-    setSending(true);
+  const stop = useCallback(() => {
+    stopped.current = true;
+    setSaveFailed(false);
     setSendFailed(false);
-    // The server grades it and refreshes the page into the result. If the request fails (no connection), unlock the
-    // page so the learner can send again; the server still accepts it until its deadline.
-    const result = await submitExam(attemptId).catch(() => null);
-    if (!result?.ok) {
+    setSignedOut(true);
+  }, []);
+
+  /** Saves every unconfirmed pick, one request at a time so an older pick never lands over a newer one. */
+  const save = useCallback(async () => {
+    if (saving.current || sent.current) return;
+    saving.current = true;
+    try {
+      while (Object.keys(unsaved.current).length > 0) {
+        const batch = { ...unsaved.current };
+        const result = await saveExamAnswers(attemptId, batch).catch(() => null);
+        if (result && !result.ok) {
+          if (result.error === "signedOut") return stop();
+          // The attempt is closed (its time ran out, or it was sent from another tab): show how it ended.
+          unsaved.current = {};
+          router.refresh();
+        } else if (!result) {
+          nextSave.current = Date.now() + SAVE_RETRY_MS;
+          return setSaveFailed(true);
+        }
+        for (const [id, choice] of Object.entries(batch)) {
+          if (unsaved.current[Number(id)] === choice) delete unsaved.current[Number(id)];
+        }
+      }
+      setSaveFailed(false);
+      setSignedOut(false);
+    } finally {
+      saving.current = false;
+    }
+  }, [attemptId, router, stop]);
+
+  const send = useCallback(
+    async (timeUp: boolean) => {
+      if (sent.current) return;
+      sent.current = true;
+      setSending(true);
+      // The server adds the picks it doesn't have yet, grades, and refreshes the page into the result. If the request
+      // fails (no connection), unlock the page so the learner can send again.
+      const result = await submitExam(attemptId, unsaved.current, timeUp).catch(() => null);
+      if (result?.ok) return;
       sent.current = false;
       setSending(false);
+      if (result?.error === "signedOut") return stop();
+      // This device's clock jumped ahead: go on with the time left the server gives.
+      if (result?.error === "notYet") {
+        end.current = Date.now() + result.remainingMs;
+        return setLeft(result.remainingMs);
+      }
+      nextSend.current = Date.now() + sendDelay.current;
+      sendDelay.current = Math.min(sendDelay.current * 2, SEND_RETRY_MAX_MS);
       setSendFailed(true);
-    }
-  }, [attemptId]);
+    },
+    [attemptId, stop],
+  );
 
-  // The countdown; at zero the exam is sent (and retried each second while sending fails).
+  // The countdown; at zero the exam is sent. Also retries what didn't get through.
   useEffect(() => {
-    const start = performance.now();
+    const key = `${attemptId}:${remainingMs}`;
+    const showAgain = () => {
+      stopped.current = false;
+      nextSave.current = 0;
+      nextSend.current = 0;
+      // One after the other: a server action started during a refresh throws the refresh away.
+      void save().then(() => router.refresh());
+    };
+    const known = countdownEnds.get(key);
+    end.current = known ?? Date.now() + remainingMs;
+    if (known === undefined) countdownEnds.set(key, end.current);
+    else showAgain();
+
+    let drift = Date.now() - performance.now();
     const tick = () => {
-      const remaining = remainingMs - (performance.now() - start);
-      setLeft(remaining);
-      if (remaining <= 0) void send();
+      const now = Date.now();
+      // The device's clock was changed, or the device slept: ask the server for the time left.
+      const nowDrift = now - performance.now();
+      if (Math.abs(nowDrift - drift) > CLOCK_CHANGE_MS) {
+        drift = nowDrift;
+        showAgain();
+      }
+      setLeft(end.current - now);
+      if (stopped.current) return;
+      if (end.current <= now) {
+        if (now >= nextSend.current) void send(true);
+      } else if (now >= nextSave.current) void save();
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      showAgain();
+      tick();
     };
     tick();
     const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, [remainingMs, send]);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [attemptId, remainingMs, router, save, send]);
 
-  async function pick(questionId: number, choice: number) {
-    setChosen((current) => ({ ...current, [questionId]: choice }));
-    const result = await saveExamAnswer(attemptId, questionId, choice);
-    setSaveFailed(!result.ok);
+  function pick(questionId: number, choice: number) {
+    setPicked((current) => ({ ...current, [questionId]: choice }));
+    unsaved.current[questionId] = choice;
+    void save();
   }
 
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
@@ -98,12 +204,20 @@ export function ExamRunner({
         <p className="text-sm text-ink-2">{fill(text.answered, { n: number(answered), total: number(questions.length) })}</p>
       </div>
 
+      {signedOut && (
+        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
+          {text.signedOut}{" "}
+          <Link href={signIn.href} className="font-semibold underline underline-offset-4">
+            {signIn.label}
+          </Link>
+        </p>
+      )}
       {sendFailed && (
         <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
           {text.sendFailed}
         </p>
       )}
-      {saveFailed && (
+      {saveFailed && !sendFailed && (
         <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
           {text.saveFailed}
         </p>
@@ -151,7 +265,7 @@ export function ExamRunner({
             {answered < questions.length && ` ${fill(text.unanswered, { n: number(questions.length - answered) })}`}
           </p>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => void send()} disabled={sending} className={buttonClasses()}>
+            <button type="button" onClick={() => void send(false)} disabled={sending} className={buttonClasses()}>
               {sending ? text.submitting : text.confirm}
             </button>
             <button type="button" onClick={() => setConfirming(false)} disabled={sending} className={buttonClasses({ variant: "ghost" })}>

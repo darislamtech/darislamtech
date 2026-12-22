@@ -10,7 +10,7 @@ export function StartExamButton({ series, text }: { series: string; text: { star
 
   async function start() {
     setState("pending");
-    const result = await startExam(series);
+    const result = await startExam(series).catch(() => ({ ok: false, error: "failed" }) as const);
     if (!result.ok) setState("error");
   }
 

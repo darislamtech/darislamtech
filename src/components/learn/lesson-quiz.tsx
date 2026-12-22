@@ -33,7 +33,7 @@ export function LessonQuiz({
       return;
     }
     setState("pending");
-    const result = await submitLessonAnswers(series, lesson, answers);
+    const result = await submitLessonAnswers(series, lesson, answers).catch(() => ({ ok: false, error: "failed" }) as const);
     // On success the page refreshes into the results; keep the button busy until then.
     if (!result.ok) setState("error");
   }

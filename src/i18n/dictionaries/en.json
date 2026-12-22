@@ -734,7 +734,7 @@
     "signIn": "Sign in to take the exam.",
     "timeLeft": "Time left",
     "answered": "{n} of {total} answered",
-    "saveFailed": "Your last answer wasn't saved. Check your connection, then pick it again.",
+    "saveFailed": "Some answers aren't saved yet. Check your connection and keep this page open; they save by themselves once it's back.",
     "submit": "Send the exam",
     "confirmSubmit": "After sending, the answers can't change. Send the exam?",
     "unanswered": "{n} questions are still unanswered.",
@@ -749,7 +749,8 @@
     "toCongrats": "Go to your congratulation",
     "waiting": "You haven't reached 75 yet. You can retake the exam {date} with other questions; the best score counts.",
     "retake": "Retake the exam",
-    "sendFailed": "The exam didn't go through. Check your connection, then send it again. Your answers are saved."
+    "sendFailed": "The exam didn't go through. Check your connection, then send it again, and keep this page open until it does.",
+    "signedOut": "Your session ended. Sign in to continue the exam; the time is still running."
   },
   "congrats": {
     "title": "Congratulations",

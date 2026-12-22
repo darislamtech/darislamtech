@@ -8,3 +8,19 @@ export function cleanName(value: unknown): string | null {
   const name = typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
   return name.length > 0 && name.length <= NAME_MAX ? name : null;
 }
+
+/**
+ * The name a new account gets, from any way of signing up. Never refused, since a long Google or Facebook name must not
+ * block signing in: cut to length between whole characters, or the email's first part when it is empty.
+ */
+export function newAccountName(value: unknown, email: string): string {
+  for (const candidate of [value, email.split("@")[0]]) {
+    let name = "";
+    for (const character of typeof candidate === "string" ? candidate.trim().replace(/\s+/g, " ") : "") {
+      if (name.length + character.length > NAME_MAX) break;
+      name += character;
+    }
+    if (name.trim()) return name.trim();
+  }
+  return "—";
+}

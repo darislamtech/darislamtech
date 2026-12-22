@@ -146,32 +146,59 @@ async function openAttempt(learnerId: string, attemptId: unknown) {
 }
 
 /**
- * Saves one answer of an exam in progress, as the learner picks it, so a dropped connection or a closed tab loses
- * nothing. `choice` is the position of the option as shown; it is stored as the option's own index.
+ * Adds answers to an open attempt: { question id: position of the picked option as shown }, each stored as the option's
+ * own index. All or nothing: false, with nothing stored, when any of them isn't one of the attempt's questions and
+ * options.
  */
-export async function saveExamAnswer(attemptId: unknown, questionId: unknown, choice: unknown): Promise<ActionResult> {
+async function storeAnswers(attempt: { id: number; items: ExamItem[] }, answers: unknown): Promise<boolean> {
+  if (typeof answers !== "object" || answers === null || Array.isArray(answers)) return false;
+  const items = new Map(attempt.items.map((item) => [String(item.question), item]));
+  const entries = Object.entries(answers);
+  const values: Record<string, number> = {};
+  for (const [questionId, choice] of entries) {
+    const option = Number.isInteger(choice) ? items.get(questionId)?.order[choice] : undefined;
+    if (option === undefined) return false;
+    values[questionId] = option;
+  }
+  if (entries.length === 0) return true;
+  await db
+    .update(examAttempt)
+    .set({ answers: sql`${examAttempt.answers} || ${JSON.stringify(values)}::jsonb` })
+    .where(and(eq(examAttempt.id, attempt.id), isNull(examAttempt.submittedAt)));
+  return true;
+}
+
+/** Saves answers of an exam in progress as the learner picks them, so a dropped connection or a closed tab loses nothing. */
+export async function saveExamAnswers(attemptId: unknown, answers: unknown): Promise<ActionResult> {
   const learner = await getCurrentUser();
   if (!learner) return { ok: false, error: "signedOut" };
   const attempt = await openAttempt(learner.id, attemptId);
   if (!attempt) return notAllowed;
-  const item = attempt.items.find((entry) => entry.question === questionId);
-  if (!item || !Number.isInteger(choice) || (choice as number) < 0 || (choice as number) >= item.order.length) {
-    return invalid;
-  }
-  const value = JSON.stringify({ [String(item.question)]: item.order[choice as number] });
-  await db
-    .update(examAttempt)
-    .set({ answers: sql`${examAttempt.answers} || ${value}::jsonb` })
-    .where(and(eq(examAttempt.id, attempt.id), isNull(examAttempt.submittedAt)));
-  return { ok: true };
+  return (await storeAnswers(attempt, answers)) ? { ok: true } : invalid;
 }
 
-/** Submits an exam attempt: grades it on the server from the saved answers. */
-export async function submitExam(attemptId: unknown): Promise<ActionResult> {
+/** How early an automatic send may arrive: a browser's countdown is never exact to the second. */
+const TIME_UP_TOLERANCE_MS = 2_000;
+
+/**
+ * Submits an exam attempt: adds the answers the server doesn't have yet, then grades it from the saved ones. `timeUp`
+ * marks a send by the countdown, refused with the real time left while there is any, so a device clock that jumps ahead
+ * can't end an exam.
+ */
+export async function submitExam(
+  attemptId: unknown,
+  unsaved: unknown,
+  timeUp: unknown,
+): Promise<ActionResult | { ok: false; error: "notYet"; remainingMs: number }> {
   const learner = await getCurrentUser();
   if (!learner) return { ok: false, error: "signedOut" };
   const attempt = await openAttempt(learner.id, attemptId);
-  if (attempt) await gradeAttempt(attempt.id, new Date());
+  if (attempt) {
+    const remainingMs = attempt.deadline.getTime() - Date.now();
+    if (timeUp === true && remainingMs > TIME_UP_TOLERANCE_MS) return { ok: false, error: "notYet", remainingMs };
+    if (!(await storeAnswers(attempt, unsaved))) return invalid;
+    await gradeAttempt(attempt.id, new Date());
+  }
   // An attempt whose time already ran out is closed when the page reads the progress again.
   refresh();
   return { ok: true };
