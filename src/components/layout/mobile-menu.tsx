@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, UserRound, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { AccountLink, type AccountLabels } from "./account-link";
 import { NavLink } from "./nav-link";
 import { ForwardArrow } from "../ui";
 import type { NavItem } from "./nav";
@@ -11,7 +11,7 @@ import type { NavItem } from "./nav";
 type MobileMenuProps = {
   items: NavItem[];
   /** The account link, the menu's button. */
-  account: NavItem;
+  account: { href: string; labels: AccountLabels };
   labels: { open: string; close: string; nav: string };
 };
 
@@ -73,14 +73,7 @@ export function MobileMenu({ items, account, labels }: MobileMenuProps) {
             ))}
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-10">
-            <Link
-              href={account.href}
-              onClick={close}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-fill font-semibold text-on-primary"
-            >
-              <UserRound aria-hidden="true" className="size-5" />
-              {account.label}
-            </Link>
+            <AccountLink {...account} size="lg" onClick={close} />
           </div>
         </nav>
       </div>

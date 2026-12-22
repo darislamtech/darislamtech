@@ -32,7 +32,7 @@ src/
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
   components/               # root: only shared building blocks used across pages — ui.tsx (primitives), page-blocks.tsx, icons.tsx, pattern.tsx, brand.tsx (logo), tabs.tsx, copy-button.tsx. Everything else lives in a feature folder:
-    layout/                 # the site shell: site-header (+ header-shell, mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
+    layout/                 # the site shell: site-header (+ header-shell, account-link (sign-in button, or who is signed in), mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
     theme/                  # light/dark theme: colors.ts (theme-color values), theme-script (applied before paint), theme-toggle
     video/                  # youtube-player.tsx (the one YouTube iframe), video-card.tsx (thumbnail → player, one at a time), youtube-embed.tsx (a video shown in place), playback.ts (where each video stopped this visit; stopAllVideos)
     content/                # post-card.tsx
