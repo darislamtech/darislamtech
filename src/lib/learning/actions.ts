@@ -13,6 +13,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { cleanName } from "@/lib/names";
 import { EXAM_GRACE_SECONDS, EXAM_MINUTES, EXAM_QUESTIONS } from "./grading";
 import { getCourseProgress, gradeAttempt } from "./progress";
+import { chosenPositions } from "./questions";
 
 export type ActionResult = { ok: true } | { ok: false; error: "signedOut" | "notAllowed" | "invalid" | "failed" };
 
@@ -175,6 +176,17 @@ export async function saveExamAnswers(attemptId: unknown, answers: unknown): Pro
   const attempt = await openAttempt(learner.id, attemptId);
   if (!attempt) return notAllowed;
   return (await storeAnswers(attempt, answers)) ? { ok: true } : invalid;
+}
+
+/** An exam in progress as the server has it now: the time left and the answers saved, as positions in the shown order. */
+export async function readExamState(
+  attemptId: unknown,
+): Promise<{ ok: true; remainingMs: number; chosen: Record<number, number> } | Extract<ActionResult, { ok: false }>> {
+  const learner = await getCurrentUser();
+  if (!learner) return { ok: false, error: "signedOut" };
+  const attempt = await openAttempt(learner.id, attemptId);
+  if (!attempt) return { ok: false, error: "notAllowed" };
+  return { ok: true, remainingMs: attempt.deadline.getTime() - Date.now(), chosen: chosenPositions(attempt) };
 }
 
 /** How early an automatic send may arrive: a browser's countdown is never exact to the second. */

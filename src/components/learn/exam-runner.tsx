@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { saveExamAnswers, submitExam } from "@/lib/learning/actions";
+import { readExamState, saveExamAnswers, submitExam } from "@/lib/learning/actions";
 import type { ExamQuestion } from "@/lib/learning/questions";
 import { fill } from "@/lib/text";
 import { buttonClasses } from "@/components/ui";
@@ -18,7 +18,8 @@ function clock(locale: Locale, ms: number): string {
   return `${two.format(Math.floor(seconds / 60))}:${two.format(seconds % 60)}`;
 }
 
-const SAVE_RETRY_MS = 5_000;
+/** Wait between tries to save answers or to ask for the time left. */
+const RETRY_MS = 5_000;
 const SEND_RETRY_MS = 2_000;
 const SEND_RETRY_MAX_MS = 15_000;
 const CLOCK_CHANGE_MS = 2_000;
@@ -35,7 +36,9 @@ const countdownEnds = new Map<string, number>();
  * and sending (by the learner, or on its own when the time is up). The server keeps the real deadline and refuses an
  * automatic send before it. The countdown measures from the time left as the server sent it, so a device clock set
  * wrong doesn't matter, and asks the server again whenever the page is shown again (Back, another tab, a phone
- * unlocked). An answer that didn't reach the server is kept, retried, and sent along with the exam.
+ * unlocked). An answer that didn't reach the server is kept, retried, and sent along with the exam. Such an answer
+ * exists only in this page, so router.refresh() is called only right after the server has answered: without a
+ * connection a refresh becomes a full page load, which would lose it.
  */
 export function ExamRunner({
   attemptId,
@@ -56,9 +59,10 @@ export function ExamRunner({
   signIn: { href: string; label: string };
 }) {
   const router = useRouter();
-  // What the learner picked on this page, over what the server had saved when it sent it.
+  // What the learner picked on this page, over what the server has saved.
   const [picked, setPicked] = useState<Record<number, number>>({});
-  const chosen = { ...initialChosen, ...picked };
+  const [savedChoices, setSavedChoices] = useState(initialChosen);
+  const chosen = { ...savedChoices, ...picked };
   const [saveFailed, setSaveFailed] = useState(false);
   const [signedOut, setSignedOut] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -73,6 +77,10 @@ export function ExamRunner({
   const saving = useRef(false);
   /** The session ended: retrying is pointless until the learner signs in again. */
   const stopped = useRef(false);
+  /** The page was shown again or the clock changed: the time left must be asked for again. */
+  const stale = useRef(false);
+  const checking = useRef(false);
+  const nextCheck = useRef(0);
   const nextSave = useRef(0);
   const nextSend = useRef(0);
   const sendDelay = useRef(SEND_RETRY_MS);
@@ -98,7 +106,7 @@ export function ExamRunner({
           unsaved.current = {};
           router.refresh();
         } else if (!result) {
-          nextSave.current = Date.now() + SAVE_RETRY_MS;
+          nextSave.current = Date.now() + RETRY_MS;
           return setSaveFailed(true);
         }
         for (const [id, choice] of Object.entries(batch)) {
@@ -111,6 +119,31 @@ export function ExamRunner({
       saving.current = false;
     }
   }, [attemptId, router, stop]);
+
+  /** Saves what is waiting, then takes the time left and the saved answers from the server. */
+  const check = useCallback(async () => {
+    if (checking.current || sent.current) return;
+    checking.current = true;
+    try {
+      await save();
+      const state = await readExamState(attemptId).catch(() => null);
+      if (!state) {
+        nextCheck.current = Date.now() + RETRY_MS;
+        return;
+      }
+      stale.current = false;
+      if (state.ok) {
+        end.current = Date.now() + state.remainingMs;
+        setLeft(state.remainingMs);
+        setSavedChoices(state.chosen);
+        setSignedOut(false);
+      } else if (state.error === "signedOut") stop();
+      // The attempt is closed: show how it ended.
+      else router.refresh();
+    } finally {
+      checking.current = false;
+    }
+  }, [attemptId, router, save, stop]);
 
   const send = useCallback(
     async (timeUp: boolean) => {
@@ -141,10 +174,10 @@ export function ExamRunner({
     const key = `${attemptId}:${remainingMs}`;
     const showAgain = () => {
       stopped.current = false;
+      stale.current = true;
+      nextCheck.current = 0;
       nextSave.current = 0;
       nextSend.current = 0;
-      // One after the other: a server action started during a refresh throws the refresh away.
-      void save().then(() => router.refresh());
     };
     const known = countdownEnds.get(key);
     end.current = known ?? Date.now() + remainingMs;
@@ -164,7 +197,8 @@ export function ExamRunner({
       if (stopped.current) return;
       if (end.current <= now) {
         if (now >= nextSend.current) void send(true);
-      } else if (now >= nextSave.current) void save();
+      } else if (stale.current && now >= nextCheck.current) void check();
+      else if (now >= nextSave.current) void save();
     };
     const onVisible = () => {
       if (document.visibilityState !== "visible") return;
@@ -178,7 +212,7 @@ export function ExamRunner({
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [attemptId, remainingMs, router, save, send]);
+  }, [attemptId, remainingMs, check, save, send]);
 
   function pick(questionId: number, choice: number) {
     setPicked((current) => ({ ...current, [questionId]: choice }));

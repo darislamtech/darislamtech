@@ -96,8 +96,9 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     // No session until the email is confirmed. A sign-up with an email that already has an account answers like a new
-    // one, so nobody can find out who has an account: the same fields as a new account's (newAccountFields, avatar),
-    // and without waiting for the email (advanced.backgroundTasks).
+    // one: the same fields (newAccountFields, avatar), and without waiting for the email (advanced.backgroundTasks).
+    // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
+    // "confirm your email" for a new account only, a message learners need.
     requireEmailVerification: true,
     customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
@@ -217,7 +218,7 @@ export const auth = betterAuth({
       },
     },
   },
-  // Emails are sent after the response, so how long it takes doesn't show whether an email has an account.
+  // Emails are sent after the response, so a slow email service doesn't hold up signing up.
   advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
   // Lets server actions set Better Auth's cookies. Must stay the last plugin.
   plugins: [nextCookies()],

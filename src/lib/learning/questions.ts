@@ -55,6 +55,16 @@ export async function getExamQuestions(items: ExamItem[]): Promise<ExamQuestion[
   });
 }
 
+/** An attempt's saved answers as positions in the order its options are shown, by question id. */
+export function chosenPositions({ items, answers }: Pick<typeof examAttempt.$inferSelect, "items" | "answers">) {
+  const chosen: Record<number, number> = {};
+  for (const item of items) {
+    const saved = answers[String(item.question)];
+    if (saved !== undefined) chosen[item.question] = item.order.indexOf(saved);
+  }
+  return chosen;
+}
+
 /** The learner's attempt in progress, with the answers saved so far given as positions in the shown order. */
 export async function getAttemptInProgress(userId: string, attemptId: number) {
   const [attempt] = await db
@@ -62,12 +72,7 @@ export async function getAttemptInProgress(userId: string, attemptId: number) {
     .from(examAttempt)
     .where(and(eq(examAttempt.id, attemptId), eq(examAttempt.userId, userId)));
   if (!attempt || attempt.submittedAt) return null;
-  const chosen: Record<number, number> = {};
-  for (const item of attempt.items) {
-    const saved = attempt.answers[String(item.question)];
-    if (saved !== undefined) chosen[item.question] = item.order.indexOf(saved);
-  }
-  return { id: attempt.id, deadline: attempt.deadline, items: attempt.items, chosen };
+  return { id: attempt.id, deadline: attempt.deadline, items: attempt.items, chosen: chosenPositions(attempt) };
 }
 
 /** The learner's last finished attempt: its score and the lessons of the questions they got wrong (not the answers). */
