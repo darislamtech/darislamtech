@@ -6,9 +6,9 @@ const FETCH_TIMEOUT_MS = 10_000;
 
 /**
  * The first item the YouTube Data API gives for a request, or null when it has none or can't be asked. Needs
- * YOUTUBE_API_KEY (a Vercel environment variable, restricted to this API), which never leaves the server. Unlike
- * YouTube's own pages it answers servers anywhere: from Germany, where the site's functions run, those pages redirect to
- * a cookie-consent page.
+ * YOUTUBE_API_KEY (a Vercel environment variable, restricted to this API), which never leaves the server. Asked before
+ * YouTube's own pages, which can refuse servers, or send a visitor from Germany, where the site's functions run, to a
+ * cookie-consent page instead.
  */
 async function youtubeApi<Item>(resource: string, params: Record<string, string>): Promise<Item | null> {
   const key = process.env.YOUTUBE_API_KEY;
@@ -216,7 +216,7 @@ const decodeEntities = (text: string) =>
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&");
 
-/** How the YouTube Data API asks for the channel behind a normalized link; it can't look up the old /c/ links. */
+/** How the YouTube Data API asks for the channel behind a normalized link; it can't look up the old /c/ links (and has no answer for some Arabic handles). */
 function channelLookup(url: string): Record<string, string> | null {
   const [kind, name] = decodeURIComponent(new URL(url).pathname).slice(1).split("/");
   if (kind.startsWith("@")) return { forHandle: kind };
