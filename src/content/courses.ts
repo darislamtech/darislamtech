@@ -24,14 +24,23 @@ export const courses: Course[] = [
       "Thirty-three lessons on the sound creed: its meaning and sources, tawhid and its kinds, the pillars of faith, what breaks tawhid (disbelief, shirk and innovation), and what is owed to the Companions and the righteous.",
     ),
     lessons: [
-      lesson(1, text("معنى العقيدة الصحيحة، وأهميتها، وميزاتها", "The sound creed: its meaning, importance and features")),
-      lesson(2, text("من أين نأخذ عقيدتنا؟ مصادر تلقي العقيدة الصحيحة", "Where do we take our creed from? Its sources")),
+      lesson(
+        1,
+        text("معنى العقيدة الصحيحة، وأهميتها، وميزاتها", "The sound creed: its meaning, importance and features"),
+        { youtubeId: "1U4T9NpkRvk", publishAt: "2026-12-26T17:00:00Z" },
+      ),
+      lesson(
+        2,
+        text("من أين نأخذ عقيدتنا؟ مصادر تلقي العقيدة الصحيحة", "Where do we take our creed from? Its sources"),
+        { youtubeId: "36fK9PLMJZY", publishAt: "2026-12-27T17:00:00Z" },
+      ),
       lesson(
         3,
         text(
           "أصول أهل السنة في إثبات مسائل العقيدة، وبدعة «إعادة فهم النص»",
           "How Ahl al-Sunnah establish matters of creed, and the innovation of \"re-reading the text\"",
         ),
+        { youtubeId: "JxcX1cA8D3s", publishAt: "2026-12-28T17:00:00Z" },
       ),
       lesson(
         4,
@@ -39,6 +48,7 @@ export const courses: Course[] = [
           "لماذا ينحرف الناس عن العقيدة؟ الهوى والكبر والغلو في الصالحين",
           "Why do people stray from the creed? Desire, arrogance and excess over the righteous",
         ),
+        { youtubeId: "JRSOyFSsj7Y", publishAt: "2026-12-29T17:00:00Z" },
       ),
       lesson(
         5,
@@ -46,6 +56,7 @@ export const courses: Course[] = [
           "كيف تحمي نفسك من الانحراف؟ وسائل الوقاية، والبعد عن الغلو",
           "How to protect yourself from straying: safeguards, and keeping away from excess",
         ),
+        { youtubeId: "VfdtFEOBQaI", publishAt: "2026-12-30T17:00:00Z" },
       ),
       lesson(
         6,
@@ -53,6 +64,7 @@ export const courses: Course[] = [
           "التوحيد: تعريفه ومنزلته وأثره عليك، وأنه سبب الأمن في الدنيا والآخرة",
           "Tawhid: its definition, rank and effect on you, and how it brings safety in this life and the next",
         ),
+        { youtubeId: "Ov7rPA9Ltz4", publishAt: "2026-12-31T17:00:00Z" },
       ),
       lesson(
         7,
@@ -60,6 +72,7 @@ export const courses: Course[] = [
           "التوحيد هو الإسلام دين الأنبياء جميعًا، وبطلان «الأديان السماوية الثلاثة»",
           "Tawhid is Islam, the religion of all the prophets, and the error of \"the three heavenly religions\"",
         ),
+        { youtubeId: "oAF-lFN9HaQ", publishAt: "2027-01-01T17:00:00Z" },
       ),
       lesson(
         8,
@@ -67,6 +80,7 @@ export const courses: Course[] = [
           "أركان التوحيد: النفي والإثبات، وبطلان «حرية الاعتقاد»",
           "The pillars of tawhid: negation and affirmation, and the error of \"freedom of belief\"",
         ),
+        { youtubeId: "BmV7uWxS_Vs", publishAt: "2027-01-02T17:00:00Z" },
       ),
       lesson(
         9,
