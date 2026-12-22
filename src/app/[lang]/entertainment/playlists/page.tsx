@@ -56,7 +56,7 @@ export default async function EntertainmentPlaylistsPage() {
 
   const url = (list: string) => `https://www.youtube.com/playlist?list=${list}`;
   const meta = (playlist: { videos: number | null; channel: string | null }) =>
-    [t.playlists.series, playlist.videos && `${playlist.videos} ${t.playlists.videos}`, playlist.channel].filter(Boolean).join(" · ");
+    [t.playlists.series, playlist.videos !== null && playlist.videos > 1 && `${playlist.videos} ${t.playlists.videos}`, playlist.channel].filter(Boolean).join(" · ");
 
   // Structured data for search engines: this page is a list of these series, each with what it covers and its link.
   const listed = groups.flatMap((group) => group.categories.flatMap((category) => category.playlists));

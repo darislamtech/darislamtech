@@ -141,7 +141,7 @@ async function getPlaylistVideoCount(id: string, listUrl: string): Promise<numbe
   try {
     const response = await fetch(listUrl, { headers: { "Accept-Language": "en" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) return null;
-    const count = (await response.text()).match(/"stats":\[\{"runs":\[\{"text":"(\d+)"\},\{"text":" videos?"/)?.[1];
+    const count = (await response.text()).match(/"stats":\[\{"runs":\[\{"text":"(\d+)(?: video"|"\},\{"text":" videos?")/)?.[1];
     return count ? Number(count) : null;
   } catch {
     return null;
