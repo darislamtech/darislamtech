@@ -50,7 +50,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           </ButtonLink>
           <MobileMenu
             items={getAllNavItems(locale, dict)}
-            cta={account}
+            account={account}
             labels={{
               open: dict.nav.openMenu,
               close: dict.nav.closeMenu,

@@ -35,8 +35,9 @@ const fieldClasses =
   "mt-1.5 block h-12 w-full rounded-2xl border border-line-strong bg-surface px-4 text-ink placeholder:text-muted focus:border-primary focus:outline-none";
 
 /**
- * Signing in: Google first (and Facebook when it is on), then an email and password (sign in, make an account, or get a link to set a
- * new password). After signing in the learner lands on `returnTo`; failed social sign-ins come back to the account page (`accountPath`).
+ * Signing in: Google first (and Facebook when it is on), then an email and password (sign in, make an account, or get
+ * a link to set a new password). After signing in the learner lands on `returnTo`; failed social sign-ins come back to
+ * the account page (`accountPath`).
  */
 export function SignInPanel({ text, returnTo, accountPath }: { text: Text; returnTo: string; accountPath: string }) {
   const router = useRouter();
