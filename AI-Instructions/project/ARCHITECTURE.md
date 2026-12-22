@@ -59,7 +59,7 @@ src/
   lib/email.ts              # sendEmail() through Resend's API; actionEmail(): the Arabic + English email with one button (printed to the log locally without a key)
   lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
   lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
-  lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account
+  lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account, and who is signed in for the header
   lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session (server only, cached per request; the one way pages read the learner)
   lib/names.ts              # cleanName() (the profile editor's rule, 1 to 60 characters), newAccountName() (a new account's name, cut or replaced, never refused)
   lib/locale-cookie.ts      # rememberLocale(): writes the language cookie in the browser

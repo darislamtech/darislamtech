@@ -511,7 +511,8 @@
           "Your language: the language of the last page you read or the one you chose with the language button, in a cookie named locale for one year, so the site opens in your language next time.",
           "Your choice of light or dark theme, in your browser's storage.",
           "The reminder date if you choose \"Remind me in a week\" on the install card, in your browser's storage.",
-          "The language cookie reaches the site with each visit; we use it only to open the site in your language, and we don't store it. The theme and the reminder never leave your browser. You can delete all of this any time in your browser's settings."
+          "If you sign out of your account: the time you signed out, in your browser's storage, so the site's other pages you have open sign out too.",
+          "The language cookie reaches the site with each visit; we use it only to open the site in your language, and we don't store it. The theme, the reminder and the sign-out time never leave your browser. You can delete all of this any time in your browser's settings."
         ]
       },
       {
