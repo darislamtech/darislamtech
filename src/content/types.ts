@@ -110,8 +110,11 @@ export type EntertainmentGroup = {
   playlists: EntertainmentCategory<RecommendedPlaylist>[];
 };
 
-/** A lesson of a course: open once its video is public on YouTube (`publishAt` passed, when the video is scheduled). */
-export type CourseLesson = { number: number; title: Localized; youtubeId?: string; publishAt?: string };
+/** A video of a series: public on YouTube once `publishAt` has passed, when the video is scheduled. */
+export type CourseVideo = { youtubeId: string; publishAt?: string };
+
+/** A lesson of a course: open once its video is public on YouTube. */
+export type CourseLesson = { number: number; title: Localized } & Partial<CourseVideo>;
 
 /** A series of the channel on the Learn path, with its lessons in order (src/content/courses.ts). */
 export type Course = {
@@ -120,5 +123,7 @@ export type Course = {
   step: string;
   title: Localized;
   description: Localized;
+  /** The series' introduction, shown at the top of its page once it is public. Not a lesson: no questions, no account. */
+  intro?: { title: Localized } & CourseVideo;
   lessons: CourseLesson[];
 };

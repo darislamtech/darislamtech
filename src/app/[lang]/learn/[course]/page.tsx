@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ClipboardCheck, Info } from "lucide-react";
@@ -9,8 +10,10 @@ import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/current-user";
+import { isPublished } from "@/lib/learning/course";
 import { getCourseProgress } from "@/lib/learning/progress";
 import { LessonList } from "@/components/learn/lesson-list";
+import { YouTubeEmbed } from "@/components/video/youtube-embed";
 import { PageHero, PageLoading } from "@/components/page-blocks";
 import { ButtonLink, Container, IconTile } from "@/components/ui";
 
@@ -32,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/learn/[cou
 }
 
 /**
- * A series: how it is graded, its lessons in order (each one's state for the visitor: done, open, locked or coming
+ * A series: its introduction, how it is graded, its lessons in order (each one's state for the visitor: done, open, locked or coming
  * soon), and its final exam. The titles are in the static page; the states stream in once the visitor is read.
  */
 export default function CoursePage({ params }: PageProps<"/[lang]/learn/[course]">) {
@@ -68,6 +71,8 @@ async function CoursePageContent({ params }: { params: PageProps<"/[lang]/learn/
       />
 
       <Container className="max-w-4xl space-y-14 py-16 sm:py-20">
+        <CourseIntro slug={course.slug} locale={locale} />
+
         <section aria-labelledby="grading-title" className="flex gap-4 rounded-3xl border border-line bg-tone-gold-soft p-5 sm:p-6">
           <Info aria-hidden="true" className="mt-1 size-6 shrink-0 text-tone-gold" />
           <div className="space-y-2">
@@ -107,6 +112,26 @@ async function CoursePageContent({ params }: { params: PageProps<"/[lang]/learn/
         </section>
       </Container>
     </>
+  );
+}
+
+/**
+ * The series' introduction, for everyone, once its video is public. Part of the static page, checked again every few
+ * minutes, so it appears by itself at its time and never pushes the page down while loading.
+ */
+async function CourseIntro({ slug, locale }: { slug: string; locale: Locale }) {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
+
+  const intro = getCourse(slug)?.intro;
+  if (!intro || !isPublished(intro, new Date())) return null;
+  return (
+    <section aria-labelledby="intro-title" className="space-y-6">
+      <h2 id="intro-title" className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+        {intro.title[locale]}
+      </h2>
+      <YouTubeEmbed id={intro.youtubeId} title={intro.title[locale]} />
+    </section>
   );
 }
 

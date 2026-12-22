@@ -1,10 +1,10 @@
 // Plain helpers about a course's lessons, shared by the server and the pages.
-import type { Course, CourseLesson } from "@/content/types";
+import type { Course, CourseLesson, CourseVideo } from "@/content/types";
 
-/** A lesson is open to watch once its video is public on YouTube: it has a video and its scheduled time has passed. */
-export function isPublished(lesson: CourseLesson, now: Date): boolean {
-  if (!lesson.youtubeId) return false;
-  return !lesson.publishAt || new Date(lesson.publishAt) <= now;
+/** A lesson or an introduction can be watched once its video is public on YouTube: it has one and its time has passed. */
+export function isPublished(video: Partial<CourseVideo>, now: Date): boolean {
+  if (!video.youtubeId) return false;
+  return !video.publishAt || new Date(video.publishAt) <= now;
 }
 
 export function findLesson(course: Course, number: number): CourseLesson | undefined {
