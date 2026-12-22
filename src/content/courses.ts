@@ -1,4 +1,4 @@
-import type { Course, CourseLesson, Localized } from "./types";
+import type { Course, CourseLesson, CourseVideo, Localized } from "./types";
 
 // The channel's series on the Learn path, each with its lessons in order. A lesson opens once its YouTube video is
 // public: give it `youtubeId` and, while the video is scheduled, `publishAt` (the time YouTube publishes it). Until
@@ -7,7 +7,7 @@ import type { Course, CourseLesson, Localized } from "./types";
 
 const text = (ar: string, en: string): Localized => ({ ar, en });
 
-const lesson = (number: number, title: Localized, video?: { youtubeId: string; publishAt?: string }): CourseLesson => ({
+const lesson = (number: number, title: Localized, video?: CourseVideo): CourseLesson => ({
   number,
   title,
   ...video,
@@ -23,6 +23,11 @@ export const courses: Course[] = [
       "ثلاثة وثلاثون درسًا في العقيدة الصحيحة: معناها ومصادرها، والتوحيد بأقسامه، وأركان الإيمان، ونواقض التوحيد من الكفر والشرك والبدعة، وما يجب للصحابة والأولياء.",
       "Thirty-three lessons on the sound creed: its meaning and sources, tawhid and its kinds, the pillars of faith, what breaks tawhid (disbelief, shirk and innovation), and what is owed to the Companions and the righteous.",
     ),
+    intro: {
+      title: text("المقدمة: ماذا ستتعلم في سلسلة العقيدة؟", "Introduction: what will you learn in the Aqeedah series?"),
+      youtubeId: "53PS8quAocI",
+      publishAt: "2026-12-26T17:00:00Z",
+    },
     lessons: [
       lesson(
         1,
