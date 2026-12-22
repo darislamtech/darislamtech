@@ -11,6 +11,7 @@ import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { actionEmail, sendEmail } from "./email";
+import { FACEBOOK_SIGN_IN } from "@/config/sign-in";
 import { newAccountName } from "./names";
 
 const NO_PROVIDER_TOKENS = {
@@ -166,6 +167,7 @@ export const auth = betterAuth({
       prompt: "select_account",
     },
     facebook: {
+      enabled: FACEBOOK_SIGN_IN,
       clientId: process.env.FACEBOOK_CLIENT_ID ?? "",
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET ?? "",
       // Facebook gives an app the email only once its owner has confirmed it, but Better Auth marks it unconfirmed,

@@ -8,13 +8,13 @@ import { rememberLocale } from "@/lib/locale-cookie";
 
 type LanguageSwitcherProps = {
   locale: Locale;
+  /** Names the target language, in that language. */
   label: string;
-  ariaLabel: string;
   className?: string;
 };
 
-/** In the header next to the theme toggle; below sm it shows the icon only (the aria-label names the target language). */
-export function LanguageSwitcher({ locale, label, ariaLabel, className }: LanguageSwitcherProps) {
+/** In the header next to the theme toggle: an icon only (owner, 2026-12-22), the same size as the toggle. */
+export function LanguageSwitcher({ locale, label, className }: LanguageSwitcherProps) {
   const pathname = usePathname();
   const target: Locale = locale === "ar" ? "en" : "ar";
   const rest = pathname.split("/").slice(2).join("/");
@@ -32,15 +32,15 @@ export function LanguageSwitcher({ locale, label, ariaLabel, className }: Langua
       href={localePath(target, rest ? `/${rest}` : "")}
       hrefLang={target}
       lang={target}
-      aria-label={ariaLabel}
+      aria-label={label}
+      title={label}
       onClick={rememberChoice}
       className={cn(
-        "relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink max-sm:w-9 max-sm:px-0 lg:max-xl:px-2 max-sm:before:absolute max-sm:before:-inset-1",
+        "relative grid size-9 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink max-sm:before:absolute max-sm:before:-inset-1",
         className,
       )}
     >
-      <Languages aria-hidden="true" className="size-4" />
-      <span className="max-sm:hidden">{label}</span>
+      <Languages aria-hidden="true" className="size-[1.1rem]" />
     </a>
   );
 }
