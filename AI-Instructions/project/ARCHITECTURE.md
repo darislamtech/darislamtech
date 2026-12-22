@@ -32,7 +32,7 @@ src/
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
   components/               # root: only shared building blocks used across pages — ui.tsx (primitives), page-blocks.tsx, icons.tsx, pattern.tsx, brand.tsx (logo), tabs.tsx, copy-button.tsx. Everything else lives in a feature folder:
-    layout/                 # the site shell: site-header (+ header-shell, mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
+    layout/                 # the site shell: site-header (+ header-shell, account-link (sign-in button, or who is signed in), mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
     theme/                  # light/dark theme: colors.ts (theme-color values), theme-script (applied before paint), theme-toggle
     video/                  # youtube-player.tsx (the one YouTube iframe), video-card.tsx (thumbnail → player, one at a time), youtube-embed.tsx (a video shown in place), playback.ts (where each video stopped this visit; stopAllVideos)
     content/                # post-card.tsx
@@ -59,7 +59,7 @@ src/
   lib/email.ts              # sendEmail() through Resend's API; actionEmail(): the Arabic + English email with one button (printed to the log locally without a key)
   lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
   lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
-  lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account
+  lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account, and who is signed in for the header
   lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session (server only, cached per request; the one way pages read the learner)
   lib/names.ts              # cleanName() (the profile editor's rule, 1 to 60 characters), newAccountName() (a new account's name, cut or replaced, never refused)
   lib/locale-cookie.ts      # rememberLocale(): writes the language cookie in the browser

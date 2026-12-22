@@ -220,6 +220,9 @@ export const auth = betterAuth({
       },
     },
   },
+  // Every page asks who is signed in (components/layout/account-link.tsx), so people sharing one address (a university, a
+  // mobile network) must not use up the default 100 requests between them.
+  rateLimit: { customRules: { "/get-session": { window: 10, max: 1000 } } },
   // Emails are sent after the response, so a slow email service doesn't hold up signing up.
   advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
   // Lets server actions set Better Auth's cookies. Must stay the last plugin.

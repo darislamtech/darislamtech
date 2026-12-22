@@ -4,6 +4,7 @@ import { useState } from "react";
 import { avatarIds, avatarLabels, type AvatarId } from "@/content/avatars";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { authClient } from "@/lib/auth-client";
 import { updateProfile } from "@/lib/learning/actions";
 import { buttonClasses } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -23,6 +24,7 @@ export function ProfileEditor({
   locale: Locale;
   text: Dictionary["account"];
 }) {
+  const { refetch: refreshHeader } = authClient.useSession();
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(name);
   const [draftAvatar, setDraftAvatar] = useState<AvatarId | null>(avatar);
@@ -35,6 +37,7 @@ export function ProfileEditor({
     if (result.ok) {
       setState("idle");
       setEditing(false);
+      void refreshHeader();
     } else setState(result.error === "invalid" ? "invalid" : "error");
   }
 

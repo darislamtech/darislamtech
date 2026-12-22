@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { UserRound } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Logo } from "../brand";
+import { AccountLink } from "./account-link";
 import { HeaderShell } from "./header-shell";
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "../theme/theme-toggle";
 import { MobileMenu } from "./mobile-menu";
 import { getAllNavItems, getNavItems } from "./nav";
 import { NavLink } from "./nav-link";
-import { ButtonLink } from "../ui";
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const items = getNavItems(locale, dict);
-  const account = { href: localePath(locale, "/account"), label: dict.nav.account };
+  const account = {
+    href: localePath(locale, "/account"),
+    labels: { signIn: dict.nav.signIn, account: dict.nav.account },
+  };
 
   return (
     <HeaderShell>
@@ -44,10 +46,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           <ThemeToggle label={dict.nav.theme} />
           <LanguageSwitcher locale={locale} label={dict.nav.switchLanguageLabel} />
           {/* Phones reach the account through the menu, so the logo and three buttons still fit at 320px. */}
-          <ButtonLink href={account.href} size="sm" className="hidden sm:inline-flex">
-            <UserRound aria-hidden="true" className="size-4" />
-            {account.label}
-          </ButtonLink>
+          <AccountLink {...account} size="sm" className="hidden sm:inline-flex" />
           <MobileMenu
             items={getAllNavItems(locale, dict)}
             account={account}
