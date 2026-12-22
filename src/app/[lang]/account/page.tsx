@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The learner's account: the ways to sign in (Google, Facebook, email and password); once signed in, the profile,
+ * The learner's account: the ways to sign in (Google, email and password); once signed in, the profile,
  * the progress in each series and in the path, sign-out and delete. Linked from the header.
  */
 export default async function AccountPage({ searchParams }: PageProps<"/[lang]/account">) {

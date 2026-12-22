@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 export type NavItem = { href: string; label: string };
 
-/** Main sections. Home is reached through the logo; "Contribute" is the header call to action. */
+/** Main sections. Home is reached through the logo; the account is the header's button. */
 export function getNavItems(locale: Locale, dict: Dictionary): NavItem[] {
   return [
     { href: localePath(locale, "/learn"), label: dict.nav.learn },
@@ -16,16 +16,9 @@ export function getNavItems(locale: Locale, dict: Dictionary): NavItem[] {
 }
 
 /**
- * Mobile menu: home first, "Contribute" placed before the about/contact pages, and the account last (on wider screens
- * it is an icon in the header). "Support us" lives in the footer only.
+ * Mobile menu: home, then the main sections; the account is the menu's button. "Contribute" (owner, 2026-12-22) and
+ * "Support us" live in the footer only.
  */
 export function getAllNavItems(locale: Locale, dict: Dictionary): NavItem[] {
-  const items = getNavItems(locale, dict);
-  const aboutIndex = items.findIndex((item) => item.href === localePath(locale, "/about"));
-  return [
-    { href: localePath(locale), label: dict.nav.home },
-    ...items.slice(0, aboutIndex),
-    { href: localePath(locale, "/contribute"), label: dict.nav.contribute },
-    ...items.slice(aboutIndex),
-  ];
+  return [{ href: localePath(locale), label: dict.nav.home }, ...getNavItems(locale, dict)];
 }

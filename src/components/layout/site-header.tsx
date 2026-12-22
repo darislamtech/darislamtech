@@ -13,7 +13,7 @@ import { ButtonLink } from "../ui";
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const items = getNavItems(locale, dict);
-  const cta = { href: localePath(locale, "/contribute"), label: dict.nav.contribute };
+  const account = { href: localePath(locale, "/account"), label: dict.nav.account };
 
   return (
     <HeaderShell>
@@ -41,27 +41,16 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         {/* Phones: the theme, language and menu buttons look 36px but take taps over 44px (an invisible ::before);
             the 8px gap keeps those areas from overlapping. */}
         <div className="ms-auto flex items-center gap-1.5 max-sm:gap-2">
-          {/* Phones reach the account through the menu, so the logo and three buttons still fit at 320px. */}
-          <Link
-            href={localePath(locale, "/account")}
-            aria-label={dict.nav.account}
-            title={dict.nav.account}
-            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2 sm:grid"
-          >
-            <UserRound aria-hidden="true" className="size-[1.1rem]" />
-          </Link>
           <ThemeToggle label={dict.nav.theme} />
-          <LanguageSwitcher
-            locale={locale}
-            label={dict.nav.switchLanguage}
-            ariaLabel={dict.nav.switchLanguageLabel}
-          />
-          <ButtonLink href={cta.href} size="sm" className="hidden sm:inline-flex">
-            {cta.label}
+          <LanguageSwitcher locale={locale} label={dict.nav.switchLanguageLabel} />
+          {/* Phones reach the account through the menu, so the logo and three buttons still fit at 320px. */}
+          <ButtonLink href={account.href} size="sm" className="hidden sm:inline-flex">
+            <UserRound aria-hidden="true" className="size-4" />
+            {account.label}
           </ButtonLink>
           <MobileMenu
             items={getAllNavItems(locale, dict)}
-            cta={cta}
+            account={account}
             labels={{
               open: dict.nav.openMenu,
               close: dict.nav.closeMenu,

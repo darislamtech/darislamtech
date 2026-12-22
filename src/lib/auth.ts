@@ -1,7 +1,7 @@
-// Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google, Facebook, or an email
-// and password (owner's decision, 2026-12-20). Kept to what the site needs: no plugins beyond nextCookies and every
-// unused endpoint switched off, because every extra feature adds attack surface (AI-Instructions/project/RULES.md,
-// "Accounts").
+// Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google or an email
+// and password, and Facebook when it is on (config/sign-in.ts; owner's decision, 2026-12-20). Kept to what the site
+// needs: no plugins beyond nextCookies and every unused endpoint switched off, because every extra feature adds attack
+// surface (AI-Instructions/project/RULES.md, "Accounts").
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -11,6 +11,7 @@ import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { actionEmail, sendEmail } from "./email";
+import { FACEBOOK_SIGN_IN } from "@/config/sign-in";
 import { newAccountName } from "./names";
 
 const NO_PROVIDER_TOKENS = {
@@ -166,6 +167,7 @@ export const auth = betterAuth({
       prompt: "select_account",
     },
     facebook: {
+      enabled: FACEBOOK_SIGN_IN,
       clientId: process.env.FACEBOOK_CLIENT_ID ?? "",
       clientSecret: process.env.FACEBOOK_CLIENT_SECRET ?? "",
       // Facebook gives an app the email only once its owner has confirmed it, but Better Auth marks it unconfirmed,
