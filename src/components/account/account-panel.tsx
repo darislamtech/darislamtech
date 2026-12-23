@@ -17,8 +17,9 @@ import { SignOutButton } from "./sign-out-button";
 
 /**
  * Better Auth's error code when a Google or Facebook sign-in meets an email sign-up that isn't confirmed yet. Someone
- * else may have made that sign-up with a password of their own, so the message says when to confirm and when to set a
- * new password first.
+ * else may have made that sign-up with a password of their own, and the learner can't always tell (signing up over it
+ * looks the same as a new sign-up). So the message has them sign in with their password before confirming, and set a new
+ * one if it is refused.
  */
 const ACCOUNT_NOT_LINKED = "account_not_linked";
 
