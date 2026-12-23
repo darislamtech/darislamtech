@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import "./globals.css";
 
 // Shown when the [lang] layout itself fails, outside it (so without the header, the footer and the page's language):
 // bilingual, like global-not-found.tsx. A page that fails inside the layout gets app/[lang]/error.tsx instead.
-export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
+// Both buttons load the page fully: the layout's scripts (the visitor's theme among them) run only on a full load, and
+// "Home" on the home page itself wouldn't change the address.
+export default function GlobalError() {
   return (
     <html lang="ar" dir="rtl">
       <body className="grid min-h-screen place-items-center bg-paper px-4 text-center font-sans">
@@ -18,18 +19,15 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           <div className="mt-8 flex justify-center gap-3">
             <button
               type="button"
-              onClick={() => retry()}
+              onClick={() => window.location.reload()}
               className="rounded-full bg-primary-fill px-5 py-2.5 text-sm font-semibold text-on-primary"
             >
               حاول مرة أخرى · Try again
             </button>
-            <Link
-              href="/"
-              prefetch={false}
-              className="rounded-full border border-line-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink"
-            >
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load on purpose, see above */}
+            <a href="/" className="rounded-full border border-line-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink">
               الرئيسية · Home
-            </Link>
+            </a>
           </div>
         </main>
       </body>

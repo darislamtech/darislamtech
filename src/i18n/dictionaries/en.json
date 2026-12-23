@@ -501,10 +501,10 @@
   },
   "error": {
     "title": "Something went wrong",
-    "body": "This page didn't finish because of an error on our side. Try again in a moment.",
+    "body": "This page didn't load because of an error on our side. Try again in a moment.",
     "retry": "Try again",
     "home": "Back to home",
-    "code": "Error code: {code}"
+    "code": "Error code:"
   },
   "privacy": {
     "eyebrow": "Privacy",
