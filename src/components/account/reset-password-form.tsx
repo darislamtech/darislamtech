@@ -23,7 +23,9 @@ export function ResetPasswordForm({ token, text, accountPath }: { token: string;
     }
     setState("pending");
     const { error } = await authClient.resetPassword({ newPassword, token });
-    setState(!error ? "done" : error.code === "INVALID_TOKEN" ? "invalid" : error.code === "PASSWORD_TOO_SHORT" ? "short" : "error");
+    // USER_NOT_FOUND: the account is gone (deleted, or never confirmed and cleared after a day), so trying again won't help.
+    const invalid = error?.code === "INVALID_TOKEN" || error?.code === "USER_NOT_FOUND";
+    setState(!error ? "done" : invalid ? "invalid" : error.code === "PASSWORD_TOO_SHORT" ? "short" : "error");
   }
 
   if (state === "done" || state === "invalid") {

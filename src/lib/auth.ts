@@ -80,21 +80,39 @@ async function clearStaleRows() {
 
 /**
  * Someone signs up with an email whose account was never confirmed: the learner again, or the email's owner after someone
- * else signed up with it. We can't tell which password is the owner's, so none is kept, and a link sent to the email sets
- * a new one (and confirms the email, see `onPasswordReset`). Without this nothing was sent, and the only link in the
- * owner's inbox confirmed the other person's password. For a confirmed account nothing happens.
+ * else signed up with it. With the same password it is the same person, who gets the confirmation link again. With
+ * another one we can't tell whose password is the owner's, so none is kept, and a link sent to the email sets a new one
+ * (and confirms the email, see `onPasswordReset`). Without this nothing was sent, and the only link in the owner's inbox
+ * confirmed the other person's password. For a confirmed account nothing happens.
  */
-async function restartUnconfirmedSignUp(userId: string): Promise<void> {
-  const [unconfirmed] = await db
-    .select({ email: schema.user.email })
-    .from(schema.user)
-    .where(and(eq(schema.user.id, userId), eq(schema.user.emailVerified, false)));
-  if (!unconfirmed) return;
-  await db
-    .delete(schema.account)
-    .where(and(eq(schema.account.userId, userId), eq(schema.account.providerId, "credential")));
-  // Without a language: the site opens it in the reader's (src/proxy.ts).
-  await auth.api.requestPasswordReset({ body: { email: unconfirmed.email, redirectTo: "/account/reset-password" } });
+async function restartUnconfirmedSignUp(userId: string, request: Request | undefined): Promise<void> {
+  const signUp: { password?: unknown; callbackURL?: unknown } = (await request?.json().catch(() => null)) ?? {};
+  const { verify } = (await auth.$context).password;
+  const restarted = await db.transaction(async (tx) => {
+    // A new day before `clearStaleRows` removes it, so the link has its full hour. The update also locks the row: a
+    // confirmation at the same moment waits, or has already happened and nothing matches here.
+    const [unconfirmed] = await tx
+      .update(schema.user)
+      .set({ createdAt: new Date() })
+      .where(and(eq(schema.user.id, userId), eq(schema.user.emailVerified, false)))
+      .returning({ email: schema.user.email });
+    if (!unconfirmed) return null;
+    const credential = and(eq(schema.account.userId, userId), eq(schema.account.providerId, "credential"));
+    const [stored] = await tx.select({ hash: schema.account.password }).from(schema.account).where(credential);
+    const samePassword =
+      !!stored?.hash && typeof signUp.password === "string" && (await verify({ hash: stored.hash, password: signUp.password }));
+    if (!samePassword) await tx.delete(schema.account).where(credential);
+    return { email: unconfirmed.email, samePassword };
+  });
+  if (!restarted) return;
+  const { email, samePassword } = restarted;
+  if (samePassword) {
+    const callbackURL = typeof signUp.callbackURL === "string" ? signUp.callbackURL : "/account";
+    await auth.api.sendVerificationEmail({ body: { email, callbackURL } });
+  } else {
+    // Without a language: the site opens it in the reader's (src/proxy.ts).
+    await auth.api.requestPasswordReset({ body: { email, redirectTo: "/account/reset-password" } });
+  }
 }
 
 export const auth = betterAuth({
@@ -120,7 +138,7 @@ export const auth = betterAuth({
     // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
     // "confirm your email" for a new account only, a message learners need.
     requireEmailVerification: true,
-    onExistingUserSignUp: ({ user }) => restartUnconfirmedSignUp(user.id),
+    onExistingUserSignUp: ({ user }, request) => restartUnconfirmedSignUp(user.id, request),
     customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
     maxPasswordLength: 128,
@@ -232,7 +250,7 @@ export const auth = betterAuth({
     // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
     // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
     // didn't make (the email tells them to ignore it, the message after a refused sign-in to sign in with their password
-    // first or set a new one, and signing up themselves drops that password). Both providers give only confirmed emails.
+    // first or set a new one, and signing up with their own drops that password). Both providers give only confirmed emails.
     accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
