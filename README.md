@@ -10,6 +10,7 @@ The Dar Islam & Technology website — a free, open-source educational and da'wa
 
 - [Next.js 16](https://nextjs.org) (App Router, Cache Components) + TypeScript
 - [Tailwind CSS 4](https://tailwindcss.com)
+- Postgres ([Drizzle ORM](https://orm.drizzle.team)) and [Better Auth](https://better-auth.com) for the optional learner accounts
 
 ## Getting started
 
@@ -20,6 +21,8 @@ npm run build    # production build
 npm run lint
 ```
 
+The site runs without any environment variables; only the learner accounts need a database and keys ([`COMMANDS.md`](AI-Instructions/project/COMMANDS.md)).
+
 ## Structure
 
 ```
@@ -29,12 +32,16 @@ src/
     content/           # Articles, news, featured videos (+ [slug] detail)
     entertainment/     # Recommendations: videos, channels/, books/, playlists/ (groups → categories → items); the videos page opens on «الكل» (all videos, shuffled)
     products/          # Product cards (+ [slug] detail)
-    learn/             # The curriculum map (foundation stage, then specialization paths), under construction
+    learn/             # The curriculum map, and each series: its lessons, their questions and the final exam
+    account/           # The learner's optional account: sign-in, profile, progress
+    congrats/          # The congratulation page of a passed series, by its random link
     contribute/ support/ about/ contact/
   app/globals.css      # design tokens: colors of both themes, fonts, shadows
   content/             # site content as typed data — edit these to publish
   i18n/dictionaries/   # UI text: ar.json (source of truth) and en.json
   config/site.ts       # email and social accounts
+  db/                  # the database: schema and migrations
+  lib/                 # helpers: sign-in, grading, YouTube, SEO
   proxy.ts             # / shows the Arabic home page or sends English visitors to /en; /ar → /; other paths without a language → the visitor's language
 docs/                  # site documentation (Arabic), current state only
 ```

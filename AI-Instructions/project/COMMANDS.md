@@ -42,3 +42,6 @@ Rollback before any real data: drop the tables of that migration. After learners
 
 ## Deploy
 Vercel (Hobby), project `darislamtech`, connected to the public repository `darislamtech/darislamtech`: every merge into `main` deploys production at https://darislamtech.com; every pull request gets a preview URL. `darislamtech.vercel.app` and `www` redirect to the domain. DNS is on Hostinger (A `@` and CNAME `www` point to Vercel; for Resend: TXT `resend._domainkey` and `_dmarc`, CNAME `send` and `rsend`). Roll back from Vercel → Deployments → Instant Rollback.
+
+- Vercel firewall (project → Firewall → Rules): «Limit email sign-in and account emails (claude)», added 2026-12-23 with the owner's approval. One address gets at most 15 requests in 10 minutes, counted together, to `/api/auth/sign-up/email`, `/sign-in/email`, `/request-password-reset` and `/send-verification-email`, then 429 (the sign-in form shows «too many tries»), so one address can't quickly use up Resend's 100 emails a day. It is the one rate limiting rule the free plan allows; a new address among these four is added to its pattern.
+- GitHub: `main` is protected by the ruleset «Protect main (claude)» (2026-12-23, owner approved): changes come through a pull request only, and the branch can't be deleted or force-pushed.

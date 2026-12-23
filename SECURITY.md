@@ -11,7 +11,7 @@ Include what you found, the page or file, and the steps to reproduce it. We will
 
 ## Scope
 
-The website at [darislamtech.com](https://darislamtech.com) and the code in this repository. The site has no user accounts and stores no personal data.
+The website at [darislamtech.com](https://darislamtech.com) and the code in this repository. The site has optional learner accounts; the [privacy page](https://darislamtech.com/en/privacy) lists what it keeps. Test only with your own account, never with another learner's data, and please don't run load or denial-of-service tests.
 
 ## الإبلاغ عن ثغرة
 
