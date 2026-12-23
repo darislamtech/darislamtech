@@ -621,7 +621,10 @@
       "wrongCredentials": "Wrong email or password.",
       "shortPassword": "The password needs at least 8 characters.",
       "tooMany": "Too many attempts. Wait a little, then try again.",
-      "accountNotLinked": "This email has a password account whose email isn't confirmed yet. Confirm it from the email we sent you, then sign in any way you like."
+      "accountNotLinked": [
+        "This email has a password account whose email isn't confirmed yet. If you made it, confirm it from the email we sent you, then sign in any way you like.",
+        "If you didn't make it, don't press that confirmation link. Choose \"Forgot your password?\" and set a new password first, then sign in with it and we'll send you a new confirmation email."
+      ]
     },
     "forgot": {
       "title": "Forgot your password",
