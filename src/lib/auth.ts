@@ -107,8 +107,10 @@ async function restartUnconfirmedSignUp(userId: string, request: Request | undef
   if (!restarted) return;
   const { email, samePassword } = restarted;
   if (samePassword) {
-    const callbackURL = typeof signUp.callbackURL === "string" ? signUp.callbackURL : "/account";
-    await auth.api.sendVerificationEmail({ body: { email, callbackURL } });
+    // Read from the raw body, so checked here: only a page of this site.
+    const { callbackURL } = signUp;
+    const page = typeof callbackURL === "string" && /^\/(?![\/\\])/.test(callbackURL) ? callbackURL : "/account";
+    await auth.api.sendVerificationEmail({ body: { email, callbackURL: page } });
   } else {
     // Without a language: the site opens it in the reader's (src/proxy.ts).
     await auth.api.requestPasswordReset({ body: { email, redirectTo: "/account/reset-password" } });
