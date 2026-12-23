@@ -4,6 +4,7 @@ import "server-only";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
+import { withVerifiedSsl } from "./ssl";
 
 // One pool per server instance; in development it survives hot reloads instead of opening a new pool on every edit.
 const globalForDb = globalThis as typeof globalThis & { dbPool?: Pool };
@@ -11,7 +12,8 @@ const globalForDb = globalThis as typeof globalThis & { dbPool?: Pool };
 function createPool(): Pool {
   const newPool = new Pool({
     // Read when the first query runs, so the site still builds without a database.
-    connectionString: process.env.DATABASE_URL,
+    // With sslmode=verify-full, so the certificate stays checked after pg 9 (./ssl.ts).
+    connectionString: withVerifiedSsl(process.env.DATABASE_URL),
     // Serverless functions run many small instances: keep each one's pool small and let idle connections go.
     max: 5,
     idleTimeoutMillis: 10_000,
