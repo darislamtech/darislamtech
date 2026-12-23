@@ -6,6 +6,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AccountScript } from "@/components/layout/account-script";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ErrorTextProvider } from "@/components/layout/error-text";
 import { InstallPrompt } from "@/components/layout/install-prompt";
 import { RememberLocale } from "@/components/layout/remember-locale";
 import { THEME_COLORS } from "@/components/theme/colors";
@@ -86,7 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </a>
         <SiteHeader locale={locale} dict={dict} />
         <main id="main" className="flex-1">
-          {children}
+          <ErrorTextProvider text={dict.error}>{children}</ErrorTextProvider>
         </main>
         <SiteFooter locale={locale} dict={dict} />
         <InstallPrompt labels={dict.install} />

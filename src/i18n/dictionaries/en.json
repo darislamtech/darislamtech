@@ -499,6 +499,13 @@
     "body": "The page may have moved or has not been published yet.",
     "back": "Back to home"
   },
+  "error": {
+    "title": "Something went wrong",
+    "body": "This page didn't finish because of an error on our side. Try again in a moment.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "code": "Error code: {code}"
+  },
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy policy",

@@ -17,6 +17,7 @@ src/
     sitemap.ts robots.ts    # /sitemap.xml (every page × locale with alternates) and /robots.txt
     icon.svg favicon.ico apple-icon.png   # generated from the logo paths in components/brand.tsx
     global-not-found.tsx    # bilingual 404 for URLs outside /[lang] (experimental.globalNotFound)
+    global-error.tsx        # bilingual error page when the [lang] layout itself fails (own <html>, no header or footer)
     api/auth/[...all]/route.ts   # every Better Auth endpoint (Google sign-in and callback, Facebook's when on, email sign-up/sign-in, email confirmation, password reset, session, sign-out, delete account)
     yt/[...path]/route.ts   # YouTube thumbnails (/yt/vi/<id>.jpg) and channel pictures (/yt/avatar/<key>.jpg) fetched from YouTube and served from the site, cached up to 30 days at the CDN (per deployment and region: each deploy starts cold)
     [lang]/                 # root layout; every page lives under /ar or /en (the Arabic home page is served at "/")
@@ -33,6 +34,7 @@ src/
       content/[slug]/ products/[slug]/   # detail pages; generateStaticParams from src/content
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
       not-found.tsx
+      error.tsx             # a page that fails on the server (the database down, say): inside the layout, in the page's language, with "try again"; texts through components/layout/error-text.tsx
   components/               # root: only shared building blocks used across pages — ui.tsx (primitives), page-blocks.tsx, icons.tsx, pattern.tsx, brand.tsx (logo), tabs.tsx, copy-button.tsx. Everything else lives in a feature folder:
     layout/                 # the site shell: site-header (+ header-shell, account-link (sign-in button, or who is signed in), remembered-account and account-script (that name and picture kept in the browser, shown before the server answers), mobile-menu, nav data, nav-link, language-switcher), site-footer, install-prompt (mobile install card), remember-locale (saves the language of the page being read)
     theme/                  # light/dark theme: colors.ts (theme-color values), theme-script (applied before paint), theme-toggle
