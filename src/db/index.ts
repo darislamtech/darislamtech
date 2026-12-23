@@ -21,6 +21,9 @@ function createPool(): Pool {
   // The database closes idle connections (Neon does when it goes to sleep). The pool has already dropped such a
   // connection and the next query opens a new one, but without a listener Node ends the whole process on this event.
   newPool.on("error", (error) => console.warn("An idle database connection was closed:", error.message));
+  // A connection in use (inside a transaction) reports its closing on itself, not on the pool. Its query already fails,
+  // and the request with it; the listener only keeps the process up.
+  newPool.on("connect", (client) => client.on("error", () => {}));
   return newPool;
 }
 

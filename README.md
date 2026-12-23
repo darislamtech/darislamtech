@@ -21,7 +21,7 @@ npm run build    # production build
 npm run lint
 ```
 
-The site runs without any environment variables; only the learner accounts need a database and keys ([`COMMANDS.md`](AI-Instructions/project/COMMANDS.md)).
+`npm run dev` works without any environment variables, except the learner accounts, which need a database and keys. A production build also needs `BETTER_AUTH_SECRET` for the series and lesson pages ([`COMMANDS.md`](AI-Instructions/project/COMMANDS.md)).
 
 ## Structure
 
