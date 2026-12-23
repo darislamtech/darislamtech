@@ -83,7 +83,7 @@ async function clearStaleRows() {
  * else signed up with it. With the same password it is the same person, who gets the confirmation link again. With
  * another one we can't tell whose password is the owner's, so none is kept, and a link sent to the email sets a new one
  * (and confirms the email, see `onPasswordReset`). Without this nothing was sent, and the only link in the owner's inbox
- * confirmed the other person's password. For a confirmed account nothing happens.
+ * confirmed the other person's password. A confirmed account gets `tellAccountExists` instead.
  */
 async function restartUnconfirmedSignUp(userId: string, request: Request | undefined): Promise<void> {
   const signUp: { password?: unknown; callbackURL?: unknown } = (await request?.json().catch(() => null)) ?? {};
@@ -117,6 +117,37 @@ async function restartUnconfirmedSignUp(userId: string, request: Request | undef
   }
 }
 
+/**
+ * Someone signs up with the email of a confirmed account: a learner who forgot they have one, or someone else. The page
+ * answers as for a new sign-up, so it doesn't tell who has an account; the email tells the inbox's owner instead, with
+ * the way back in. Nothing on the account changes.
+ */
+async function tellAccountExists(email: string): Promise<void> {
+  // Without a language: the site opens it in the reader's (src/proxy.ts).
+  const signIn = new URL("/account", (await auth.$context).baseURL).href;
+  await sendEmail(
+    actionEmail({
+      to: email,
+      subject: "لديك حساب بالفعل · You already have an account — دار الإسلام والتقنية",
+      url: signIn,
+      ar: {
+        lines: [
+          "طلب أحدٌ إنشاء حساب في دار الإسلام والتقنية بهذا البريد، وله حساب بالفعل، فلم يتغير فيه شيء.",
+          "ادخل إليه بالطريقة التي استخدمتها من قبل: حساب جوجل أو كلمة المرور. وإن نسيت كلمة المرور فاختر «نسيت كلمة المرور؟» في صفحة الدخول. وإن لم تطلب ذلك فتجاهل هذه الرسالة.",
+        ],
+        button: "الدخول إلى حسابك",
+      },
+      en: {
+        lines: [
+          "Someone asked to create a Dar Islam & Technology account with this email. It already has one, so nothing changed.",
+          "Sign in the way you did before: with Google or your password. If you forgot your password, choose \"Forgot your password?\" on the sign-in page. If it wasn't you, ignore this email.",
+        ],
+        button: "Sign in",
+      },
+    }),
+  );
+}
+
 export const auth = betterAuth({
   // https://darislamtech.com in production, http://localhost:3000 locally. The secret is read from BETTER_AUTH_SECRET.
   baseURL: process.env.BETTER_AUTH_URL,
@@ -140,7 +171,8 @@ export const auth = betterAuth({
     // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
     // "confirm your email" for a new account only, a message learners need.
     requireEmailVerification: true,
-    onExistingUserSignUp: ({ user }, request) => restartUnconfirmedSignUp(user.id, request),
+    onExistingUserSignUp: ({ user }, request) =>
+      user.emailVerified ? tellAccountExists(user.email) : restartUnconfirmedSignUp(user.id, request),
     customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
     maxPasswordLength: 128,
