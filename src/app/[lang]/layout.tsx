@@ -12,7 +12,8 @@ import { THEME_COLORS } from "@/components/theme/colors";
 import { ThemeScript } from "@/components/theme/theme-script";
 import "../globals.css";
 
-// The fonts are not final yet; all three cover Arabic and Latin where needed.
+// The fonts are not final yet; all three cover Arabic and Latin where needed. Every weight listed is downloaded on every
+// page, so list only the weights the site uses: Plex goes up to 600 (font-semibold), and only Readex is used in bold.
 const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
   variable: "--font-readex",
@@ -21,7 +22,7 @@ const readex = Readex_Pro({
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
 });

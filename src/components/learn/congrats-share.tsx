@@ -52,8 +52,8 @@ function downloadImage(card: Card, rtl: boolean) {
   context.direction = rtl ? "rtl" : "ltr";
   context.textAlign = "center";
   const lines: [string, string, string][] = [
-    [card.heading, "bold 40px", "--primary"],
-    [card.name, "bold 64px", "--ink"],
+    [card.heading, "600 40px", "--primary"],
+    [card.name, "600 64px", "--ink"],
     [card.line, "500 32px", "--ink-2"],
     [card.date, "26px", "--muted"],
     [`${card.brand} · ${card.site}`, "600 26px", "--primary"],
