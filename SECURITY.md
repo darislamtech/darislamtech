@@ -11,7 +11,7 @@ Include what you found, the page or file, and the steps to reproduce it. We will
 
 ## Scope
 
-The website at [darislamtech.com](https://darislamtech.com) and the code in this repository. The site has no user accounts and stores no personal data.
+The website at [darislamtech.com](https://darislamtech.com) and the code in this repository. The site has optional learner accounts; the [privacy page](https://darislamtech.com/en/privacy) lists what it keeps. Test only with your own account, never with another learner's data, and please don't run load or denial-of-service tests.
 
 ## الإبلاغ عن ثغرة
 
@@ -21,3 +21,7 @@ The website at [darislamtech.com](https://darislamtech.com) and the code in this
 - راسلنا على **darislamtech@gmail.com** وعنوان الرسالة `[Security]`.
 
 اكتب ما وجدته، والصفحة أو الملف، وخطوات إعادة المشكلة. سنرد في أقرب وقت، ونصلح المشكلة المؤكدة، ونذكر اسمك إن أحببت بعد نشر الإصلاح.
+
+## النطاق
+
+الموقع [darislamtech.com](https://darislamtech.com) والكود في هذا المستودع. في الموقع حسابات اختيارية للمتعلمين، و[صفحة الخصوصية](https://darislamtech.com/ar/privacy) تذكر ما نحفظه. اختبر بحسابك أنت فقط، ولا تقترب من بيانات متعلم آخر، ولا تُجرِ اختبارات ضغط أو تعطيل للخدمة.
