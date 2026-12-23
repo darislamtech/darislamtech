@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { localePath, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, localePath, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 const ogLocales: Record<Locale, string> = { ar: "ar_AR", en: "en_US" };
@@ -9,13 +9,14 @@ const ogLocales: Record<Locale, string> = { ar: "ar_AR", en: "en_US" };
 const shareImage = { url: "/og-image.png", width: 1200, height: 630 };
 
 /**
- * ar/en/x-default alternates for a path after the locale ("" for home, "/about", ...). x-default is the same path
- * without a locale, which src/proxy.ts sends to the visitor's language (for home, "/" is also the Arabic page).
+ * ar/en/x-default alternates for a path after the locale ("" for home, "/about", ...). x-default is the Arabic page
+ * itself, not the path without a locale: that one only redirects (src/proxy.ts), and Google took it as the page's main
+ * address and left /ar/learn and five more pages out of its index (Search Console, December 2026).
  */
 export function languageAlternates(path: string) {
   return {
     ...Object.fromEntries(locales.map((locale) => [locale, localePath(locale, path)])),
-    "x-default": path || "/",
+    "x-default": localePath(defaultLocale, path),
   };
 }
 
