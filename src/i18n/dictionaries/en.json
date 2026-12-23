@@ -522,7 +522,7 @@
           "An account is optional: the first lesson of each series is open without one, and an account is needed to answer the questions, go on to the next lessons and keep your grades.",
           "You sign in one of two ways: a Google account, or your email and a password. Signing in with Google takes you to its page, where its own privacy policy applies. Whichever way you sign in, we keep when you created your account and when you last signed in.",
           "We ask Google for your basic profile only: your name, email and picture (it doesn't give the name without the picture), and for no other permission. Of these we keep your name, your email, your account number with it (to recognize you when you sign in again) and whether your email is confirmed; we don't keep your picture, or the sign-in tokens it sends.",
-          "If you sign in with your email, we keep your password hashed in a way that can't be reversed, so nobody knows it, us included. We email you a link to confirm your email, and a link for a new password if you ask for one; each works for one hour. An account whose email isn't confirmed is deleted once a day has passed since it was created.",
+          "If you sign in with your email, we keep your password hashed in a way that can't be reversed, so nobody knows it, us included. We email you a link to confirm your email, and a link for a new password if you ask for one or sign up again before confirming; each works for one hour. An account whose email isn't confirmed is deleted once a day has passed since it was created.",
           "The confirmation and password emails come from no-reply@darislamtech.com through the Resend service, which sees your email address and the message only to send it. We send you no other emails.",
           "On your account page you can change your name and pick a picture from the ones we provide (scenes, patterns, dhikr and drawings of people without facial features); otherwise the first letter of your name shows.",
           "Your progress in the lessons: we keep your answers to each lesson's questions and when you sent them, your final exam attempts (the questions you were given, your answers, when you started and sent it, and your score), and the result of each series you pass, to work out your grade and show your progress.",
@@ -623,7 +623,7 @@
       "tooMany": "Too many attempts. Wait a little, then try again.",
       "accountNotLinked": [
         "This email has a password account whose email isn't confirmed yet. If you made it, sign in with its password and we'll send you a new confirmation email. Once it's confirmed, sign in any way you like.",
-        "If you didn't make it, or your password isn't accepted, don't press any confirmation link you received. Choose \"Forgot your password?\" and set a new password first, then sign in with it and press the link in the new confirmation email."
+        "If you didn't make it, or your password isn't accepted, don't press any confirmation link you received. Choose \"Forgot your password?\" and set a new password, which confirms your email too, then sign in any way you like."
       ]
     },
     "forgot": {

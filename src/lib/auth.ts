@@ -78,6 +78,25 @@ async function clearStaleRows() {
   );
 }
 
+/**
+ * Someone signs up with an email whose account was never confirmed: the learner again, or the email's owner after someone
+ * else signed up with it. We can't tell which password is the owner's, so none is kept, and a link sent to the email sets
+ * a new one (and confirms the email, see `onPasswordReset`). Without this nothing was sent, and the only link in the
+ * owner's inbox confirmed the other person's password. For a confirmed account nothing happens.
+ */
+async function restartUnconfirmedSignUp(userId: string): Promise<void> {
+  const [unconfirmed] = await db
+    .select({ email: schema.user.email })
+    .from(schema.user)
+    .where(and(eq(schema.user.id, userId), eq(schema.user.emailVerified, false)));
+  if (!unconfirmed) return;
+  await db
+    .delete(schema.account)
+    .where(and(eq(schema.account.userId, userId), eq(schema.account.providerId, "credential")));
+  // Without a language: the site opens it in the reader's (src/proxy.ts).
+  await auth.api.requestPasswordReset({ body: { email: unconfirmed.email, redirectTo: "/account/reset-password" } });
+}
+
 export const auth = betterAuth({
   // https://darislamtech.com in production, http://localhost:3000 locally. The secret is read from BETTER_AUTH_SECRET.
   baseURL: process.env.BETTER_AUTH_URL,
@@ -101,12 +120,42 @@ export const auth = betterAuth({
     // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
     // "confirm your email" for a new account only, a message learners need.
     requireEmailVerification: true,
+    onExistingUserSignUp: ({ user }) => restartUnconfirmedSignUp(user.id),
     customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
     maxPasswordLength: 128,
     // A new password signs the learner out everywhere else.
     revokeSessionsOnPasswordReset: true,
+    // The link only reaches the email's owner, so using it confirms the email like the confirmation link does.
+    async onPasswordReset({ user }) {
+      if (user.emailVerified) return;
+      await db.update(schema.user).set({ emailVerified: true }).where(eq(schema.user.id, user.id));
+    },
     async sendResetPassword({ user, url }) {
+      if (!user.emailVerified) {
+        await sendEmail(
+          actionEmail({
+            to: user.email,
+            subject: "كلمة مرور لحسابك · Set your password — دار الإسلام والتقنية",
+            url,
+            ar: {
+              lines: [
+                "لهذا البريد حساب في دار الإسلام والتقنية لم يتأكد بريده بعد.",
+                "اضغط الزر لتعيين كلمة مرور للحساب، ويتأكد بريدك معها. الرابط صالح لساعة واحدة. إن لم تطلب حسابًا فتجاهل هذه الرسالة.",
+              ],
+              button: "تعيين كلمة المرور",
+            },
+            en: {
+              lines: [
+                "This email has a Dar Islam & Technology account whose email isn't confirmed yet.",
+                "Press the button to set the account's password, which confirms your email too. The link works for one hour. If you didn't ask for an account, ignore this email.",
+              ],
+              button: "Set the password",
+            },
+          }),
+        );
+        return;
+      }
       await sendEmail(
         actionEmail({
           to: user.email,
@@ -182,8 +231,8 @@ export const auth = betterAuth({
     // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
     // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
     // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
-    // didn't make (the email tells them to ignore it, and the message after a refused sign-in to sign in with
-    // their password first, or set a new one). Both providers give only confirmed emails.
+    // didn't make (the email tells them to ignore it, the message after a refused sign-in to sign in with their password
+    // first or set a new one, and signing up themselves drops that password). Both providers give only confirmed emails.
     accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
