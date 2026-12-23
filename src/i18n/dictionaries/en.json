@@ -699,7 +699,8 @@
     "toExam": "Go to the exam"
   },
   "lesson": {
-    "description": "{course}, lesson {n}: {title}. A free video, and three questions to test what you understood.",
+    "description": "{course}, lesson {n}: {title}.",
+    "descriptionVideo": "A free video, and three questions to test what you understood.",
     "questionsTitle": "Lesson questions",
     "questionsNote": "Your answers count once, so check them before sending. Then the next lesson opens.",
     "questionLabel": "Question {n}",

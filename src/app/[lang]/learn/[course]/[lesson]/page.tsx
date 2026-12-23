@@ -44,11 +44,17 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/learn/[cou
     path: `/learn/${course.slug}/${lesson.number}`,
     // The lesson's name alone: search results cut a title at about 60 characters. The series is in the description.
     title: lesson.title[locale],
-    description: fill(dict.lesson.description, {
-      course: course.title[locale],
-      n: formatNumber(locale, lesson.number),
-      title: lesson.title[locale],
-    }),
+    description: [
+      fill(dict.lesson.description, {
+        course: course.title[locale],
+        n: formatNumber(locale, lesson.number),
+        title: lesson.title[locale],
+      }),
+      // Only for a lesson that has its video, out or scheduled.
+      lesson.youtubeId && dict.lesson.descriptionVideo,
+    ]
+      .filter(Boolean)
+      .join(" "),
   });
 }
 
