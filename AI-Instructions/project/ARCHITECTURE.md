@@ -28,6 +28,7 @@ src/
       learn/[course]/       # a series: grading note, lessons with their state for the visitor, exam card
         [lesson]/           # a lesson: video, its 3 questions (answered once) or the result, next lesson
         exam/               # the final exam: rules, start, the exam in progress, the last result; noindex
+      dashboard/            # the owner's numbers about learners (totals only); anyone else gets the 404 page; noindex, linked from the owner's account page
       congrats/[code]/      # a passed series' congratulation, by its random code; public, noindex
       content/[slug]/ products/[slug]/   # detail pages; generateStaticParams from src/content
       entertainment/channels/ entertainment/books/ entertainment/playlists/   # Entertainment: channel, book and playlist recommendations; videos stay at /entertainment, opening on the «الكل» tab (all videos mixed, shuffled per visit; /entertainment/dartube redirects there)
@@ -42,6 +43,7 @@ src/
     about/                  # roadmap-section.tsx: «أين نحن الآن», the project phases with the current one (CURRENT_PHASE)
     entertainment/          # shared layout of the four Entertainment pages (hero, links between them, then group tabs; a tab may have its own content, like the videos page's «الكل») + channel, book (with read/download for a permitted book) and playlist cards; card-row.tsx: the one-row-per-category carousel shared by the videos and the books; video-rows.tsx: the videos sort buttons and their sorted row; random-pick.tsx: the «اختر لي...» random pick button; shuffled-grid.tsx: the «الكل» tab's grid, shuffled in the browser
     account/                # account-panel.tsx (server: reads the learner, shows sign-in or profile and progress) + client parts: sign-in-panel (Google, email sign-in/sign-up/forgot, Facebook when on), reset-password-form, profile-editor, avatar (the SVG pictures), sign-out-button, delete-account (confirm, then sign out and in again when the session is over a day old)
+    dashboard/              # the owner's dashboard (server): stat-tiles, course-stats (a series' totals and lessons), hard-questions
     learn/                  # lesson-list, course-progress-card, progress-bar (server); lesson-quiz, exam-runner, start-exam-button, congrats-share (client)
   content/                  # site content as typed data (posts, videos, entertainment + zad-books.ts, products, the Learn curriculum in learn.ts) + types.ts
   i18n/
@@ -58,10 +60,11 @@ src/
   lib/cn.ts                 # clsx + tailwind-merge
   lib/auth.ts               # Better Auth setup (server only): Google, Facebook (off), email and password (confirmation and reset emails); pictures/IP/user agent dropped, provider tokens not stored, unconfirmed sign-ups cleared after a day, delete account on
   lib/email.ts              # sendEmail() through Resend's API; actionEmail(): the Arabic + English email with one button (printed to the log locally without a key)
-  lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
+  lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), stats.ts (the dashboard's totals, server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
   lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
   lib/auth-client.ts        # Better Auth in the browser: sign-in (social and email), sign-up, password reset, sign-out, delete account, and who is signed in for the header
-  lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session (server only, cached per request; the one way pages read the learner)
+  lib/current-user.ts       # getCurrentUser(): the signed-in learner's id, name, email and avatar from the session, and whether they are the owner (server only, cached per request; the one way pages read the learner)
+  lib/owner.ts              # who the owner is: OWNER_EMAILS (environment variable), confirmed emails only
   lib/names.ts              # cleanName() (the profile editor's rule, 1 to 60 characters), newAccountName() (a new account's name, cut or replaced, never refused)
   lib/locale-cookie.ts      # rememberLocale(): writes the language cookie in the browser
   lib/entertainment-videos.ts   # resolveVideo()/resolveVideos(): one recommended video (or many, a few at a time) → title, channel, thumbnail, views, publish date; the topics meta description and the CollectionPage/VideoObject JSON-LD (videos page)

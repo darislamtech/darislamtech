@@ -2,13 +2,14 @@ import { connection } from "next/server";
 import { courses } from "@/content/courses";
 import { shariaFoundationSteps } from "@/content/learn";
 import { isAvatar } from "@/content/avatars";
-import type { Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { getCurrentUser } from "@/lib/current-user";
 import { getCourseProgress } from "@/lib/learning/progress";
 import { fill, formatNumber } from "@/lib/text";
 import { CourseProgressCard } from "@/components/learn/course-progress-card";
 import { ProgressBar } from "@/components/learn/progress-bar";
+import { ButtonLink } from "@/components/ui";
 import { DeleteAccount } from "./delete-account";
 import { ProfileEditor } from "./profile-editor";
 import { SignInPanel } from "./sign-in-panel";
@@ -76,6 +77,11 @@ export async function AccountPanel({
           locale={locale}
           text={text}
         />
+        {user.isOwner && (
+          <ButtonLink href={localePath(locale, "/dashboard")} variant="secondary" arrow>
+            {dict.dashboard.title}
+          </ButtonLink>
+        )}
       </section>
 
       <section aria-labelledby="account-progress-title" className="space-y-5">
