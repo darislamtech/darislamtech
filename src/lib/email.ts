@@ -1,4 +1,4 @@
-// The site's emails (confirming an email address, resetting a password), sent through Resend's API from
+// The site's emails (confirming an email address, setting a password, telling an inbox it already has an account), sent through Resend's API from
 // no-reply@darislamtech.com. Server only: RESEND_API_KEY is a secret. Without the key (local development) the email is
 // not sent and its link is printed to the dev server's console instead; in production a missing key is an error.
 import "server-only";

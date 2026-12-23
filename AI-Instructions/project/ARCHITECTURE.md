@@ -58,7 +58,7 @@ src/
   config/site.ts            # site URL, project email, Dar's and the founder's accounts, support links
   config/sign-in.ts         # the switch for Facebook sign-in (off)
   lib/cn.ts                 # clsx + tailwind-merge
-  lib/auth.ts               # Better Auth setup (server only): Google, Facebook (off), email and password (confirmation and reset emails); pictures/IP/user agent dropped, provider tokens not stored, unconfirmed sign-ups cleared after a day, delete account on
+  lib/auth.ts               # Better Auth setup (server only): Google, Facebook (off), email and password (confirmation, password and "you already have an account" emails); pictures/IP/user agent dropped, provider tokens not stored, unconfirmed sign-ups cleared after a day, delete account on
   lib/email.ts              # sendEmail() through Resend's API; actionEmail(): the Arabic + English email with one button (printed to the log locally without a key)
   lib/learning/             # grading.ts (weights, pass mark, points), course.ts (published lessons), progress.ts (a learner's state in a series, server only), questions.ts (questions without answers, results, the congratulation; server only), stats.ts (the dashboard's totals, server only), actions.ts (server actions: send lesson answers, start/save/send the exam, update the profile)
   lib/text.tsx              # fill()/fillNode(): {placeholders} in dictionary strings; formatNumber()
