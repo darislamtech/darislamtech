@@ -49,7 +49,7 @@ export function HardQuestions({
                 </span>
                 <Link
                   href={localePath(locale, `/learn/${course.slug}/${question.lesson}`)}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="relative text-primary underline-offset-4 before:absolute before:-inset-x-2 before:-inset-y-3 hover:underline"
                 >
                   {fill(dict.course.lessonNumber, { n: number(question.lesson) })}
                 </Link>

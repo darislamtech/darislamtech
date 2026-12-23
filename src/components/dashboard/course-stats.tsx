@@ -1,7 +1,7 @@
 import type { Course } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { CourseStats } from "@/lib/learning/stats";
+import { RECENT_DAYS, type CourseStats } from "@/lib/learning/stats";
 import { findLesson } from "@/lib/learning/course";
 import { fill, formatNumber } from "@/lib/text";
 import { ProgressBar } from "@/components/learn/progress-bar";
@@ -49,7 +49,11 @@ export function CourseStatsPanel({
             {t.lessons}
           </h3>
           <p className="text-sm text-muted">
-            {stats.lessons.length === 0 ? t.noLessons : stats.started === 0 ? t.noAnswers : t.lessonsNote}
+            {stats.lessons.length === 0
+              ? t.noLessons
+              : stats.started === 0
+                ? t.noAnswers
+                : fill(t.lessonsNote, { days: number(RECENT_DAYS) })}
           </p>
         </div>
         {worst && (

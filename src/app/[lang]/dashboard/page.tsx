@@ -7,8 +7,8 @@ import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/current-user";
-import { getCourseStats, getLearnerTotals } from "@/lib/learning/stats";
-import { formatNumber } from "@/lib/text";
+import { getCourseStats, getLearnerTotals, RECENT_DAYS } from "@/lib/learning/stats";
+import { fill, formatNumber } from "@/lib/text";
 import { CourseStatsPanel } from "@/components/dashboard/course-stats";
 import { StatTiles } from "@/components/dashboard/stat-tiles";
 import { PageHero, PageLoading } from "@/components/page-blocks";
@@ -71,8 +71,8 @@ async function Dashboard() {
           <StatTiles
             stats={[
               { label: t.accounts, value: number(totals.accounts) },
-              { label: t.newAccounts, value: number(totals.newAccounts) },
-              { label: t.active, value: number(totals.active), note: t.activeNote },
+              { label: fill(t.newAccounts, { days: number(RECENT_DAYS) }), value: number(totals.newAccounts) },
+              { label: fill(t.active, { days: number(RECENT_DAYS) }), value: number(totals.active), note: t.activeNote },
             ]}
           />
         </section>
