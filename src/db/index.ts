@@ -4,22 +4,15 @@ import "server-only";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
+import { withVerifiedSsl } from "./ssl";
 
 // One pool per server instance; in development it survives hot reloads instead of opening a new pool on every edit.
 const globalForDb = globalThis as typeof globalThis & { dbPool?: Pool };
 
-/**
- * Neon's URL asks for sslmode=require. pg 8 checks the server's certificate for it anyway (as verify-full) and warns on
- * every start that pg 9 will stop checking it. Asking for verify-full keeps the check after that update and ends the
- * warning; nothing else in the URL changes.
- */
-export function withVerifiedSsl(url: string | undefined): string | undefined {
-  return url?.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
-}
-
 function createPool(): Pool {
   const newPool = new Pool({
     // Read when the first query runs, so the site still builds without a database.
+    // With sslmode=verify-full, so the certificate stays checked after pg 9 (./ssl.ts).
     connectionString: withVerifiedSsl(process.env.DATABASE_URL),
     // Serverless functions run many small instances: keep each one's pool small and let idle connections go.
     max: 5,

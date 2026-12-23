@@ -3,6 +3,7 @@
 // which Neon recommends for migrations), otherwise DATABASE_URL. See AI-Instructions/project/COMMANDS.md.
 import { loadEnvConfig } from "@next/env";
 import { defineConfig } from "drizzle-kit";
+import { withVerifiedSsl } from "./src/db/ssl";
 
 loadEnvConfig(process.cwd());
 
@@ -22,7 +23,8 @@ export default defineConfig({
   schema: "./src/db/schema/index.ts",
   out: "./src/db/migrations",
   dialect: "postgresql",
-  dbCredentials: { url: direct || pooled || "" },
+  // With sslmode=verify-full, so the certificate stays checked after pg 9 (src/db/ssl.ts).
+  dbCredentials: { url: withVerifiedSsl(direct || pooled) ?? "" },
   strict: true,
   verbose: true,
 });

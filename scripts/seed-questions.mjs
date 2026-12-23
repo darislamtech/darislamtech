@@ -63,7 +63,9 @@ for (const [lesson, questions] of Object.entries(data.lessons ?? {})) {
   });
 });
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+// With sslmode=verify-full, so the certificate stays checked after pg 9: a copy of src/db/ssl.ts.
+const url = process.env.DATABASE_URL.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
+const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
   await client.query("BEGIN");
