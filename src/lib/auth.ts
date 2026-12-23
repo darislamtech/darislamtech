@@ -78,6 +78,45 @@ async function clearStaleRows() {
   );
 }
 
+/**
+ * Someone signs up with an email whose account was never confirmed: the learner again, or the email's owner after someone
+ * else signed up with it. With the same password it is the same person, who gets the confirmation link again. With
+ * another one we can't tell whose password is the owner's, so none is kept, and a link sent to the email sets a new one
+ * (and confirms the email, see `onPasswordReset`). Without this nothing was sent, and the only link in the owner's inbox
+ * confirmed the other person's password. For a confirmed account nothing happens.
+ */
+async function restartUnconfirmedSignUp(userId: string, request: Request | undefined): Promise<void> {
+  const signUp: { password?: unknown; callbackURL?: unknown } = (await request?.json().catch(() => null)) ?? {};
+  const { verify } = (await auth.$context).password;
+  const restarted = await db.transaction(async (tx) => {
+    // A new day before `clearStaleRows` removes it, so the link has its full hour. The update also locks the row: a
+    // confirmation at the same moment waits, or has already happened and nothing matches here.
+    const [unconfirmed] = await tx
+      .update(schema.user)
+      .set({ createdAt: new Date() })
+      .where(and(eq(schema.user.id, userId), eq(schema.user.emailVerified, false)))
+      .returning({ email: schema.user.email });
+    if (!unconfirmed) return null;
+    const credential = and(eq(schema.account.userId, userId), eq(schema.account.providerId, "credential"));
+    const [stored] = await tx.select({ hash: schema.account.password }).from(schema.account).where(credential);
+    const samePassword =
+      !!stored?.hash && typeof signUp.password === "string" && (await verify({ hash: stored.hash, password: signUp.password }));
+    if (!samePassword) await tx.delete(schema.account).where(credential);
+    return { email: unconfirmed.email, samePassword };
+  });
+  if (!restarted) return;
+  const { email, samePassword } = restarted;
+  if (samePassword) {
+    // Read from the raw body, so checked here: only a page of this site.
+    const { callbackURL } = signUp;
+    const page = typeof callbackURL === "string" && /^\/(?![\/\\])/.test(callbackURL) ? callbackURL : "/account";
+    await auth.api.sendVerificationEmail({ body: { email, callbackURL: page } });
+  } else {
+    // Without a language: the site opens it in the reader's (src/proxy.ts).
+    await auth.api.requestPasswordReset({ body: { email, redirectTo: "/account/reset-password" } });
+  }
+}
+
 export const auth = betterAuth({
   // https://darislamtech.com in production, http://localhost:3000 locally. The secret is read from BETTER_AUTH_SECRET.
   baseURL: process.env.BETTER_AUTH_URL,
@@ -101,12 +140,42 @@ export const auth = betterAuth({
     // This makes it harder to find out who has an account, not impossible: signing in right after such a sign-up says
     // "confirm your email" for a new account only, a message learners need.
     requireEmailVerification: true,
+    onExistingUserSignUp: ({ user }, request) => restartUnconfirmedSignUp(user.id, request),
     customSyntheticUser: ({ coreFields, id }) => ({ ...coreFields, ...newAccountFields(coreFields), avatar: null, id }),
     minPasswordLength: 8,
     maxPasswordLength: 128,
     // A new password signs the learner out everywhere else.
     revokeSessionsOnPasswordReset: true,
+    // The link only reaches the email's owner, so using it confirms the email like the confirmation link does.
+    async onPasswordReset({ user }) {
+      if (user.emailVerified) return;
+      await db.update(schema.user).set({ emailVerified: true }).where(eq(schema.user.id, user.id));
+    },
     async sendResetPassword({ user, url }) {
+      if (!user.emailVerified) {
+        await sendEmail(
+          actionEmail({
+            to: user.email,
+            subject: "كلمة مرور لحسابك · Set your password — دار الإسلام والتقنية",
+            url,
+            ar: {
+              lines: [
+                "لهذا البريد حساب في دار الإسلام والتقنية لم يتأكد بريده بعد.",
+                "اضغط الزر لتعيين كلمة مرور للحساب، ويتأكد بريدك معها. الرابط صالح لساعة واحدة. إن لم تطلب حسابًا فتجاهل هذه الرسالة.",
+              ],
+              button: "تعيين كلمة المرور",
+            },
+            en: {
+              lines: [
+                "This email has a Dar Islam & Technology account whose email isn't confirmed yet.",
+                "Press the button to set the account's password, which confirms your email too. The link works for one hour. If you didn't ask for an account, ignore this email.",
+              ],
+              button: "Set the password",
+            },
+          }),
+        );
+        return;
+      }
       await sendEmail(
         actionEmail({
           to: user.email,
@@ -182,8 +251,8 @@ export const auth = betterAuth({
     // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
     // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
     // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
-    // didn't make (the email tells them to ignore it, and the message after a refused sign-in to sign in with
-    // their password first, or set a new one). Both providers give only confirmed emails.
+    // didn't make (the email tells them to ignore it, the message after a refused sign-in to sign in with their password
+    // first or set a new one, and signing up with their own drops that password). Both providers give only confirmed emails.
     accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
