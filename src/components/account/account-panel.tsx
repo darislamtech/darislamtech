@@ -15,7 +15,12 @@ import { ProfileEditor } from "./profile-editor";
 import { SignInPanel } from "./sign-in-panel";
 import { SignOutButton } from "./sign-out-button";
 
-/** Better Auth's error code when a Google or Facebook sign-in meets an email sign-up that isn't confirmed yet. */
+/**
+ * Better Auth's error code when a Google or Facebook sign-in meets an email sign-up that isn't confirmed yet. Someone
+ * else may have made that sign-up with a password of their own, and the learner can't always tell (signing up over it
+ * looks the same as a new sign-up). So the message has them sign in with their password before confirming, and set a new
+ * one if it is refused.
+ */
 const ACCOUNT_NOT_LINKED = "account_not_linked";
 
 /**
@@ -48,9 +53,11 @@ export async function AccountPanel({
           <p className="leading-relaxed text-ink-2">{text.signedOut.body}</p>
         </div>
         {error !== null && (
-          <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm leading-relaxed text-danger-ink">
-            {error === ACCOUNT_NOT_LINKED ? text.messages.accountNotLinked : text.signInFailed}
-          </p>
+          <div role="alert" className="space-y-2 rounded-2xl bg-danger-soft px-4 py-3 text-sm leading-relaxed text-danger-ink">
+            {(error === ACCOUNT_NOT_LINKED ? text.messages.accountNotLinked : [text.signInFailed]).map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
         )}
         <SignInPanel text={text} returnTo={returnTo} accountPath={accountPath} />
       </div>

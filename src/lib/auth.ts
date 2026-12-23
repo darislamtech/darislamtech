@@ -182,7 +182,8 @@ export const auth = betterAuth({
     // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
     // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
     // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
-    // didn't make (the email tells them to ignore it). Both providers give only confirmed emails.
+    // didn't make (the email tells them to ignore it, and the message after a refused sign-in to sign in with
+    // their password first, or set a new one). Both providers give only confirmed emails.
     accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
   },
   user: {
