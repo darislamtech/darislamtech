@@ -11,7 +11,7 @@ const updatedAt = () =>
     .notNull();
 
 /**
- * A learner. From Google and Facebook only the name, email and verified flag are kept: the profile picture is dropped
+ * A learner. From Google only the name, email and verified flag are kept: the profile picture is dropped
  * (see `src/lib/auth.ts`). `avatar` is the picture the learner picks from ours (`src/content/avatars.ts`).
  */
 export const user = pgTable("user", {
@@ -44,7 +44,7 @@ export const session = pgTable(
 );
 
 /**
- * A way a learner signs in: their Google or Facebook account, or their email and password (`providerId` "credential",
+ * A way a learner signs in: their Google account, or their email and password (`providerId` "credential",
  * with the password hashed in `password`). The token columns stay empty: src/lib/auth.ts drops the providers' tokens.
  */
 export const account = pgTable(

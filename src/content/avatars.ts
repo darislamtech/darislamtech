@@ -1,8 +1,8 @@
 import type { Localized } from "./types";
 
 // The pictures a learner can pick for their account: nature scenes and patterns (owner, 2026-12-20), plus short dhikr
-// and cartoon people without facial features, eyes included (owner, 2026-12-22). We never keep the Google or Facebook
-// photo. The drawings are in components/account/avatar.tsx.
+// and cartoon people without facial features, eyes included (owner, 2026-12-22). We never keep the Google photo.
+// The drawings are in components/account/avatar.tsx.
 
 export const avatarIds = [
   "crescent",

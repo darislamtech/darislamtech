@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { fill } from "@/lib/text";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { FacebookIcon, GoogleIcon } from "@/components/icons";
+import { GoogleIcon } from "@/components/icons";
 import { buttonClasses } from "@/components/ui";
-import { FACEBOOK_SIGN_IN } from "@/config/sign-in";
 import { cn } from "@/lib/cn";
 
 type Text = Dictionary["account"];
@@ -35,21 +34,21 @@ const fieldClasses =
   "mt-1.5 block h-12 w-full rounded-2xl border border-line-strong bg-surface px-4 text-ink placeholder:text-muted focus:border-primary focus:outline-none";
 
 /**
- * Signing in: Google first (and Facebook when it is on), then an email and password (sign in, make an account, or get
+ * Signing in: Google first, then an email and password (sign in, make an account, or get
  * a link to set a new password). After signing in the learner lands on `returnTo`; failed social sign-ins come back to
  * the account page (`accountPath`).
  */
 export function SignInPanel({ text, returnTo, accountPath }: { text: Text; returnTo: string; accountPath: string }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signIn");
-  const [pending, setPending] = useState<"google" | "facebook" | "email" | null>(null);
+  const [pending, setPending] = useState<"google" | "email" | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  async function social(provider: "google" | "facebook") {
-    setPending(provider);
+  async function google() {
+    setPending("google");
     setNotice(null);
-    const { error } = await authClient.signIn.social({ provider, callbackURL: returnTo, errorCallbackURL: accountPath });
+    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: returnTo, errorCallbackURL: accountPath });
     // On success the browser is already leaving for the provider.
     if (error) {
       setPending(null);
@@ -104,28 +103,15 @@ export function SignInPanel({ text, returnTo, accountPath }: { text: Text; retur
 
   return (
     <div className="space-y-6">
-      <div className={cn("grid gap-3", FACEBOOK_SIGN_IN && "sm:grid-cols-2")}>
-        <button
-          type="button"
-          onClick={() => social("google")}
-          disabled={busy}
-          className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full" })}
-        >
-          <GoogleIcon className="size-5" />
-          {pending === "google" ? text.redirecting : text.google}
-        </button>
-        {FACEBOOK_SIGN_IN && (
-          <button
-            type="button"
-            onClick={() => social("facebook")}
-            disabled={busy}
-            className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full" })}
-          >
-            <FacebookIcon className="size-5" />
-            {pending === "facebook" ? text.redirecting : text.facebook}
-          </button>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={google}
+        disabled={busy}
+        className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full" })}
+      >
+        <GoogleIcon className="size-5" />
+        {pending === "google" ? text.redirecting : text.google}
+      </button>
 
       <div className="flex items-center gap-4 text-sm text-muted" aria-hidden="true">
         <span className="h-px flex-1 bg-line" />

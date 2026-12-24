@@ -1,5 +1,5 @@
 // Learner accounts through Better Auth, stored in our own database (src/db): sign-in with Google or an email
-// and password, and Facebook when it is on (config/sign-in.ts; owner's decision, 2026-12-20). Kept to what the site
+// and password (owner's decision, 2026-12-20; Facebook removed 2026-12-24). Kept to what the site
 // needs: no plugins beyond nextCookies and every unused endpoint switched off, because every extra feature adds attack
 // surface (AI-Instructions/project/RULES.md, "Accounts").
 import "server-only";
@@ -11,7 +11,6 @@ import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { actionEmail, sendEmail } from "./email";
-import { FACEBOOK_SIGN_IN } from "@/config/sign-in";
 import { newAccountName } from "./names";
 
 const NO_PROVIDER_TOKENS = {
@@ -56,7 +55,7 @@ const UNCONFIRMED_SIGN_UP_DAYS = 1;
 /**
  * Clears what nobody will use again, on each sign-in: expired sessions and sign-in states (Better Auth deletes one
  * only when it is read), and email sign-ups never confirmed. An unconfirmed sign-up holds its email address, which
- * would otherwise keep its real owner from signing in with Google or Facebook: Better Auth never joins a sign-in to an
+ * would otherwise keep its real owner from signing in with Google: Better Auth never joins a sign-in to an
  * account whose email isn't confirmed, which is what keeps someone from planting a password on another person's email.
  */
 async function clearStaleRows() {
@@ -67,7 +66,7 @@ async function clearStaleRows() {
     and(
       eq(schema.user.emailVerified, false),
       lt(schema.user.createdAt, new Date(now.getTime() - UNCONFIRMED_SIGN_UP_DAYS * 86_400_000)),
-      // Email sign-ups only: a learner who also has Google or Facebook is kept.
+      // Email sign-ups only: a learner who also has Google is kept.
       notExists(
         db
           .select({ id: schema.account.id })
@@ -267,25 +266,17 @@ export const auth = betterAuth({
       // Always let the learner pick which Google account to use.
       prompt: "select_account",
     },
-    facebook: {
-      enabled: FACEBOOK_SIGN_IN,
-      clientId: process.env.FACEBOOK_CLIENT_ID ?? "",
-      clientSecret: process.env.FACEBOOK_CLIENT_SECRET ?? "",
-      // Facebook gives an app the email only once its owner has confirmed it, but Better Auth marks it unconfirmed,
-      // which would send Facebook learners a "confirm your email" email. It is trusted for linking (accountLinking).
-      mapProfileToUser: () => ({ emailVerified: true }),
-    },
   },
   account: {
     // The providers' tokens are dropped before they are stored (see the account hooks below). This only covers a token
     // that ever slips through: Better Auth encrypts the access and refresh tokens, but never the ID token.
     encryptOAuthTokens: true,
-    // One account per email: signing in with Google or Facebook with the email of an existing account adds that way in
-    // to it, but only when that account's email is confirmed (Better Auth's default), so a password planted on someone
-    // else's email is joined to their Google or Facebook only if they press the confirmation link of a sign-up they
+    // One account per email: signing in with Google with the email of an existing account adds that way in to it, but
+    // only when that account's email is confirmed (Better Auth's default), so a password planted on someone else's email
+    // is joined to their Google only if they press the confirmation link of a sign-up they
     // didn't make (the email tells them to ignore it, the message after a refused sign-in to sign in with their password
-    // first or set a new one, and signing up with their own drops that password). Both providers give only confirmed emails.
-    accountLinking: { enabled: true, trustedProviders: ["google", "facebook"] },
+    // first or set a new one, and signing up with their own drops that password). Google gives only confirmed emails.
+    accountLinking: { enabled: true, trustedProviders: ["google"] },
   },
   user: {
     // Learners can delete their account (and with it every row that belongs to them) from the account page.
@@ -301,7 +292,7 @@ export const auth = betterAuth({
       create: { before: async (user) => ({ data: { ...user, ...newAccountFields(user) } }) },
       update: { before: async (user) => ({ data: { ...user, image: null } }) },
     },
-    // Don't keep Google's or Facebook's tokens: we never call them after sign-in, and the ID token holds the name, email
+    // Don't keep Google's tokens: we never call them after sign-in, and the ID token holds the name, email
     // and picture link in plain text.
     account: {
       create: { before: async (account) => ({ data: { ...account, ...NO_PROVIDER_TOKENS } }) },
