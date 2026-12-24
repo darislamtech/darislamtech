@@ -1,8 +1,9 @@
 // Puts a copy from scripts/backup-db.mjs back into a database (production only with the owner's approval):
 //   node --env-file=<env file> scripts/restore-db.mjs <copy.json.gz>          into a database whose tables are empty
 //   node --env-file=<env file> scripts/restore-db.mjs <copy.json.gz> --check  tries it in a transaction and undoes it
-// The tables must already exist (`npm run db:migrate` on the same database). --check empties the tables inside its
-// transaction and rolls back, so it changes nothing; use it on the development branch to see that a copy restores.
+// The tables must exist with every migration the copy had (`npm run db:migrate` on the same database first). --check
+// empties the tables inside its transaction, locking them while it runs, and rolls back: only on the development branch.
+// A restore brings back accounts deleted after the copy was taken; delete them again afterwards.
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import pg from "pg";
@@ -18,9 +19,15 @@ const backup = JSON.parse(gunzipSync(readFileSync(file)).toString("utf8"));
 
 // With sslmode=verify-full, so the certificate stays checked after pg 9: a copy of src/db/ssl.ts.
 const url = process.env.DATABASE_URL.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
-const client = new pg.Client({ connectionString: url });
+const client = new pg.Client({ connectionString: url, connectionTimeoutMillis: 20_000 });
 await client.connect();
 try {
+  // The database must have every migration the copy was taken with, or its tables may lack columns.
+  const { rows: applied } = await client.query('select hash from drizzle."__drizzle_migrations"');
+  const hashes = new Set(applied.map((row) => row.hash));
+  const missing = (backup.migrations ?? []).filter((migration) => !hashes.has(migration.hash));
+  if (missing.length > 0) throw new Error(`${missing.length} migration(s) of the copy aren't applied here: run db:migrate first.`);
+
   await client.query("BEGIN");
   if (check) {
     await client.query(`truncate ${TABLES.map((table) => `"${table}"`).join(", ")} cascade`);
@@ -32,13 +39,18 @@ try {
   }
   for (const table of TABLES) {
     const rows = backup.tables[table] ?? [];
-    // Postgres turns each JSON object back into a row of the table's own types.
-    await client.query(`insert into "${table}" select * from json_populate_recordset(null::"${table}", $1::json)`, [
-      JSON.stringify(rows),
-    ]);
-    // Serial ids continue after the highest restored one (tables whose id is text have no sequence).
+    if (rows.length > 0) {
+      // Only the copy's columns, so a column added by a later migration gets its default. Postgres turns each JSON
+      // value back into its column's type.
+      const columns = Object.keys(rows[0]).map((column) => `"${column.replaceAll('"', '""')}"`).join(", ");
+      await client.query(
+        `insert into "${table}" (${columns}) select ${columns} from json_populate_recordset(null::"${table}", $1::json)`,
+        [JSON.stringify(rows)],
+      );
+    }
+    // Serial ids continue after the highest restored one. Not in --check: Postgres never rolls a counter back.
     const { rows: serial } = await client.query("select pg_get_serial_sequence($1, 'id') as name", [`"${table}"`]);
-    if (serial[0].name) {
+    if (serial[0].name && !check) {
       await client.query(`select setval($1, coalesce((select max(id) from "${table}"), 0) + 1, false)`, [serial[0].name]);
     }
     const { rows: count } = await client.query(`select count(*)::int as n from "${table}"`);
