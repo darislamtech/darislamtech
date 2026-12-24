@@ -40,6 +40,10 @@ Rollback before any real data: drop the tables of that migration. After learners
 - No automated test suite exists yet. Verify with lint, type check and build, then check the affected pages in both Arabic (`/ar/...`, home at `/`) and English (`/en/...`), at desktop and mobile width.
 - Unknown slugs under `/[lang]/content/` and `/[lang]/products/` render the 404 UI with `noindex` and a 200 status (streamed `notFound()`); that is expected.
 
+## Backups
+- A daily copy of production's data on the owner's computer (owner, 2026-12-24): `scripts/backup-db.mjs` writes `darislamtech-<date>.json.gz` (every row of user, account, question, lesson_submission, exam_attempt and series_completion, plus the applied migrations; not sessions or verification tokens) in one read-only transaction, and keeps the newest 30. It runs from a Windows scheduled task, «darislamtech backup», every day, and as soon as the computer is on after a missed day: `node --env-file=<folder>\backup.env scripts/backup-db.mjs <folder>\copies`, with its output added to `<folder>\backup.log`. The folder is outside the repository; `backup.env` holds production's `DATABASE_URL`, which the owner pastes there himself from Neon (Connect, production branch).
+- Restore: `npm run db:migrate` on an empty database, then `node --env-file=<env file> scripts/restore-db.mjs <copy>` (refuses tables that aren't empty; into production only with the owner's approval). `--check` tries a copy in a transaction and rolls back; use it on the development branch.
+
 ## Deploy
 Vercel (Hobby), project `darislamtech`, connected to the public repository `darislamtech/darislamtech`: every merge into `main` deploys production at https://darislamtech.com; every pull request gets a preview URL. `darislamtech.vercel.app` and `www` redirect to the domain. DNS is on Hostinger (A `@` and CNAME `www` point to Vercel; for Resend: TXT `resend._domainkey` and `_dmarc`, CNAME `send` and `rsend`). Roll back from Vercel → Deployments → Instant Rollback.
 
