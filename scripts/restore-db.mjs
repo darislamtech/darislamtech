@@ -22,10 +22,11 @@ const url = process.env.DATABASE_URL.replace(/([?&]sslmode=)(?:prefer|require|ve
 const client = new pg.Client({ connectionString: url, connectionTimeoutMillis: 20_000 });
 await client.connect();
 try {
-  // The database must have every migration the copy was taken with, or its tables may lack columns.
-  const { rows: applied } = await client.query('select hash from drizzle."__drizzle_migrations"');
-  const hashes = new Set(applied.map((row) => row.hash));
-  const missing = (backup.migrations ?? []).filter((migration) => !hashes.has(migration.hash));
+  // The database must have every migration the copy was taken with, or its tables may lack columns. Compared by the
+  // journal's time, as drizzle itself does: the hash changes with the file's line endings.
+  const { rows: applied } = await client.query('select created_at from drizzle."__drizzle_migrations"');
+  const times = new Set(applied.map((row) => Number(row.created_at)));
+  const missing = (backup.migrations ?? []).filter((migration) => !times.has(Number(migration.created_at)));
   if (missing.length > 0) throw new Error(`${missing.length} migration(s) of the copy aren't applied here: run db:migrate first.`);
 
   await client.query("BEGIN");
