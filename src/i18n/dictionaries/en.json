@@ -537,7 +537,7 @@
           "When you pass a series you get a congratulation page at a random link, with your name as it is on your account, the series, your result and the date. Only people you give the link to can reach it, and it isn't shown in search engines. If you change your name, it changes there; if you delete your account, it is deleted.",
           "To keep you signed in we put a session cookie in your browser that lasts 7 days from sign-in; then you sign in again. We keep the session for the same time, without your IP address or your device or browser type, and expired sessions are deleted automatically. During a Google sign-in only, a short-lived cookie protects the sign-in itself.",
           "This data is kept in the site's own database on the Neon service.",
-          "You can sign out or delete your account for good at any time from your account page; your name, email, progress, grades, congratulation page and everything that belongs to your account are deleted from the database, and may stay in its backups for a short time before they are erased."
+          "You can sign out or delete your account for good at any time from your account page; your name, email, progress, grades, congratulation page and everything that belongs to your account are deleted from the database. We keep a daily backup of it on the computer of the person who runs the site, and erase each copy once it is 30 days old, so what you delete is gone from them within 30 days, or the next time that computer is on."
         ]
       },
       {
@@ -602,7 +602,6 @@
       "reauthButton": "Sign out to sign in again"
     },
     "google": "Sign in with Google",
-    "facebook": "Sign in with Facebook",
     "redirecting": "Taking you there…",
     "or": "or",
     "tabs": {

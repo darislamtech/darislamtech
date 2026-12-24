@@ -16,7 +16,7 @@ export function cleanName(value: unknown): string | null {
 }
 
 /**
- * The name a new account gets, from any way of signing up. Never refused, since a long Google or Facebook name must not
+ * The name a new account gets, from any way of signing up. Never refused, since a long Google name must not
  * block signing in: cut to length between whole characters, or the email's first part when it is empty.
  */
 export function newAccountName(value: unknown, email: string): string {

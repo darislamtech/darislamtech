@@ -16,7 +16,7 @@ import { SignInPanel } from "./sign-in-panel";
 import { SignOutButton } from "./sign-out-button";
 
 /**
- * Better Auth's error code when a Google or Facebook sign-in meets an email sign-up that isn't confirmed yet. Someone
+ * Better Auth's error code when a Google sign-in meets an email sign-up that isn't confirmed yet. Someone
  * else may have made that sign-up with a password of their own, and the learner can't always tell (signing up over it
  * looks the same as a new sign-up). So the message has them sign in with their password before confirming, and set a new
  * one if it is refused.
@@ -39,7 +39,7 @@ export async function AccountPanel({
   accountPath: string;
   /** Where to land after signing in: back to the lesson the learner came from, or this page. */
   returnTo: string;
-  /** Better Auth's `?error=` after a failed Google or Facebook sign-in. */
+  /** Better Auth's `?error=` after a failed Google sign-in. */
   error: string | null;
 }) {
   const text = dict.account;
