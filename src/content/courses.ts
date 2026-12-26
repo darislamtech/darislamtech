@@ -20,14 +20,15 @@ export const courses: Course[] = [
     step: "aqeedah",
     title: text("سلسلة العقيدة", "The Aqeedah (creed) series"),
     description: text(
-      "ثلاثة وثلاثون درسًا في العقيدة الصحيحة: معناها ومصادرها، والتوحيد بأقسامه، وأركان الإيمان، ونواقض التوحيد من الكفر والشرك والبدعة، وما يجب للصحابة والأولياء.",
-      "Thirty-three lessons on the sound creed: its meaning and sources, tawhid and its kinds, the pillars of faith, what breaks tawhid (disbelief, shirk and innovation), and what is owed to the Companions and the righteous.",
+      "دورة تشرح العقيدة الصحيحة من البداية: معناها ومصادرها، والتوحيد بأقسامه، وأركان الإيمان، ونواقض التوحيد من الكفر والشرك والبدعة، وما يجب للصحابة والأولياء.",
+      "A course that explains the sound creed from the beginning: its meaning and sources, tawhid and its kinds, the pillars of faith, what breaks tawhid (disbelief, shirk and innovation), and what is owed to the Companions and the righteous.",
     ),
     intro: {
       title: text("المقدمة: ماذا ستتعلم في سلسلة العقيدة؟", "Introduction: what will you learn in the Aqeedah series?"),
       youtubeId: "53PS8quAocI",
       publishAt: "2026-12-26T17:00:00Z",
     },
+    videoMinutes: 520,
     lessons: [
       lesson(
         1,

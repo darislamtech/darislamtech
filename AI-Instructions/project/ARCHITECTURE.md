@@ -46,7 +46,7 @@ src/
     entertainment/          # shared layout of the four Entertainment pages (hero, links between them, then group tabs; a tab may have its own content, like the videos page's «الكل») + channel, book (with read/download for a permitted book) and playlist cards; card-row.tsx: the one-row-per-category carousel shared by the videos and the books; video-rows.tsx: the videos sort buttons and their sorted row; random-pick.tsx: the «اختر لي...» random pick button; shuffled-grid.tsx: the «الكل» tab's grid, shuffled in the browser
     account/                # account-panel.tsx (server: reads the learner, shows sign-in or profile and progress) + client parts: sign-in-panel (Google, email sign-in/sign-up/forgot), reset-password-form, profile-editor, avatar (the SVG pictures), sign-out-button, delete-account (confirm, then sign out and in again when the session is over a day old)
     dashboard/              # the owner's dashboard (server): stat-tiles, course-stats (a series' totals and lessons), hard-questions
-    learn/                  # lesson-list, course-progress-card, progress-bar (server); lesson-quiz, exam-runner, start-exam-button, congrats-share (client)
+    learn/                  # lesson-list, course-progress-card, progress-bar, study-time (server); lesson-quiz, exam-runner, start-exam-button, congrats-share (client)
   content/                  # site content as typed data (posts, videos, entertainment + zad-books.ts, products, the Learn curriculum in learn.ts) + types.ts
   i18n/
     config.ts               # locales, direction, language cookie, localePath() (Arabic home → "/")

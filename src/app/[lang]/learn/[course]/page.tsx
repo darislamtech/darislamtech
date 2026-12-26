@@ -13,6 +13,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { isPublished } from "@/lib/learning/course";
 import { getCourseProgress } from "@/lib/learning/progress";
 import { LessonList } from "@/components/learn/lesson-list";
+import { StudyTime } from "@/components/learn/study-time";
 import { YouTubeEmbed } from "@/components/video/youtube-embed";
 import { PageHero, PageLoading } from "@/components/page-blocks";
 import { ButtonLink, Container, IconTile } from "@/components/ui";
@@ -68,7 +69,9 @@ async function CoursePageContent({ params }: { params: PageProps<"/[lang]/learn/
           { href: localePath(locale, "/learn"), label: dict.nav.learn },
           { href: coursePath, label: course.title[locale] },
         ]}
-      />
+      >
+        <StudyTime course={course} locale={locale} text={t.studyTime} />
+      </PageHero>
 
       <Container className="max-w-4xl space-y-14 py-16 sm:py-20">
         <CourseIntro slug={course.slug} locale={locale} />

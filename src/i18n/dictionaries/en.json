@@ -218,8 +218,7 @@
     "goal": "That every learner takes on a da'wah project, starts calling people to Allah, and produces work that benefits the Muslim ummah.",
     "suggestTitle": "Have a suggestion for the curriculum?",
     "suggestBody": "Your opinion helps us build the curriculum.",
-    "suggestCta": "Share your opinion",
-    "seriesLink": "Watch the series and answer its questions"
+    "suggestCta": "Share your opinion"
   },
   "contribute": {
     "eyebrow": "Contribute",
@@ -687,6 +686,7 @@
   },
   "course": {
     "eyebrow": "Learning series",
+    "studyTime": "Study time: {lessons} lessons, about {hours} of video.",
     "lessonsTitle": "Lessons",
     "lessonNumber": "Lesson {n}",
     "gradingTitle": "How you're graded",
