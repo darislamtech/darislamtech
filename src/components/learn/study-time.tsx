@@ -21,7 +21,7 @@ export function StudyTime({
   );
   return (
     <p className={cn("flex items-start gap-2 font-semibold text-ink-2", className)}>
-      <Clock aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+      <Clock aria-hidden="true" className="h-[1lh] w-4 shrink-0 text-primary" />
       {fill(text, { lessons: formatNumber(locale, course.lessons.length), hours })}
     </p>
   );
