@@ -7,6 +7,7 @@ import Link from "next/link";
 import { curriculum } from "@/content/learn";
 import { courses } from "@/content/courses";
 import type { CurriculumColumn } from "@/content/types";
+import { StudyTime } from "@/components/learn/study-time";
 import { CtaPanel, PageHero } from "@/components/page-blocks";
 import { Container, IconTile, toneDot, type Tone } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -80,7 +81,7 @@ export default async function LearnPage() {
                     column={column}
                     style={columnStyle[`${stage.id}/${column.id}`] ?? fallbackStyle}
                     locale={locale}
-                    seriesLabel={t.seriesLink}
+                    studyTime={dict.course.studyTime}
                   />
                 ))}
               </div>
@@ -103,12 +104,12 @@ function Column({
   column,
   style,
   locale,
-  seriesLabel,
+  studyTime,
 }: {
   column: CurriculumColumn;
   style: { icon: React.ComponentType<{ className?: string }>; tone: Tone };
   locale: Locale;
-  seriesLabel: string;
+  studyTime: string;
 }) {
   const { icon: Icon, tone } = style;
   return (
@@ -144,12 +145,16 @@ function Column({
                       </p>
                     )}
                     {course && (
-                      <Link
-                        href={localePath(locale, `/learn/${course.slug}`)}
-                        className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
-                      >
-                        {seriesLabel}
-                      </Link>
+                      <>
+                        <Link
+                          href={localePath(locale, `/learn/${course.slug}`)}
+                          className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline"
+                        >
+                          {course.title[locale]}
+                        </Link>
+                        <p className="text-sm leading-relaxed text-muted">{course.description[locale]}</p>
+                        <StudyTime course={course} locale={locale} text={studyTime} className="mt-2 text-sm" />
+                      </>
                     )}
                   </div>
                 </li>

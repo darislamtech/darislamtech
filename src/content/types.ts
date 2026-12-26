@@ -126,4 +126,6 @@ export type Course = {
   /** The series' introduction, shown at the top of its page once it is public. Not a lesson: no questions, no account. */
   intro?: { title: Localized } & CourseVideo;
   lessons: CourseLesson[];
+  /** The lessons' videos added up, in minutes (without the introduction). Shown rounded to hours. */
+  videoMinutes: number;
 };
