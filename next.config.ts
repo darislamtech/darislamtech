@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { showEntertainment } from "./src/config/site";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -47,6 +48,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The hidden section's pages lead home; temporary (307), so its old links work again once it shows.
+      ...(showEntertainment
+        ? []
+        : [{ source: "/:lang(ar|en)/entertainment/:path*", destination: "/:lang", permanent: false }]),
       // DarTube became the «الكل» tab of the videos page (owner, 2026-11-20); old links land there.
       { source: "/:lang(ar|en)/entertainment/dartube", destination: "/:lang/entertainment", permanent: true },
       // One public address: the Vercel production URL sends visitors and search engines to the domain.

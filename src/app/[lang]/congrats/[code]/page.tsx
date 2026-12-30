@@ -97,7 +97,7 @@ async function Congratulation({ code, locale, dict }: { code: string; locale: Lo
           site: "darislamtech.com",
           brand: dict.brand.name,
         }}
-        text={{ share: t.share, whatsapp: t.whatsapp, facebook: t.facebook, x: t.x, copy: t.copy, copied: t.copied, image: t.image }}
+        text={{ ...dict.share, share: t.share, image: t.image }}
       />
 
       <ButtonLink href={localePath(locale, `/learn/${course.slug}`)} variant="secondary" arrow>

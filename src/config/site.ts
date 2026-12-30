@@ -40,6 +40,13 @@ const founderSocials: Social[] = [
   { name: "Qabilah", href: "https://qabilah.com/profile/marwan7egazy/posts" },
 ];
 
+/**
+ * Whether the Entertainment section shows (hidden by the owner, 2026-12-30). While it is false its pages lead to the home
+ * page and nothing on the site links to it; its content and code stay as they are. To show it again, see "إخفاء القسم" in
+ * docs/pages.md.
+ */
+export const showEntertainment: boolean = false;
+
 export const siteConfig = {
   /** Production origin: canonical URLs, sitemap, Open Graph and structured data. */
   url: "https://darislamtech.com",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { showEntertainment, siteConfig } from "@/config/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Logo } from "../brand";
@@ -13,7 +13,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
       title: dict.footer.platform,
       links: [
         { href: localePath(locale, "/learn"), label: dict.nav.learn },
-        { href: localePath(locale, "/entertainment"), label: dict.nav.entertainment },
+        ...(showEntertainment ? [{ href: localePath(locale, "/entertainment"), label: dict.nav.entertainment }] : []),
         { href: localePath(locale, "/products"), label: dict.nav.products },
         { href: localePath(locale, "/content"), label: dict.nav.content },
       ],

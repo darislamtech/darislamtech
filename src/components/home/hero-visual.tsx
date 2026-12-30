@@ -1,5 +1,5 @@
 import { BookOpen, Clapperboard, Gift } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { showEntertainment, siteConfig } from "@/config/site";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LogoMark } from "../brand";
 import { GitHubIcon } from "../icons";
@@ -96,12 +96,14 @@ export function HeroVisual({ dict }: { dict: Dictionary }) {
         tone="rose"
         className="start-0 top-[1%] [animation-delay:-1s] sm:start-[2%] sm:top-[12%]"
       />
-      <Chip
-        icon={<Clapperboard />}
-        label={v.chipEntertainment}
-        tone="gold"
-        className="end-0 top-[3%] [animation-delay:-2.2s] sm:end-[4%] sm:top-[7%]"
-      />
+      {showEntertainment && (
+        <Chip
+          icon={<Clapperboard />}
+          label={v.chipEntertainment}
+          tone="gold"
+          className="end-0 top-[3%] [animation-delay:-2.2s] sm:end-[4%] sm:top-[7%]"
+        />
+      )}
       <Chip
         icon={<GitHubIcon />}
         label={v.chipOpen}
