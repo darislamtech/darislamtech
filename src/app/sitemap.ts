@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { showEntertainment, siteConfig } from "@/config/site";
 import { localePath, locales } from "@/i18n/config";
 import { posts } from "@/content/posts";
 import { products } from "@/content/products";
@@ -11,10 +11,9 @@ import { languageAlternates } from "@/lib/seo";
 const paths = [
   "",
   "/content",
-  "/entertainment",
-  "/entertainment/channels",
-  "/entertainment/books",
-  "/entertainment/playlists",
+  ...(showEntertainment
+    ? ["/entertainment", "/entertainment/channels", "/entertainment/books", "/entertainment/playlists"]
+    : []),
   "/products",
   "/learn",
   "/contribute",

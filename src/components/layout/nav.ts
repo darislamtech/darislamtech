@@ -1,3 +1,4 @@
+import { showEntertainment } from "@/config/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -7,7 +8,7 @@ export type NavItem = { href: string; label: string };
 export function getNavItems(locale: Locale, dict: Dictionary): NavItem[] {
   return [
     { href: localePath(locale, "/learn"), label: dict.nav.learn },
-    { href: localePath(locale, "/entertainment"), label: dict.nav.entertainment },
+    ...(showEntertainment ? [{ href: localePath(locale, "/entertainment"), label: dict.nav.entertainment }] : []),
     { href: localePath(locale, "/products"), label: dict.nav.products },
     { href: localePath(locale, "/content"), label: dict.nav.content },
     { href: localePath(locale, "/about"), label: dict.nav.about },

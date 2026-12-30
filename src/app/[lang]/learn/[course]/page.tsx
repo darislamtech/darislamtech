@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ClipboardCheck, Info } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { courses, getCourse } from "@/content/courses";
 import type { Course } from "@/content/types";
 import { localePath, type Locale } from "@/i18n/config";
@@ -12,10 +13,12 @@ import { pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/current-user";
 import { isPublished } from "@/lib/learning/course";
 import { getCourseProgress } from "@/lib/learning/progress";
+import { fill, formatNumber } from "@/lib/text";
 import { LessonList } from "@/components/learn/lesson-list";
 import { StudyTime } from "@/components/learn/study-time";
 import { YouTubeEmbed } from "@/components/video/youtube-embed";
 import { PageHero, PageLoading } from "@/components/page-blocks";
+import { ShareButton } from "@/components/share-button";
 import { ButtonLink, Container, IconTile } from "@/components/ui";
 
 export function generateStaticParams() {
@@ -71,6 +74,18 @@ async function CoursePageContent({ params }: { params: PageProps<"/[lang]/learn/
         ]}
       >
         <StudyTime course={course} locale={locale} text={t.studyTime} />
+        <div className="mt-6">
+          <ShareButton
+            url={`${siteConfig.url}${coursePath}`}
+            title={course.title[locale]}
+            shareText={fill(t.shareText, {
+              course: course.title[locale],
+              lessons: formatNumber(locale, course.lessons.length),
+            })}
+            label={t.share}
+            text={dict.share}
+          />
+        </div>
       </PageHero>
 
       <Container className="max-w-4xl space-y-14 py-16 sm:py-20">

@@ -91,7 +91,7 @@
       "chipFree": "Free for everyone"
     },
     "offerEyebrow": "What we offer",
-    "offerTitle": "Learning that grounds, content that raises awareness, entertainment that benefits, projects that help",
+    "offerTitle": "Learning that grounds, content that raises awareness, projects that help",
     "offerBody": "Everything we publish and build is free and open, and starts with one question: how can we benefit people?",
     "cards": {
       "content": {
@@ -509,7 +509,7 @@
     "eyebrow": "Privacy",
     "title": "Privacy policy",
     "description": "In short: we don't track you, show ads, or sell any data. An account is optional, and it keeps only what signing in and saving your progress in the lessons need.",
-    "updated": "Last updated: 23 December 2026",
+    "updated": "Last updated: 30 December 2026",
     "sections": [
       {
         "title": "What we keep on your device",
@@ -556,9 +556,8 @@
       {
         "title": "Outside services",
         "points": [
-          "YouTube videos: the player runs in privacy-enhanced mode (youtube-nocookie), and on the Entertainment pages it loads only when you press play. Video and channel images pass through our server.",
-          "Zad Academy's books on the books page: reading or downloading takes you to Google Drive, where Google's privacy policy applies.",
-          "Links to our social accounts and to \"Support us\" take you to those sites, each with its own policy."
+          "YouTube videos: the player runs in privacy-enhanced mode (youtube-nocookie).",
+          "Links to our social accounts, the share buttons and \"Support us\" take you to those sites, each with its own policy."
         ]
       },
       {
@@ -687,6 +686,8 @@
   "course": {
     "eyebrow": "Learning series",
     "studyTime": "Study time: {lessons} lessons, about {hours} of video.",
+    "share": "Share the series",
+    "shareText": "{course}: {lessons} free lessons on Dar Islam & Technology.",
     "lessonsTitle": "Lessons",
     "lessonNumber": "Lesson {n}",
     "gradingTitle": "How you're graded",
@@ -794,6 +795,20 @@
     "wrong": "{share} of {n} got it wrong",
     "commonMistake": "The wrong answer picked most:"
   },
+  "share": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "x": "X",
+    "threads": "Threads",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "more": "More apps",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "note": "For Instagram and TikTok: copy the link and paste it there.",
+    "close": "Close"
+  },
   "congrats": {
     "title": "Congratulations",
     "description": "A congratulation for finishing a series on Dar Islam & Technology.",
@@ -802,11 +817,6 @@
     "date": "On {date}",
     "dua": "May Allah accept it and make the knowledge of benefit.",
     "share": "Share it",
-    "whatsapp": "WhatsApp",
-    "facebook": "Facebook",
-    "x": "X",
-    "copy": "Copy link",
-    "copied": "Link copied",
     "image": "Download the image",
     "shareText": "I finished {course} on Dar Islam & Technology with {score} of 100, praise be to Allah.",
     "learnMore": "Start the series yourself"

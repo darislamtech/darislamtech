@@ -1,4 +1,5 @@
 import { Boxes, Clapperboard, Construction, GitPullRequest, GraduationCap, Newspaper } from "lucide-react";
+import { showEntertainment } from "@/config/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { curriculum } from "@/content/learn";
@@ -9,10 +10,11 @@ import { BentoCard } from "./bento-card";
 
 /**
  * Home: "what we offer", one card per section of the site. Two rows on large screens: content and entertainment,
- * then learn, products and contribute.
+ * then learn, products and contribute; two by two while entertainment is hidden.
  */
 export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const home = dict.home;
+  const secondRow = showEntertainment ? "lg:col-span-2" : "lg:col-span-3";
 
   return (
     <section className="reveal py-20 sm:py-28">
@@ -36,17 +38,19 @@ export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionar
             <ChipList items={dict.topics} />
           </BentoCard>
 
-          <BentoCard
-            href={localePath(locale, "/entertainment")}
-            tone="gold"
-            icon={<Clapperboard />}
-            title={dict.entertainment.title}
-            body={home.cards.entertainment.body}
-            className="lg:col-span-3"
-          >
-            {/* The entertainment pages themselves, so the card follows when a page is added. */}
-            <ChipList items={Object.values(dict.entertainment.sections)} />
-          </BentoCard>
+          {showEntertainment && (
+            <BentoCard
+              href={localePath(locale, "/entertainment")}
+              tone="gold"
+              icon={<Clapperboard />}
+              title={dict.entertainment.title}
+              body={home.cards.entertainment.body}
+              className="lg:col-span-3"
+            >
+              {/* The entertainment pages themselves, so the card follows when a page is added. */}
+              <ChipList items={Object.values(dict.entertainment.sections)} />
+            </BentoCard>
+          )}
 
           <BentoCard
             href={localePath(locale, "/learn")}
@@ -54,7 +58,7 @@ export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionar
             icon={<GraduationCap />}
             title={home.cards.learn.title}
             body={home.cards.learn.body}
-            className="lg:col-span-2"
+            className={secondRow}
           >
             {/* The curriculum's stages, all still being produced. */}
             <ul className="mt-8 space-y-2">
@@ -79,7 +83,7 @@ export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionar
             icon={<Boxes />}
             title={home.cards.products.title}
             body={home.cards.products.body}
-            className="lg:col-span-2"
+            className={secondRow}
           >
             <ul className="mt-8 grid grid-cols-2 gap-2">
               {productStatusOrder.map((status) => (
@@ -97,7 +101,7 @@ export function OfferSection({ locale, dict }: { locale: Locale; dict: Dictionar
             icon={<GitPullRequest />}
             title={home.cards.contribute.title}
             body={home.cards.contribute.body}
-            className="lg:col-span-2"
+            className={secondRow}
           >
             <ChipList items={dict.contribute.ways.map((way) => way.title)} />
             <ol className="mt-6 flex flex-wrap items-center gap-2 border-t border-dashed border-line pt-6">

@@ -3,8 +3,9 @@
 import { Download } from "lucide-react";
 import { logoPaths, logoViewBox } from "@/components/brand";
 import { CopyButton } from "@/components/copy-button";
-import { FacebookIcon, XIcon } from "@/components/icons";
+import { FacebookIcon, WhatsAppIcon, XIcon } from "@/components/icons";
 import { buttonClasses } from "@/components/ui";
+import { shareLinks } from "@/lib/share-links";
 
 type Card = { heading: string; name: string; line: string; date: string; site: string; brand: string };
 
@@ -85,18 +86,11 @@ export function CongratsShare({
   rtl: boolean;
   text: { share: string; whatsapp: string; facebook: string; x: string; copy: string; copied: string; image: string };
 }) {
+  const hrefs = shareLinks({ url, title: card.heading, text: shareText });
   const links = [
-    { label: text.whatsapp, href: `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`, icon: null },
-    {
-      label: text.facebook,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-      icon: FacebookIcon,
-    },
-    {
-      label: text.x,
-      href: `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`,
-      icon: XIcon,
-    },
+    { label: text.whatsapp, href: hrefs.whatsapp, icon: WhatsAppIcon },
+    { label: text.facebook, href: hrefs.facebook, icon: FacebookIcon },
+    { label: text.x, href: hrefs.x, icon: XIcon },
   ];
 
   return (
@@ -105,7 +99,7 @@ export function CongratsShare({
       <div className="flex flex-wrap items-center gap-3">
         {links.map(({ label, href, icon: Icon }) => (
           <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary" })}>
-            {Icon && <Icon className="size-4" />}
+            <Icon className="size-4" />
             {label}
           </a>
         ))}
