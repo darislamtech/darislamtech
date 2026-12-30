@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Ellipsis, Mail, Share2, X } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { FacebookIcon, LinkedInIcon, TelegramIcon, ThreadsIcon, WhatsAppIcon, XIcon } from "@/components/icons";
@@ -47,6 +47,13 @@ export function ShareButton({
   const [hasDeviceShare, setHasDeviceShare] = useState(false);
   const links = shareLinks({ url, title, text: shareText });
 
+  // Next keeps a page the visitor left in the document, hidden: close the window on leaving, or it comes back open but
+  // no longer on top, and can't be opened again.
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    return () => node?.close();
+  }, []);
+
   function open() {
     setHasDeviceShare(typeof navigator.share === "function");
     dialog.current?.showModal();
@@ -86,7 +93,7 @@ export function ShareButton({
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label={text.close}
-              className="grid size-10 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+              className="grid size-11 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
             >
               <X aria-hidden="true" className="size-5" />
             </button>

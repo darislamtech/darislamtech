@@ -1,6 +1,6 @@
 /**
  * YouTube pictures (video thumbnails and channel pictures) are served from this site under /yt/, by
- * src/app/yt/[...path]/route.ts, so visitors' browsers never contact YouTube for them (see the privacy page) and
+ * src/app/yt/[...path]/route.ts, so visitors' browsers never contact YouTube for them (the privacy page says so while Entertainment shows) and
  * they skip Vercel's image optimization, whose free monthly quota ran out (owner, 2026-11-27). They are already small
  * JPEGs: a thumbnail is about 25 KB, and a channel picture is requested at 256 px (about 25 KB).
  */
