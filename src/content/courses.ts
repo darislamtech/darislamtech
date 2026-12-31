@@ -86,7 +86,7 @@ export const courses: Course[] = [
           "أركان التوحيد: النفي والإثبات، وبطلان «حرية الاعتقاد»",
           "The pillars of tawhid: negation and affirmation, and the error of \"freedom of belief\"",
         ),
-        { youtubeId: "BmV7uWxS_Vs", publishAt: "2027-01-01T23:00:00Z" },
+        { youtubeId: "BmV7uWxS_Vs", publishAt: "2027-01-02T05:00:00Z" },
       ),
       lesson(
         9,
@@ -94,7 +94,7 @@ export const courses: Course[] = [
           "توحيد الربوبية: الخلق والملك والتدبير، وإقرار الكفار به، وآثاره الإيمانية",
           "Tawhid of Lordship: creation, dominion and control, the disbelievers' acknowledgement of it, and its fruits",
         ),
-        { youtubeId: "cz1PU-Tc6E8", publishAt: "2027-01-02T05:00:00Z" },
+        { youtubeId: "cz1PU-Tc6E8", publishAt: "2027-01-02T09:00:00Z" },
       ),
       lesson(
         10,
@@ -102,7 +102,7 @@ export const courses: Course[] = [
           "أدلة وجود الله من غير الشرع: الفطرة والعقل والحس",
           "Proofs of God's existence beyond revelation: innate nature, reason and the senses",
         ),
-        { youtubeId: "UFOOsUiybWQ", publishAt: "2027-01-02T11:00:00Z" },
+        { youtubeId: "UFOOsUiybWQ", publishAt: "2027-01-02T13:00:00Z" },
       ),
       lesson(
         11,
@@ -115,7 +115,7 @@ export const courses: Course[] = [
       lesson(
         12,
         text("العبادة: معناها وأركانها وشرطا قبولها", "Worship: its meaning, pillars and the two conditions of its acceptance"),
-        { youtubeId: "Dj9KpLzJ97w", publishAt: "2027-01-02T23:00:00Z" },
+        { youtubeId: "Dj9KpLzJ97w", publishAt: "2027-01-03T05:00:00Z" },
       ),
       lesson(
         13,
@@ -123,7 +123,7 @@ export const courses: Course[] = [
           "توحيد الأسماء والصفات: منهج السلف، والتحريف والتعطيل والتمثيل، وأدلة الإثبات",
           "Tawhid of the Names and Attributes: the way of the Salaf, distortion, denial and likening, and the proofs",
         ),
-        { youtubeId: "7XrMf9bRERo", publishAt: "2027-01-03T05:00:00Z" },
+        { youtubeId: "7XrMf9bRERo", publishAt: "2027-01-03T09:00:00Z" },
       ),
       lesson(
         14,
@@ -131,7 +131,7 @@ export const courses: Course[] = [
           "الإلحاد في أسماء الله وصفاته، ومعنى إحصائها",
           "Deviation in Allah's Names and Attributes, and what \"enumerating\" them means",
         ),
-        { youtubeId: "WJar6fyMeoc", publishAt: "2027-01-03T11:00:00Z" },
+        { youtubeId: "WJar6fyMeoc", publishAt: "2027-01-03T13:00:00Z" },
       ),
       lesson(
         15,
@@ -141,7 +141,7 @@ export const courses: Course[] = [
       lesson(
         16,
         text("أمثلة تطبيقية في إثبات أسماء الله وصفاته", "Worked examples of affirming Allah's Names and Attributes"),
-        { youtubeId: "ynK9ItprPj8", publishAt: "2027-01-03T23:00:00Z" },
+        { youtubeId: "ynK9ItprPj8", publishAt: "2027-01-04T05:00:00Z" },
       ),
       lesson(
         17,
@@ -149,7 +149,7 @@ export const courses: Course[] = [
           "أقسام صفات الله عز وجل، والقاعدة في التعامل مع كيفياتها",
           "The kinds of Allah's Attributes, and the rule on how they are",
         ),
-        { youtubeId: "QTaCM0guxes", publishAt: "2027-01-04T05:00:00Z" },
+        { youtubeId: "QTaCM0guxes", publishAt: "2027-01-04T09:00:00Z" },
       ),
       lesson(
         18,
@@ -157,7 +157,7 @@ export const courses: Course[] = [
           "ثمرات الإيمان بأسماء الله وصفاته، وجوانب تطبيقية لآثاره الإيمانية",
           "The fruits of believing in Allah's Names and Attributes, and living by them",
         ),
-        { youtubeId: "nTpqkV-uaPk", publishAt: "2027-01-04T11:00:00Z" },
+        { youtubeId: "nTpqkV-uaPk", publishAt: "2027-01-04T13:00:00Z" },
       ),
       lesson(
         19,
@@ -167,17 +167,17 @@ export const courses: Course[] = [
       lesson(
         20,
         text("الإيمان بالرسل", "Belief in the messengers"),
-        { youtubeId: "MQwSTOOYGVs", publishAt: "2027-01-04T23:00:00Z" },
+        { youtubeId: "MQwSTOOYGVs", publishAt: "2027-01-05T05:00:00Z" },
       ),
       lesson(
         21,
         text("الإيمان باليوم الآخر، والإيمان بالقضاء والقدر", "Belief in the Last Day, and in divine decree"),
-        { youtubeId: "4wGc_nANEno", publishAt: "2027-01-05T05:00:00Z" },
+        { youtubeId: "4wGc_nANEno", publishAt: "2027-01-05T09:00:00Z" },
       ),
       lesson(
         22,
         text("الكفر، أنواعه، والفروق بين الكفر الأكبر والأصغر", "Disbelief, its kinds, and major versus minor disbelief"),
-        { youtubeId: "xkY81I9xZhQ", publishAt: "2027-01-05T11:00:00Z" },
+        { youtubeId: "xkY81I9xZhQ", publishAt: "2027-01-05T13:00:00Z" },
       ),
       lesson(
         23,
@@ -187,17 +187,17 @@ export const courses: Course[] = [
       lesson(
         24,
         text("سد الذرائع الموصلة للشرك: القبور، والرقى", "Closing the paths to shirk: graves and incantations"),
-        { youtubeId: "ANzd9KQ41H0", publishAt: "2027-01-05T23:00:00Z" },
+        { youtubeId: "ANzd9KQ41H0", publishAt: "2027-01-06T05:00:00Z" },
       ),
       lesson(
         25,
         text("الشرك الأصغر وأقسامه", "Minor shirk and its kinds"),
-        { youtubeId: "pkG4Btj6VN8", publishAt: "2027-01-06T05:00:00Z" },
+        { youtubeId: "pkG4Btj6VN8", publishAt: "2027-01-06T09:00:00Z" },
       ),
       lesson(
         26,
         text("التوسل وأقسامه", "Seeking a means to Allah (tawassul) and its kinds"),
-        { youtubeId: "OzIXF03KH5Y", publishAt: "2027-01-06T11:00:00Z" },
+        { youtubeId: "OzIXF03KH5Y", publishAt: "2027-01-06T13:00:00Z" },
       ),
       lesson(
         27,
@@ -213,17 +213,17 @@ export const courses: Course[] = [
           "البدعة: تعريفها، وحكمها، وخطرها، وأمثلتها، وأقسامها",
           "Innovation (bid'ah): its definition, ruling, danger, examples and kinds",
         ),
-        { youtubeId: "cgkhlEdY4AQ", publishAt: "2027-01-06T23:00:00Z" },
+        { youtubeId: "cgkhlEdY4AQ", publishAt: "2027-01-07T05:00:00Z" },
       ),
       lesson(
         29,
         text("التكفير وضوابطه", "Declaring someone a disbeliever (takfir) and its conditions"),
-        { youtubeId: "jg3tIeCizgc", publishAt: "2027-01-07T05:00:00Z" },
+        { youtubeId: "jg3tIeCizgc", publishAt: "2027-01-07T09:00:00Z" },
       ),
       lesson(
         30,
         text("أشراط الساعة الصغرى والكبرى، وثمرات الإيمان بها", "The minor and major signs of the Hour, and the fruits of believing in them"),
-        { youtubeId: "qoKQptKTAAM", publishAt: "2027-01-07T11:00:00Z" },
+        { youtubeId: "qoKQptKTAAM", publishAt: "2027-01-07T13:00:00Z" },
       ),
       lesson(
         31,
@@ -239,12 +239,12 @@ export const courses: Course[] = [
           "الأولياء وكراماتهم، والتحذير من الغلو فيهم وفي قبورهم",
           "The friends of Allah and their wonders, and the warning against excess over them and their graves",
         ),
-        { youtubeId: "xeaHsOP2O4s", publishAt: "2027-01-07T23:00:00Z" },
+        { youtubeId: "xeaHsOP2O4s", publishAt: "2027-01-08T05:00:00Z" },
       ),
       lesson(
         33,
         text("الشفاعة: تعريفها، وأقسامها، وشروطها", "Intercession: its definition, kinds and conditions"),
-        { youtubeId: "oYIoUMdhObY", publishAt: "2027-01-08T05:00:00Z" },
+        { youtubeId: "oYIoUMdhObY", publishAt: "2027-01-08T09:00:00Z" },
       ),
     ],
   },
