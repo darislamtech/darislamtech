@@ -32,7 +32,7 @@ Package manager: npm. Node 24.
 | Migration | What it does | `dev` branch | Production |
 |---|---|---|---|
 | `0000_auth_tables.sql` | Better Auth tables: user, session, account, verification | applied 2026-12-12 (claude) | applied 2026-12-13 after #53 merged (claude) |
-| `0001_learning.sql` | `user.avatar`; question, lesson_submission, exam_attempt (one open attempt per learner and series), series_completion | applied 2026-12-20 (claude), Aqeedah questions loaded (99 lesson + 100 exam); Tarbiyah questions loaded 2027-01-01 (126 lesson + 100 exam) | applied 2026-12-22 after #54 merged (claude), Aqeedah questions loaded (99 lesson + 100 exam) |
+| `0001_learning.sql` | `user.avatar`; question, lesson_submission, exam_attempt (one open attempt per learner and series), series_completion | applied 2026-12-20 (claude), Aqeedah questions loaded (99 lesson + 100 exam); Tarbiyah questions loaded 2027-01-01 (claude, 126 lesson + 100 exam) | applied 2026-12-22 after #54 merged (claude), Aqeedah questions loaded (99 lesson + 100 exam); Tarbiyah questions loaded 2027-01-01 for #75 (claude, 126 lesson + 100 exam) |
 
 Rollback before any real data: drop the tables of that migration. After learners exist: a new migration, never an edit or a drop.
 
