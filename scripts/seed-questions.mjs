@@ -1,6 +1,7 @@
 // Loads a series' questions into the database: `npm run db:seed-questions -- <series> <file.json>`.
-// The file stays outside the repository (it holds the answers, and the repository is public); for the Aqeedah series it
-// is استوديو الفيديوهات/src/zad/quiz/aqeedah.json. Shape: { lessons: { "1": [q, q, q], ... }, final: [q, ...] }, where
+// The file stays outside the repository (it holds the answers, and the repository is public); for each series it
+// is استوديو الفيديوهات/src/zad/quiz/<series>.json (aqeedah.json, tarbiyah.json).
+// Shape: { lessons: { "1": [q, q, q], ... }, final: [q, ...] }, where
 // q = { q, options: string[], answer: number } and final questions also carry `lesson` and `unit`.
 // Safe to run again: each question is matched by its key and updated in place, so learners' answers keep pointing at
 // it. Uses DATABASE_URL from .env.local (locally the Neon `dev` branch); production only with the owner's approval.
