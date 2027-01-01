@@ -248,6 +248,359 @@ export const courses: Course[] = [
       ),
     ],
   },
+  {
+    slug: "tarbiyah",
+    step: "tarbiyah",
+    title: text("سلسلة التربية الإسلامية", "The Tarbiyah (Islamic character) series"),
+    description: text(
+      "دورة تعلّمك كيف يصلح قلبك وعملك، في أربع وحدات: الحقوق، وأعمال القلوب، والآداب الشرعية، وأمراض القلوب.",
+      "A course that teaches you how to set your heart and your deeds right, in four units: rights, the deeds of the heart, Islamic manners, and the diseases of the heart.",
+    ),
+    intro: {
+      title: text("المقدمة: ماذا ستتعلم في سلسلة التربية الإسلامية؟", "Introduction: what will you learn in the Tarbiyah series?"),
+      youtubeId: "tNp__ougAwY",
+      publishAt: "2027-01-09T04:30:00Z",
+    },
+    videoMinutes: 546,
+    lessons: [
+      lesson(
+        1,
+        text(
+          "حق الله على العباد: الحياء منه وتعظيمه",
+          "Allah's right over His servants: modesty before Him and revering Him",
+        ),
+        { youtubeId: "RTbqm0yO-dI", publishAt: "2027-01-09T05:00:00Z" },
+      ),
+      lesson(
+        2,
+        text(
+          "حق النبي ﷺ على أمته، وصور الغلو فيه",
+          "The Prophet's ﷺ right over his nation, and forms of excess about him",
+        ),
+        { youtubeId: "n86L_MzZmbo", publishAt: "2027-01-09T09:00:00Z" },
+      ),
+      lesson(
+        3,
+        text(
+          "حق الصحابة رضي الله عنهم",
+          "The right of the Companions (may Allah be pleased with them)",
+        ),
+        { youtubeId: "AiPaipGX2DE", publishAt: "2027-01-09T13:00:00Z" },
+      ),
+      lesson(
+        4,
+        text(
+          "حق العلماء",
+          "The right of the scholars",
+        ),
+        { youtubeId: "rWVqgCZUNdo", publishAt: "2027-01-09T17:00:00Z" },
+      ),
+      lesson(
+        5,
+        text(
+          "حق الوالدين، وخطر العقوق",
+          "The right of parents, and the danger of disobeying them",
+        ),
+        { youtubeId: "LVL6Z8B4so8", publishAt: "2027-01-10T05:00:00Z" },
+      ),
+      lesson(
+        6,
+        text(
+          "حق الأولاد على الوالدين",
+          "The children's right over their parents",
+        ),
+        { youtubeId: "Lab5on5c5Kk", publishAt: "2027-01-10T09:00:00Z" },
+      ),
+      lesson(
+        7,
+        text(
+          "حقوق الزوجين: حق الزوج وحق الزوجة",
+          "The rights of spouses: the husband's right and the wife's right",
+        ),
+        { youtubeId: "pLilaViPrkY", publishAt: "2027-01-10T13:00:00Z" },
+      ),
+      lesson(
+        8,
+        text(
+          "صلة الرحم وحكم قطعها",
+          "Keeping ties of kinship, and the ruling on cutting them",
+        ),
+        { youtubeId: "oypfMr3sHSM", publishAt: "2027-01-10T17:00:00Z" },
+      ),
+      lesson(
+        9,
+        text(
+          "حقوق الجار",
+          "The rights of neighbours",
+        ),
+        { youtubeId: "KGbIDyDUvXU", publishAt: "2027-01-11T05:00:00Z" },
+      ),
+      lesson(
+        10,
+        text(
+          "الضيف والمضيف: حقوق ومسائل",
+          "Guest and host: rights and rulings",
+        ),
+        { youtubeId: "uwalU024SFQ", publishAt: "2027-01-11T09:00:00Z" },
+      ),
+      lesson(
+        11,
+        text(
+          "حقوق العامل ورب العمل",
+          "The rights of the worker and the employer",
+        ),
+        { youtubeId: "Bz9uJpSucHw", publishAt: "2027-01-11T13:00:00Z" },
+      ),
+      lesson(
+        12,
+        text(
+          "حق الراعي والرعية",
+          "The right of the ruler and the ruled",
+        ),
+        { youtubeId: "tEEQ1LNmL7c", publishAt: "2027-01-11T17:00:00Z" },
+      ),
+      lesson(
+        13,
+        text(
+          "الإخلاص: علاماته وثمراته",
+          "Sincerity (ikhlas): its signs and fruits",
+        ),
+        { youtubeId: "IZXOR3DtXnc", publishAt: "2027-01-12T05:00:00Z" },
+      ),
+      lesson(
+        14,
+        text(
+          "التقوى: مراتبها وثمراتها",
+          "Taqwa: its levels and fruits",
+        ),
+        { youtubeId: "V-9GtKFWe3M", publishAt: "2027-01-12T09:00:00Z" },
+      ),
+      lesson(
+        15,
+        text(
+          "الخوف والرجاء: كيف يجمع المؤمن بينهما؟",
+          "Fear and hope: how does the believer hold both?",
+        ),
+        { youtubeId: "F_OymT6AZ-o", publishAt: "2027-01-12T13:00:00Z" },
+      ),
+      lesson(
+        16,
+        text(
+          "محبة الله: أسبابها وثمراتها",
+          "Love of Allah: what brings it and what it yields",
+        ),
+        { youtubeId: "bQ9TUfJVa6k", publishAt: "2027-01-12T17:00:00Z" },
+      ),
+      lesson(
+        17,
+        text(
+          "الصبر والشكر: نصفا الإيمان",
+          "Patience and gratitude: the two halves of faith",
+        ),
+        { youtubeId: "Toqh9bk-Eaw", publishAt: "2027-01-13T05:00:00Z" },
+      ),
+      lesson(
+        18,
+        text(
+          "الورع: ترك الشبهات خوفًا من الحرام",
+          "Scrupulousness (wara'): leaving the doubtful for fear of the forbidden",
+        ),
+        { youtubeId: "14fJQew_rms", publishAt: "2027-01-13T09:00:00Z" },
+      ),
+      lesson(
+        19,
+        text(
+          "الرضا بالله وبقضائه: كيف نصل إليه؟",
+          "Contentment with Allah and His decree: how do we reach it?",
+        ),
+        { youtubeId: "qT7-ZXZLwqY", publishAt: "2027-01-13T13:00:00Z" },
+      ),
+      lesson(
+        20,
+        text(
+          "التفكر: مجالاته وحدوده وثمراته",
+          "Reflection: its fields, limits and fruits",
+        ),
+        { youtubeId: "mtmrGJ1JA24", publishAt: "2027-01-13T17:00:00Z" },
+      ),
+      lesson(
+        21,
+        text(
+          "محاسبة النفس: كيف تحاسب نفسك؟",
+          "Self-accounting: how to hold yourself to account",
+        ),
+        { youtubeId: "j53ykEvh94A", publishAt: "2027-01-14T05:00:00Z" },
+      ),
+      lesson(
+        22,
+        text(
+          "التوكل على الله والأخذ بالأسباب",
+          "Reliance on Allah, and taking the means",
+        ),
+        { youtubeId: "J9d-hB_fuL0", publishAt: "2027-01-14T09:00:00Z" },
+      ),
+      lesson(
+        23,
+        text(
+          "الأدب مع الله ورسوله ﷺ",
+          "Good manners with Allah and His Messenger ﷺ",
+        ),
+        { youtubeId: "lIajZFSw3fg", publishAt: "2027-01-14T13:00:00Z" },
+      ),
+      lesson(
+        24,
+        text(
+          "آداب النوم والاستيقاظ",
+          "Manners of sleeping and waking",
+        ),
+        { youtubeId: "s6xUIesVvJg", publishAt: "2027-01-14T17:00:00Z" },
+      ),
+      lesson(
+        25,
+        text(
+          "آداب الطعام والشراب",
+          "Manners of eating and drinking",
+        ),
+        { youtubeId: "w12Idx7gt_E", publishAt: "2027-01-15T05:00:00Z" },
+      ),
+      lesson(
+        26,
+        text(
+          "آداب البيت والمشي",
+          "Manners at home and when walking",
+        ),
+        { youtubeId: "scMVDTxSMbY", publishAt: "2027-01-15T09:00:00Z" },
+      ),
+      lesson(
+        27,
+        text(
+          "آداب قضاء الحاجة",
+          "Manners of relieving oneself",
+        ),
+        { youtubeId: "VJxqkgmMQ3Y", publishAt: "2027-01-15T13:00:00Z" },
+      ),
+      lesson(
+        28,
+        text(
+          "آداب العطاس والتثاؤب",
+          "Manners of sneezing and yawning",
+        ),
+        { youtubeId: "VxyTZGKcmGo", publishAt: "2027-01-15T17:00:00Z" },
+      ),
+      lesson(
+        29,
+        text(
+          "آداب الكلام والنصيحة",
+          "Manners of speech and giving advice",
+        ),
+        { youtubeId: "zWM7hzx6hdA", publishAt: "2027-01-16T05:00:00Z" },
+      ),
+      lesson(
+        30,
+        text(
+          "عيادة المريض والتعزية: آداب وأحكام",
+          "Visiting the sick and offering condolences: manners and rulings",
+        ),
+        { youtubeId: "sh4FBftb-Tg", publishAt: "2027-01-16T09:00:00Z" },
+      ),
+      lesson(
+        31,
+        text(
+          "آداب السوق والبيع والشراء",
+          "Manners of the market, buying and selling",
+        ),
+        { youtubeId: "6_xHXuQfO0E", publishAt: "2027-01-16T13:00:00Z" },
+      ),
+      lesson(
+        32,
+        text(
+          "آداب المساجد ويوم الجمعة",
+          "Manners of the mosque and of Friday",
+        ),
+        { youtubeId: "7FNh5QzguqI", publishAt: "2027-01-16T17:00:00Z" },
+      ),
+      lesson(
+        33,
+        text(
+          "آداب الدعاء وأوقات الإجابة",
+          "Manners of supplication, and the times it is answered",
+        ),
+        { youtubeId: "Cl_ATFWsN44", publishAt: "2027-01-17T05:00:00Z" },
+      ),
+      lesson(
+        34,
+        text(
+          "القلب وخطر أمراضه، والإعراض عن الشرع",
+          "The heart, the danger of its diseases, and turning away from the Shari'ah",
+        ),
+        { youtubeId: "2-VZAXbo7nA", publishAt: "2027-01-17T09:00:00Z" },
+      ),
+      lesson(
+        35,
+        text(
+          "الغفلة: أسبابها وعلاجها",
+          "Heedlessness: its causes and cure",
+        ),
+        { youtubeId: "c5cGHJJ5Ogg", publishAt: "2027-01-17T13:00:00Z" },
+      ),
+      lesson(
+        36,
+        text(
+          "اتباع الهوى: أضراره وعلاجه",
+          "Following desires: its harms and cure",
+        ),
+        { youtubeId: "FUhIATxcmQs", publishAt: "2027-01-17T17:00:00Z" },
+      ),
+      lesson(
+        37,
+        text(
+          "حب الدنيا: مظاهره وعلاجه",
+          "Love of this world: its signs and cure",
+        ),
+        { youtubeId: "CyR-K13GEig", publishAt: "2027-01-18T05:00:00Z" },
+      ),
+      lesson(
+        38,
+        text(
+          "الشهوة المحرمة والعشق: الوقاية والعلاج",
+          "Forbidden lust and infatuation: prevention and cure",
+        ),
+        { youtubeId: "mOm4iSPzeqU", publishAt: "2027-01-18T09:00:00Z" },
+      ),
+      lesson(
+        39,
+        text(
+          "الجدال والمراء: المحمود والمذموم",
+          "Arguing and disputing: the praiseworthy and the blameworthy",
+        ),
+        { youtubeId: "jROvQbz3J94", publishAt: "2027-01-18T13:00:00Z" },
+      ),
+      lesson(
+        40,
+        text(
+          "الكبر: أسبابه وعقوبته وعلاجه",
+          "Arrogance: its causes, punishment and cure",
+        ),
+        { youtubeId: "9gPNDk58NXA", publishAt: "2027-01-18T17:00:00Z" },
+      ),
+      lesson(
+        41,
+        text(
+          "الحسد: أحواله وأسبابه وعلاجه",
+          "Envy: its forms, causes and cure",
+        ),
+        { youtubeId: "D_7pKdgC124", publishAt: "2027-01-19T05:00:00Z" },
+      ),
+      lesson(
+        42,
+        text(
+          "كيف تكتشف أمراض قلبك؟ والتوبة",
+          "How to discover your heart's diseases, and repentance",
+        ),
+        { youtubeId: "f7ehPdj903c", publishAt: "2027-01-19T09:00:00Z" },
+      ),
+    ],
+  },
 ];
 
 export function getCourse(slug: string): Course | undefined {
